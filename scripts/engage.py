@@ -110,7 +110,7 @@ def handle_comments(state):
             continue
         try:
             data = ig.call("GET", f"{info['media_id']}/comments",
-                           {"fields": "id,text,username,timestamp,from,replies{id}", "limit": 50}).get("data", [])
+                           {"fields": "id,text,username,timestamp,from,replies{id,from}", "limit": 50}).get("data", [])
         except Exception as e:
             print(f"comments failed for {post_id}: {e}")
             continue
@@ -127,6 +127,9 @@ def handle_comments(state):
             print(f"count failed for {post_id}: {e}")
         for c in data:
             if c["id"] in done or (c.get("from") or {}).get("id") == ig.IG_ID:
+                continue
+            if any((r.get("from") or {}).get("id") == ig.IG_ID for r in (c.get("replies") or {}).get("data", [])):
+                done.add(c["id"])  # already answered (e.g. instantly by the webhook)
                 continue
             kw, link = match_keyword(c.get("text"))
             if kw:
