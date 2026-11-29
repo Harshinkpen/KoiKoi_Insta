@@ -1,0 +1,18 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "Last minute? Still the best gift they'll get 😭💗\nComment \"Birthday\" for the link.\n\n#birthdaygift #lastminutegift #giftforher #koikoi",
+ "is_ai_generated": false,
+ "needs_music": true,
+ "audio_id": null,
+ "tags": {
+  "format": "laptop-preview",
+  "card": "birthday",
+  "hook": "pov-forgot",
+  "cta": "comment-keyword",
+  "music_mood": "soft-romantic"
+ }
+}
