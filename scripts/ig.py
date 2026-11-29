@@ -260,6 +260,27 @@ def cmd_track():
         PUBLISHED.write_text(json.dumps(published, indent=2) + "\n")
 
 
+def cmd_testaudio():
+    """Dry test: create (but never publish) a reel container with AUDIO_ID attached and report
+    whether Instagram accepts it. Unpublished containers expire on their own after 24 hours."""
+    audio_id = os.environ["AUDIO_ID"].strip().strip("/").split("/")[-1]
+    video = f"{BASE}/assets/footage/birthday-laptop-K584.mp4"
+    try:
+        info = call("GET", audio_id, {"user_id": IG_ID})
+        print(f"audio lookup: {info.get('title')} | {info.get('display_artist')}")
+    except Exception as e:
+        print(f"audio lookup failed: {e}")
+    cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video,
+               "audio_configuration": {"audio_id": audio_id, "audio_volume": 100, "video_volume": 0}})["id"]
+    for _ in range(10):
+        st = call("GET", cid, {"fields": "status_code,status"})
+        print("container:", st.get("status_code"), st.get("status", ""))
+        if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+            break
+        time.sleep(30)
+    print("NOT published (test only).")
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -276,7 +297,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
