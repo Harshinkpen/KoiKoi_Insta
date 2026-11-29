@@ -10,7 +10,7 @@ Env: IG_TOKEN, IG_USER_ID, MEDIA_BASE_URL (public URL prefix of the repo root), 
 Standard library only.
 """
 import csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -281,6 +281,36 @@ def cmd_testaudio():
     print("NOT published (test only).")
 
 
+STORIES_PUBLISHED = ROOT / "data" / "stories_published.json"
+
+
+def cmd_stories():
+    """Publish the next due story from stories/<id>/ (story.json + media). One per run."""
+    done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
+    today = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+    folder = ROOT / "stories"
+    for d in sorted(folder.iterdir()) if folder.exists() else []:
+        spec = d / "story.json"
+        if d.name.startswith("_") or not spec.exists() or d.name in done:
+            continue
+        st = json.loads(spec.read_text())
+        if st.get("post_on", today) > today:
+            continue
+        name = st["media"]
+        key = "video_url" if is_video(name) else "image_url"
+        params = {"media_type": "STORIES", key: f"{BASE}/stories/{d.name}/{urllib.parse.quote(name)}"}
+        cid = call("POST", f"{IG_ID}/media", params)["id"]
+        wait_ready(cid)
+        mid = call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
+        print(f"story {d.name} -> {mid}")
+        if not DRY:
+            done[d.name] = {"media_id": mid, "tags": st.get("tags", {}),
+                            "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            STORIES_PUBLISHED.write_text(json.dumps(done, indent=2) + "\n")
+        return
+    print("no story due")
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -327,7 +357,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):

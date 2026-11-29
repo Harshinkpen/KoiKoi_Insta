@@ -1,0 +1,13 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/birthday-laptop-K584.mp4",
+ "footage_has_text": true,
+ "hook": "Cake, balloons & all your memories 🎂🎈",
+ "cta": "DM \"Birthday\" for link",
+ "trim": [
+  13.0,
+  27.1
+ ],
+ "cover_at": 15.0,
+ "audio": "assets/audio/birthday-ref-K584.m4a"
+}
