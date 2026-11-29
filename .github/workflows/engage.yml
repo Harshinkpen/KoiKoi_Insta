@@ -1,7 +1,7 @@
 name: Engage (comments + DMs)
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"   # GitHub's fastest schedule; runs can still be delayed at busy times
   workflow_dispatch:
 permissions:
   contents: write
