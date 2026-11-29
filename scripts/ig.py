@@ -159,6 +159,16 @@ def cmd_insights():
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
+    try:
+        call("GET", f"{IG_ID}/insights", {"metric": "reach", "period": "day"})
+        print("Insights access: OK")
+    except Exception as e:
+        print(f"Insights access: NOT available ({e})")
+    try:
+        lim = call("GET", f"{IG_ID}/content_publishing_limit", {"fields": "quota_usage,config"})
+        print(f"Publishing access: OK ({lim})")
+    except Exception as e:
+        print(f"Publishing access: check failed ({e})")
 
 
 if __name__ == "__main__":
