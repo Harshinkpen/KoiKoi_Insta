@@ -4,9 +4,9 @@
    (e.g. "Birthday") gets a private DM with that card's link plus a short public reply.
 2. DMs: a direct message containing a keyword (in the last 24 hours) gets the link back.
 Everything handled is remembered in data/engaged.json so nobody is messaged twice.
-Other comments: questions (price/how/where/link) get the card link by DM and a public reply;
-compliments and emoji get a varied thank-you; friend tags get a short reply. Negative or unclear
-comments are never auto-answered; they are listed in data/engaged.json "to_review".
+Every other comment also gets the card link by DM plus a fitting public reply (thank-you for
+compliments, "send it to them" for friend tags). Complaints or anything bad for the brand are never
+answered; they are listed in data/engaged.json "to_review".
 
 Env: IG_TOKEN, IG_USER_ID, DRY_RUN=1 to only print what would be sent.
 """
@@ -53,12 +53,16 @@ def dm_text(kw, info):
 
 
 THANKS = ["Thank you 💗", "Aww thank you 🥹💗", "Means a lot 💝", "Thank you so much ✨", "🥹💗💗"]
-TAG_REPLIES = ["Send it to them 😉💗", "Tag them and make their day 💝", "They deserve this one 🥹💗"]
+TAG_REPLIES = ["Send it to them 😉 Link in your DMs 💌", "They deserve this one 🥹 Check your DMs 💗"]
+THANKS_DM = ["Thank you 💗 Sent you the link in DM 💌", "Aww thank you 🥹 Check your DMs 💗",
+             "Means a lot 💝 Link bhej diya DM mein", "Thank you so much ✨ Check your inbox 💌"]
 QUESTION_WORDS = ["?", "price", "kitna", "kitne", "cost", "how", "kaise", "kaha", "kahan", "where",
                   "link", "buy", "order", "kya hai", "what is", "app", "website", "send me", "bhejo", "chahiye"]
 POSITIVE = ["love", "cute", "nice", "wow", "beautiful", "amazing", "awesome", "omg", "best", "great",
             "sweet", "pyaara", "pyara", "mast", "superb", "lovely", "so good", "crying"]
-NEGATIVE = ["scam", "fake", "fraud", "worst", "bad", "hate", "useless", "bakwas", "refund", "chor"]
+NEGATIVE = ["scam", "fake", "fraud", "worst", "bad", "hate", "useless", "bakwas", "refund", "chor",
+            "cheat", "loot", "waste", "complaint", "not working", "doesn't work", "didn't get", "nahi mila",
+            "paisa wapas", "ghatiya", "bekar", "faltu", "spam", "cringe", "money back", "never received"]
 POSITIVE_EMOJI = set("❤🧡💛💚💙💜🤍💗💖💕💞💓💘😍🥹🥰😭😊🔥✨👏🙌💝")
 
 
@@ -126,20 +130,15 @@ def handle_comments(state):
             else:
                 kind = classify(c.get("text"))
                 try:
-                    if kind == "question":
-                        # Questions (price, how, where, link...) get the card link by DM.
+                    if kind != "negative":
+                        # Every comment that isn't a complaint gets the card link by DM + a public reply.
                         pk, plink = (post_keyword(info) or default_link())
                         if plink:
                             send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
                                                           "message": {"text": dm_text(pk, plink)}})
-                        send(f"{c['id']}/replies", {"message": random.choice(PUBLIC_REPLIES)})
-                    elif kind == "positive":
-                        send(f"{c['id']}/replies", {"message": random.choice(THANKS)})
-                    elif kind == "tag":
-                        send(f"{c['id']}/replies", {"message": random.choice(TAG_REPLIES)})
-                    elif kind == "other":
-                        send(f"{c['id']}/replies", {"message": random.choice(["💗", "💗✨", "🥹💗", "💝"])})
-                    else:  # negative: a person should answer complaints, never a bot
+                        replies = {"positive": THANKS_DM, "tag": TAG_REPLIES}.get(kind, PUBLIC_REPLIES)
+                        send(f"{c['id']}/replies", {"message": random.choice(replies)})
+                    else:  # complaints / anything bad for the brand: no reply, a person decides
                         state["to_review"].append({"post": post_id, "user": c.get("username"),
                                                    "text": c.get("text"), "at": c.get("timestamp"),
                                                    "kind": kind})
