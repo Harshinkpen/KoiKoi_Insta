@@ -16,7 +16,7 @@ proposal, photo puzzle, gratitude, bro, saheli). Audience: Gen Z India. Captions
    - Music: if `scripts/ig.py music` returns tracks, set `music_query` (+ `music_artist` for an exact
      song) using Bollywood picks from `assets/music.json`, `needs_music: true`, no `audio` field.
      Otherwise use `"audio": "assets/audio/birthday-ref-K584.m4a"` (or another file in `assets/audio/`).
-   - Caption: Hinglish hook line, one benefit line, keyword CTA, 10-12 relevant hashtags incl. #koikoi.
+   - Caption: Hinglish hook line, one benefit line, CTA "Comment or DM \"<Keyword>\" for the link" (DMs catch private accounts), 10-12 relevant hashtags incl. #koikoi.
    - Tags in post.json: format, card, hook (short slug), cta, music.
    - Folder `posts/<YYYY-MM-DD>-<card>-laptop-<nn>/`, branch `post/<folder>`, PR title `Reel (laptop): <hook>`,
      PR body with caption and "Merging publishes this reel".
