@@ -9,12 +9,17 @@ Makes, publishes, and learns from Instagram content for the Koi Koi page. Runs e
 3. The `Collect insights` workflow runs daily at 09:00 IST and appends a snapshot per post (first 30 days) to `data/metrics.csv`.
 4. Claude reads `data/metrics.csv`, updates `LEARNINGS.md`, and shapes the next posts around what is working.
 
+## Making a reel
+
+`python scripts/make_reel.py posts/<post-id>` renders `reel.mp4` and `cover.jpg` from the folder's `reel.json`, using the Koi Koi brand guideline (fonts in `assets/fonts`, logo in `assets/logo_icon.png`). See the docstring in `scripts/make_reel.py` for the spec.
+
 ## Post format
 
 One folder per post, e.g. `posts/2026-12-01-sorry-card-01/`, containing the media and a `post.json` (see `posts/_example/post.json`).
 
 - `type`: `reel`, `image`, or `carousel`
 - `media`: file names in the folder (one for reel/image, 2-10 for carousel). Images must be JPEG.
+- `cover`: optional JPEG used as the reel's cover.
 - `tags`: free-form labels used for learning (topic, hook, format, length). Keep the vocabulary consistent.
 - Folders starting with `_` are ignored.
 

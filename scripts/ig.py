@@ -78,8 +78,9 @@ def publish_post(post_dir, post):
     kind, media, caption = post["type"], post["media"], post.get("caption", "")
     ai = {"is_ai_generated": True} if post.get("is_ai_generated", True) else {}
     if kind == "reel":
+        extra = {"cover_url": media_url(post_dir, post["cover"])} if post.get("cover") else {}
         cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "caption": caption,
-                   "video_url": media_url(post_dir, media[0]), **ai})["id"]
+                   "video_url": media_url(post_dir, media[0]), **extra, **ai})["id"]
     elif kind == "image":
         cid = call("POST", f"{IG_ID}/media", {"caption": caption,
                    "image_url": media_url(post_dir, media[0]), **ai})["id"]
