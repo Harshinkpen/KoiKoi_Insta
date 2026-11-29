@@ -13,9 +13,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Unified login (system-user token) uses graph.facebook.com; set IG_API_HOST=graph.instagram.com for Instagram-login tokens.
-API = "https://" + os.environ.get("IG_API_HOST", "graph.facebook.com") + "/" + os.environ.get("IG_API_VERSION", "v25.0")
-TOKEN = os.environ.get("IG_TOKEN", "")
+TOKEN = os.environ.get("IG_TOKEN", "").strip()
+# Instagram-login tokens start with "IG" and use graph.instagram.com; Facebook/system-user tokens ("EAA...")
+# use graph.facebook.com. IG_API_HOST overrides the guess.
+_HOST = os.environ.get("IG_API_HOST") or ("graph.instagram.com" if TOKEN.startswith("IG") else "graph.facebook.com")
+API = f"https://{_HOST}/" + os.environ.get("IG_API_VERSION", "v25.0")
 IG_ID = os.environ.get("IG_USER_ID", "")
 BASE = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
 DRY = os.environ.get("DRY_RUN") == "1"
