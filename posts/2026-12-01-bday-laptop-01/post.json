@@ -1,0 +1,18 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "HBD bhejna easy hai. Yeh bhejo, yaad rahega 🎂💗\nComment \"Birthday\" and we'll DM you the link.\n\n#birthdaygift #birthdaysurprise #giftideas #koikoi",
+ "is_ai_generated": false,
+ "needs_music": true,
+ "audio_id": null,
+ "tags": {
+  "format": "laptop-preview",
+  "card": "birthday",
+  "hook": "contrast-hbd",
+  "cta": "comment-keyword",
+  "music_mood": "soft-romantic"
+ }
+}
