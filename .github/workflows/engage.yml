@@ -1,24 +1,33 @@
 name: Engage (comments + DMs)
+# Backup/primary until the instant webhook (api/webhook.py on Vercel) is switched on.
+# Each run checks 5 times, about a minute apart, so replies go out within ~1 minute while a run is active.
 on:
   schedule:
-    - cron: "*/5 * * * *"   # GitHub's fastest schedule; runs can still be delayed at busy times
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: ig-engage
+concurrency:
+  group: ig-engage
+  cancel-in-progress: false
 jobs:
   engage:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - env:
+      - name: Check comments and DMs every minute for ~5 minutes
+        env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python scripts/engage.py
-      - run: |
+        run: |
           git config user.name "koikoi-bot"
           git config user.email "koikoi-bot@users.noreply.github.com"
-          git add data/engaged.json
-          git diff --cached --quiet || (git commit -m "Engagement state" && git pull --rebase && git push)
+          for i in 1 2 3 4 5; do
+            python scripts/engage.py || true
+            git add data/engaged.json
+            git diff --cached --quiet || (git commit -q -m "Engagement state" && git pull -q --rebase && git push -q) || true
+            [ $i -lt 5 ] && sleep 55
+          done
