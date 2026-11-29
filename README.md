@@ -21,11 +21,11 @@ One folder per post, e.g. `posts/2026-12-01-sorry-card-01/`, containing the medi
 ## One-time setup
 
 1. **Repo must be public.** Instagram downloads media from a public URL, and the workflow serves it from this repo's raw file URL. (Everything in it is content headed for Instagram anyway; the token lives in secrets, never in files.)
-2. **Create the Instagram token.** In the Meta developer dashboard, create an app, add the Instagram product ("API setup with Instagram login"), add the Koi Koi account, and generate a long-lived token with `instagram_business_basic`, `instagram_business_content_publish`, and `instagram_business_manage_insights`.
+2. **Create the token (Unified login).** In the Meta developer app, under the Instagram use case -> API setup with Unified login, create a configuration with a system-user access token. Assign only the Koi Koi automation Instagram account (no ad account). Permissions needed: `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`. The new Instagram account must first be added to the app's own business portfolio (not the Inkpen one).
 3. **Add two repository secrets** (Settings -> Secrets and variables -> Actions):
    - `IG_TOKEN`: the long-lived token
    - `IG_USER_ID`: the Instagram account ID shown next to the token
-4. **Token expiry.** Long-lived tokens last 60 days. Before then, run `IG_TOKEN=... IG_USER_ID=... python scripts/ig.py refresh` and replace the `IG_TOKEN` secret with the printed value.
+4. **Check it.** Run the `Check token` workflow from the Actions tab. It prints the username the token will post to. System-user tokens do not expire.
 
 ## Testing without posting
 

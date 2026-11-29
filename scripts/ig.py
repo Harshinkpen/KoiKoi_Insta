@@ -3,7 +3,7 @@
 Usage:
   python scripts/ig.py publish    # publish every post in posts/ not yet in data/published.json
   python scripts/ig.py insights   # append a metrics snapshot for recent posts to data/metrics.csv
-  python scripts/ig.py refresh    # print a refreshed long-lived token (valid 60 more days)
+  python scripts/ig.py check      # confirm the token works and show which account it posts to
 
 Env: IG_TOKEN, IG_USER_ID, MEDIA_BASE_URL (public URL prefix of the repo root), DRY_RUN=1 to skip API calls.
 Standard library only.
@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-API = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v25.0")
+# Unified login (system-user token) uses graph.facebook.com; set IG_API_HOST=graph.instagram.com for Instagram-login tokens.
+API = "https://" + os.environ.get("IG_API_HOST", "graph.facebook.com") + "/" + os.environ.get("IG_API_VERSION", "v25.0")
 TOKEN = os.environ.get("IG_TOKEN", "")
 IG_ID = os.environ.get("IG_USER_ID", "")
 BASE = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
@@ -153,14 +154,13 @@ def cmd_insights():
     print(f"wrote {len(rows)} rows")
 
 
-def cmd_refresh():
-    r = call("GET", "https://graph.instagram.com/refresh_access_token",
-             {"grant_type": "ig_refresh_token", "access_token": TOKEN})
-    print(r.get("access_token", r))
+def cmd_check():
+    me = call("GET", IG_ID, {"fields": "username,media_count"})
+    print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "refresh": cmd_refresh}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
