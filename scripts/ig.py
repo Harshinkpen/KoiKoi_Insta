@@ -3,6 +3,7 @@
 Usage:
   python scripts/ig.py publish    # publish every post in posts/ not yet in data/published.json
   python scripts/ig.py insights   # append a metrics snapshot for recent posts to data/metrics.csv
+  python scripts/ig.py music      # list trending (or MUSIC_QUERY) music that can be attached
   python scripts/ig.py check      # confirm the token works and show which account it posts to
 
 Env: IG_TOKEN, IG_USER_ID, MEDIA_BASE_URL (public URL prefix of the repo root), DRY_RUN=1 to skip API calls.
@@ -79,6 +80,11 @@ def publish_post(post_dir, post):
     ai = {"is_ai_generated": True} if post.get("is_ai_generated", True) else {}
     if kind == "reel":
         extra = {"cover_url": media_url(post_dir, post["cover"])} if post.get("cover") else {}
+        if post.get("audio_id"):
+            # Licensed Instagram music (Audio API). Our videos carry a silent track, so video_volume=0.
+            extra["audio_configuration"] = {"audio_id": str(post["audio_id"]),
+                                            "audio_volume": post.get("audio_volume", 100),
+                                            "video_volume": post.get("video_volume", 0)}
         cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "caption": caption,
                    "video_url": media_url(post_dir, media[0]), **extra, **ai})["id"]
     elif kind == "image":
@@ -157,6 +163,19 @@ def cmd_insights():
     print(f"wrote {len(rows)} rows")
 
 
+def cmd_music():
+    """List music Instagram allows apps to attach. MUSIC_QUERY empty = trending."""
+    params = {"audio_type": "music", "user_id": IG_ID}
+    if os.environ.get("MUSIC_QUERY"):
+        params["search_query"] = os.environ["MUSIC_QUERY"]
+    data = call("GET", "ig_audio", params)
+    items = data.get("data", [])
+    print(f"{len(items)} tracks")
+    for a in items[:40]:
+        print(f"{a.get('id')} | {a.get('title')} | {a.get('display_artist')} | {a.get('duration_in_ms', '')}")
+    print(json.dumps(items[:1], indent=1)[:1500])
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -173,7 +192,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
