@@ -115,6 +115,24 @@ def pick_music(post):
     then the default Bollywood searches. Tracks already used by recent posts are avoided.
     Returns None (post is skipped) if no Bollywood search returns anything.
     """
+    if post.get("music_artist"):
+        # Exact song requested: only accept a track by that artist, never a substitute.
+        want = post["music_artist"].lower()
+        for q in [f"{post.get('music_query', '')} {post['music_artist']}".strip(), post.get("music_query")]:
+            if not q:
+                continue
+            try:
+                items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
+                                                  "search_query": q}).get("data", [])
+            except Exception as e:
+                print(f"music search failed ({q}): {e}")
+                continue
+            for a in items:
+                if want in (a.get("display_artist") or "").lower():
+                    a["_query"] = q
+                    return a
+        print(f"requested song not found: {post.get('music_query')} by {post['music_artist']}")
+        return None
     cfg = json.loads((ROOT / "assets" / "music.json").read_text())
     tags = post.get("tags", {})
     queries = []
