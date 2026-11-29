@@ -4,7 +4,7 @@
   "reel.mp4"
  ],
  "cover": "cover.jpg",
- "caption": "HBD bhejna easy hai. Yeh bhejo, yaad rahega 🎂💗\nComment \"Birthday\" and we'll DM you the link.\n\n#birthdaygift #birthdaysurprise #giftideas #koikoi",
+ "caption": "HBD bhejna easy hai… yaad reh jaaye, woh gift alag hota hai 🎂💗\n\nTheir name, your photos, your words, all in one birthday surprise they can open, play and keep forever.\n\nComment \"Birthday\" and we'll DM you the link 💌\n\n#birthdaygift #birthdaysurprise #birthdaygiftideas #giftideas #giftforher #giftforhim #personalisedgift #digitalgift #surprisegift #birthdayvibes #koikoi #koikoiapp",
  "is_ai_generated": false,
  "needs_music": true,
  "audio_id": null,
@@ -13,6 +13,7 @@
   "card": "birthday",
   "hook": "contrast-hbd",
   "cta": "comment-keyword",
-  "music_mood": "soft-romantic"
- }
+  "music_mood": "birthday"
+ },
+ "music_query": "Alfaaz"
 }
