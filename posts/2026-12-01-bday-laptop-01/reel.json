@@ -1,0 +1,9 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/birthday-laptop-K584.mp4",
+ "footage_has_text": true,
+ "hook": "Send this instead of \"HBD\" 🎂💗",
+ "cta": "Comment \"Birthday\" For link",
+ "cover_at": 6.5,
+ "audio": "assets/audio/birthday-ref-K584.m4a"
+}

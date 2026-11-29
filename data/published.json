@@ -1,1 +1,15 @@
-{}
+{
+  "2026-12-01-bday-laptop-01": {
+    "media_id": "18140455486709984",
+    "type": "reel",
+    "tags": {
+      "format": "laptop-preview",
+      "card": "birthday",
+      "hook": "contrast-hbd",
+      "cta": "comment-keyword",
+      "music_mood": "birthday",
+      "music": "reference-audio-K584"
+    },
+    "published_at": "2026-11-29T21:53:53+00:00"
+  }
+}
