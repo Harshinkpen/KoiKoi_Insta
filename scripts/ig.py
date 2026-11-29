@@ -235,6 +235,31 @@ def cmd_music():
     print(json.dumps(items[:1], indent=1)[:1500])
 
 
+def cmd_track():
+    """Register posts made by hand in the Instagram app so their views are tracked too.
+    TRACK_POST=<post-id folder> links the newest untracked reel to that folder's tags."""
+    published = load_published()
+    known = {v["media_id"] for v in published.values()}
+    media = call("GET", f"{IG_ID}/media", {"fields": "id,caption,media_product_type,timestamp", "limit": 25})
+    new = [m for m in media.get("data", []) if m["id"] not in known]
+    if not new:
+        print("no untracked posts")
+        return
+    target = os.environ.get("TRACK_POST", "").strip()
+    for m in (new[:1] if target else new):
+        name = target or f"manual-{m['id']}"
+        spec = ROOT / "posts" / name / "post.json"
+        tags = json.loads(spec.read_text()).get("tags", {}) if spec.exists() else {}
+        tags["posted"] = "manual"
+        published[name] = {"media_id": m["id"],
+                           "type": "reel" if m.get("media_product_type") == "REELS" else "image",
+                           "tags": tags,
+                           "published_at": m["timestamp"].replace("+0000", "+00:00")}
+        print(f"tracking {name} -> {m['id']} ({m.get('timestamp')})")
+    if not DRY:
+        PUBLISHED.write_text(json.dumps(published, indent=2) + "\n")
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -251,7 +276,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
