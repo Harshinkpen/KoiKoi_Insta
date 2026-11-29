@@ -11,7 +11,8 @@ reel.json:
   "hook": "Best Birthday Gift of the Year! 😭🧡",            # white bold line on the black top band
   "cta": "Comment \\"Birthday\\" For link",                   # black text on the yellow box
   "trim": [0, 27.1],            # optional seconds range of the footage to use
-  "cover_at": 6.5               # optional second used for the cover image
+  "cover_at": 6.5,              # optional second used for the cover image
+  "audio": "assets/audio/x.m4a" # optional soundtrack baked into the video (audio the brand may use)
 }
 Layout matches the reference reel (1080x1920): hook centred around y=296, CTA box 131-948 x 1378-1480.
 The output has a silent audio track; music is attached at publish time through Instagram's
@@ -138,7 +139,8 @@ def build(post_dir):
     out = post_dir / "reel.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error", *ss, "-i", str(footage), "-i", str(overlay),
-        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+        *(["-i", str(ROOT / spec["audio"])] if spec.get("audio") else
+          ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]),
         "-filter_complex", "[0:v]fps=30,scale=1080:1920:force_original_aspect_ratio=increase,"
                            "crop=1080:1920[v];[v][1:v]overlay=0:0[out]",
         "-map", "[out]", "-map", "2:a", "-shortest", "-c:v", "libx264", "-preset", "veryfast",
