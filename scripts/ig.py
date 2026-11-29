@@ -1,0 +1,168 @@
+"""Koi Koi Instagram automation: publish approved posts and collect insights.
+
+Usage:
+  python scripts/ig.py publish    # publish every post in posts/ not yet in data/published.json
+  python scripts/ig.py insights   # append a metrics snapshot for recent posts to data/metrics.csv
+  python scripts/ig.py refresh    # print a refreshed long-lived token (valid 60 more days)
+
+Env: IG_TOKEN, IG_USER_ID, MEDIA_BASE_URL (public URL prefix of the repo root), DRY_RUN=1 to skip API calls.
+Standard library only.
+"""
+import csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+API = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v25.0")
+TOKEN = os.environ.get("IG_TOKEN", "")
+IG_ID = os.environ.get("IG_USER_ID", "")
+BASE = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+DRY = os.environ.get("DRY_RUN") == "1"
+PUBLISHED = ROOT / "data" / "published.json"
+METRICS = ROOT / "data" / "metrics.csv"
+REEL_METRICS = ["views", "reach", "likes", "comments", "shares", "saved",
+                "ig_reels_avg_watch_time", "reels_skip_rate", "reposts"]
+FEED_METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "follows", "reposts"]
+ALL_METRICS = sorted(set(REEL_METRICS + FEED_METRICS))
+TRACK_DAYS = 30
+
+
+def call(method, path, params=None):
+    if DRY:
+        print(f"[dry-run] {method} {path} {json.dumps(params or {})[:200]}")
+        return {"id": "DRY", "status_code": "FINISHED", "data": []}
+    url = path if path.startswith("http") else f"{API}/{path}"
+    data = None
+    if method == "GET":
+        if params:
+            url += "?" + urllib.parse.urlencode(params)
+    else:
+        data = json.dumps(params or {}).encode()
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{method} {path} -> {e.code}: {e.read().decode()[:500]}") from None
+
+
+def load_published():
+    return json.loads(PUBLISHED.read_text()) if PUBLISHED.exists() else {}
+
+
+def wait_ready(container_id):
+    # Docs: poll about once a minute, up to 5 minutes.
+    for _ in range(10):
+        status = call("GET", container_id, {"fields": "status_code"}).get("status_code")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"container {container_id} status {status}")
+        time.sleep(30)
+    raise RuntimeError(f"container {container_id} not ready after 5 minutes")
+
+
+def media_url(post_dir, name):
+    return f"{BASE}/posts/{post_dir.name}/{urllib.parse.quote(name)}"
+
+
+def is_video(name):
+    return name.lower().endswith((".mp4", ".mov"))
+
+
+def publish_post(post_dir, post):
+    kind, media, caption = post["type"], post["media"], post.get("caption", "")
+    ai = {"is_ai_generated": True} if post.get("is_ai_generated", True) else {}
+    if kind == "reel":
+        cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "caption": caption,
+                   "video_url": media_url(post_dir, media[0]), **ai})["id"]
+    elif kind == "image":
+        cid = call("POST", f"{IG_ID}/media", {"caption": caption,
+                   "image_url": media_url(post_dir, media[0]), **ai})["id"]
+    elif kind == "carousel":
+        children = []
+        for m in media:
+            key = "video_url" if is_video(m) else "image_url"
+            item = {"is_carousel_item": True, key: media_url(post_dir, m)}
+            if is_video(m):
+                item["media_type"] = "VIDEO"
+            child = call("POST", f"{IG_ID}/media", item)["id"]
+            wait_ready(child)
+            children.append(child)
+        cid = call("POST", f"{IG_ID}/media", {"media_type": "CAROUSEL", "caption": caption,
+                   "children": ",".join(children), **ai})["id"]
+    else:
+        raise ValueError(f"unknown type {kind!r}")
+    wait_ready(cid)
+    return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
+
+
+def cmd_publish():
+    published = load_published()
+    failed = False
+    for post_dir in sorted((ROOT / "posts").iterdir()):
+        spec = post_dir / "post.json"
+        if post_dir.name.startswith("_") or not spec.exists() or post_dir.name in published:
+            continue
+        post = json.loads(spec.read_text())
+        try:
+            media_id = publish_post(post_dir, post)
+        except Exception as e:  # keep going so one bad post doesn't block the rest
+            print(f"FAILED {post_dir.name}: {e}")
+            failed = True
+            continue
+        print(f"published {post_dir.name} -> {media_id}")
+        if not DRY:
+            published[post_dir.name] = {
+                "media_id": media_id, "type": post["type"], "tags": post.get("tags", {}),
+                "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            PUBLISHED.write_text(json.dumps(published, indent=2) + "\n")
+    sys.exit(1 if failed else 0)
+
+
+def cmd_insights():
+    published = load_published()
+    now = datetime.now(timezone.utc)
+    rows = []
+    for post_id, info in published.items():
+        age = (now - datetime.fromisoformat(info["published_at"])).total_seconds() / 86400
+        if age > TRACK_DAYS:
+            continue
+        names = REEL_METRICS if info["type"] == "reel" else FEED_METRICS
+        try:
+            data = call("GET", f"{info['media_id']}/insights", {"metric": ",".join(names)})["data"]
+        except Exception as e:
+            print(f"no insights for {post_id}: {e}")
+            continue
+        values = {d["name"]: d["values"][0]["value"] for d in data if d.get("values")}
+        row = {"snapshot_at": now.isoformat(timespec="seconds"), "post_id": post_id,
+               "type": info["type"], "age_days": round(age, 2),
+               **{f"tag_{k}": v for k, v in info.get("tags", {}).items()},
+               **{m: values.get(m, "") for m in ALL_METRICS}}
+        rows.append(row)
+    if not rows or DRY:
+        print(f"{len(rows)} rows (nothing written)")
+        return
+    old = list(csv.DictReader(METRICS.open())) if METRICS.exists() else []
+    fields = list(dict.fromkeys(k for r in old + rows for k in r))
+    with METRICS.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, restval="")
+        w.writeheader()
+        w.writerows(old + rows)
+    print(f"wrote {len(rows)} rows")
+
+
+def cmd_refresh():
+    r = call("GET", "https://graph.instagram.com/refresh_access_token",
+             {"grant_type": "ig_refresh_token", "access_token": TOKEN})
+    print(r.get("access_token", r))
+
+
+if __name__ == "__main__":
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "refresh": cmd_refresh}
+    if len(sys.argv) != 2 or sys.argv[1] not in cmds:
+        sys.exit(__doc__)
+    if not DRY and not (TOKEN and IG_ID):
+        sys.exit("IG_TOKEN and IG_USER_ID must be set")
+    cmds[sys.argv[1]]()

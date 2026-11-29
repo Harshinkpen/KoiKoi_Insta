@@ -1,0 +1,26 @@
+name: Collect insights
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 09:00 IST daily
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ig-data
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull metrics
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python scripts/ig.py insights
+      - name: Save snapshot
+        run: |
+          git config user.name "koikoi-bot"
+          git config user.email "koikoi-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Insights snapshot" && git pull --rebase && git push)

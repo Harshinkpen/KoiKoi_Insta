@@ -1,0 +1,12 @@
+{
+  "type": "reel",
+  "media": ["reel.mp4"],
+  "caption": "Caption text here.\n\n#koikoi",
+  "is_ai_generated": true,
+  "tags": {
+    "topic": "sorry-card",
+    "hook": "relatable-situation",
+    "format": "text-on-screen",
+    "length_s": 12
+  }
+}
