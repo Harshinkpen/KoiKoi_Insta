@@ -110,10 +110,21 @@ def handle_comments(state):
             continue
         try:
             data = ig.call("GET", f"{info['media_id']}/comments",
-                           {"fields": "id,text,username,timestamp,from", "limit": 50}).get("data", [])
+                           {"fields": "id,text,username,timestamp,from,replies{id}", "limit": 50}).get("data", [])
         except Exception as e:
             print(f"comments failed for {post_id}: {e}")
             continue
+        # Instagram hides comments from private/restricted accounts from apps. Count them so a person
+        # knows to answer those by hand in the app.
+        try:
+            total = ig.call("GET", info["media_id"], {"fields": "comments_count"}).get("comments_count", 0)
+            visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
+            hidden = max(0, total - visible)
+            state.setdefault("invisible", {})[post_id] = hidden
+            if hidden:
+                print(f"{post_id}: {hidden} comment(s) not visible to the API (private accounts); answer in the app")
+        except Exception as e:
+            print(f"count failed for {post_id}: {e}")
         for c in data:
             if c["id"] in done or (c.get("from") or {}).get("id") == ig.IG_ID:
                 continue

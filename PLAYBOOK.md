@@ -22,7 +22,7 @@ proposal, photo puzzle, gratitude, bro, saheli). Audience: Gen Z India. Captions
      PR body with caption and "Merging publishes this reel".
 4. Add ONE story to `stories/` for tomorrow (`post_on` = tomorrow IST), committed straight to main
    (stories auto-publish at 19:47 IST). 10-15 s trim of footage, story hook, CTA `DM "<Keyword>" for link`.
-5. If `data/engaged.json` `to_review` has new comments, list them for Harsh in the PR body.
+5. If `data/engaged.json` `to_review` has new comments, or `invisible` shows comments the API cannot see (private accounts), tell Harsh so he answers them in the app.
 
 ## Rules
 - No invented claims, numbers, testimonials or reviews. No "forever", "best-selling" etc. unless confirmed.
