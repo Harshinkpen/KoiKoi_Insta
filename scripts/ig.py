@@ -108,6 +108,54 @@ def publish_post(post_dir, post):
     return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
 
 
+def pick_music(post):
+    """Choose a Bollywood/Hindi Instagram track at publish time, using assets/music.json.
+
+    Order: the post's own music_query, then the searches for its music_mood, then its card type,
+    then the default Bollywood searches. Tracks already used by recent posts are avoided.
+    Returns None (post is skipped) if no Bollywood search returns anything.
+    """
+    if post.get("music_artist"):
+        # Exact song requested: only accept a track by that artist, never a substitute.
+        want = post["music_artist"].lower()
+        for q in [f"{post.get('music_query', '')} {post['music_artist']}".strip(), post.get("music_query")]:
+            if not q:
+                continue
+            try:
+                items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
+                                                  "search_query": q}).get("data", [])
+            except Exception as e:
+                print(f"music search failed ({q}): {e}")
+                continue
+            for a in items:
+                if want in (a.get("display_artist") or "").lower():
+                    a["_query"] = q
+                    return a
+        print(f"requested song not found: {post.get('music_query')} by {post['music_artist']}")
+        return None
+    cfg = json.loads((ROOT / "assets" / "music.json").read_text())
+    tags = post.get("tags", {})
+    queries = []
+    if post.get("music_query"):
+        queries.append(post["music_query"])
+    for key in (tags.get("music_mood"), tags.get("card"), "default"):
+        queries += cfg.get(key or "", [])
+    recent = {v.get("tags", {}).get("music_id") for v in list(load_published().values())[-10:]}
+    for q in dict.fromkeys(queries):
+        try:
+            items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
+                                              "search_query": q}).get("data", [])
+        except Exception as e:
+            print(f"music search failed ({q}): {e}")
+            continue
+        fresh = [a for a in items if a.get("id") not in recent]
+        if fresh or items:
+            track = (fresh or items)[0]
+            track["_query"] = q
+            return track
+    return None
+
+
 def cmd_publish():
     published = load_published()
     failed = False
@@ -117,9 +165,16 @@ def cmd_publish():
             continue
         post = json.loads(spec.read_text())
         if post.get("needs_music") and not post.get("audio_id"):
-            print(f"SKIPPED {post_dir.name}: needs_music is set but no audio_id chosen yet")
-            failed = True
-            continue
+            track = pick_music(post)
+            if not track:
+                print(f"SKIPPED {post_dir.name}: no Instagram music available to attach yet")
+                failed = True
+                continue
+            post["audio_id"] = track["id"]
+            post.setdefault("tags", {})["music"] = f"{track.get('title')} - {track.get('display_artist')}"
+            post["tags"]["music_id"] = track["id"]
+            post["tags"]["music_query"] = track["_query"]
+            print(f"music for {post_dir.name}: {post['tags']['music']} ({track['id']})")
         try:
             media_id = publish_post(post_dir, post)
         except Exception as e:  # keep going so one bad post doesn't block the rest
@@ -180,6 +235,52 @@ def cmd_music():
     print(json.dumps(items[:1], indent=1)[:1500])
 
 
+def cmd_track():
+    """Register posts made by hand in the Instagram app so their views are tracked too.
+    TRACK_POST=<post-id folder> links the newest untracked reel to that folder's tags."""
+    published = load_published()
+    known = {v["media_id"] for v in published.values()}
+    media = call("GET", f"{IG_ID}/media", {"fields": "id,caption,media_product_type,timestamp", "limit": 25})
+    new = [m for m in media.get("data", []) if m["id"] not in known]
+    if not new:
+        print("no untracked posts")
+        return
+    target = os.environ.get("TRACK_POST", "").strip()
+    for m in (new[:1] if target else new):
+        name = target or f"manual-{m['id']}"
+        spec = ROOT / "posts" / name / "post.json"
+        tags = json.loads(spec.read_text()).get("tags", {}) if spec.exists() else {}
+        tags["posted"] = "manual"
+        published[name] = {"media_id": m["id"],
+                           "type": "reel" if m.get("media_product_type") == "REELS" else "image",
+                           "tags": tags,
+                           "published_at": m["timestamp"].replace("+0000", "+00:00")}
+        print(f"tracking {name} -> {m['id']} ({m.get('timestamp')})")
+    if not DRY:
+        PUBLISHED.write_text(json.dumps(published, indent=2) + "\n")
+
+
+def cmd_testaudio():
+    """Dry test: create (but never publish) a reel container with AUDIO_ID attached and report
+    whether Instagram accepts it. Unpublished containers expire on their own after 24 hours."""
+    audio_id = os.environ["AUDIO_ID"].strip().strip("/").split("/")[-1]
+    video = f"{BASE}/assets/footage/birthday-laptop-K584.mp4"
+    try:
+        info = call("GET", audio_id, {"user_id": IG_ID})
+        print(f"audio lookup: {info.get('title')} | {info.get('display_artist')}")
+    except Exception as e:
+        print(f"audio lookup failed: {e}")
+    cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video,
+               "audio_configuration": {"audio_id": audio_id, "audio_volume": 100, "video_volume": 0}})["id"]
+    for _ in range(10):
+        st = call("GET", cid, {"fields": "status_code,status"})
+        print("container:", st.get("status_code"), st.get("status", ""))
+        if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+            break
+        time.sleep(30)
+    print("NOT published (test only).")
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -196,7 +297,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
