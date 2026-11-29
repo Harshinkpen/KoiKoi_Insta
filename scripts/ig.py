@@ -109,19 +109,32 @@ def publish_post(post_dir, post):
 
 
 def pick_music(post):
-    """Choose an Instagram track at publish time: search the post's music_query, else trending."""
-    queries = [q for q in [post.get("music_query"), post.get("tags", {}).get("music_mood"), None]]
-    for q in queries:
-        params = {"audio_type": "music", "user_id": IG_ID}
-        if q:
-            params["search_query"] = q.replace("-", " ")
+    """Choose a Bollywood/Hindi Instagram track at publish time, using assets/music.json.
+
+    Order: the post's own music_query, then the searches for its music_mood, then its card type,
+    then the default Bollywood searches. Tracks already used by recent posts are avoided.
+    Returns None (post is skipped) if no Bollywood search returns anything.
+    """
+    cfg = json.loads((ROOT / "assets" / "music.json").read_text())
+    tags = post.get("tags", {})
+    queries = []
+    if post.get("music_query"):
+        queries.append(post["music_query"])
+    for key in (tags.get("music_mood"), tags.get("card"), "default"):
+        queries += cfg.get(key or "", [])
+    recent = {v.get("tags", {}).get("music_id") for v in list(load_published().values())[-10:]}
+    for q in dict.fromkeys(queries):
         try:
-            items = call("GET", "ig_audio", params).get("data", [])
+            items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
+                                              "search_query": q}).get("data", [])
         except Exception as e:
             print(f"music search failed ({q}): {e}")
             continue
-        if items:
-            return items[0]
+        fresh = [a for a in items if a.get("id") not in recent]
+        if fresh or items:
+            track = (fresh or items)[0]
+            track["_query"] = q
+            return track
     return None
 
 
@@ -141,6 +154,8 @@ def cmd_publish():
                 continue
             post["audio_id"] = track["id"]
             post.setdefault("tags", {})["music"] = f"{track.get('title')} - {track.get('display_artist')}"
+            post["tags"]["music_id"] = track["id"]
+            post["tags"]["music_query"] = track["_query"]
             print(f"music for {post_dir.name}: {post['tags']['music']} ({track['id']})")
         try:
             media_id = publish_post(post_dir, post)
