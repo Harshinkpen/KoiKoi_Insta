@@ -108,6 +108,23 @@ def publish_post(post_dir, post):
     return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
 
 
+def pick_music(post):
+    """Choose an Instagram track at publish time: search the post's music_query, else trending."""
+    queries = [q for q in [post.get("music_query"), post.get("tags", {}).get("music_mood"), None]]
+    for q in queries:
+        params = {"audio_type": "music", "user_id": IG_ID}
+        if q:
+            params["search_query"] = q.replace("-", " ")
+        try:
+            items = call("GET", "ig_audio", params).get("data", [])
+        except Exception as e:
+            print(f"music search failed ({q}): {e}")
+            continue
+        if items:
+            return items[0]
+    return None
+
+
 def cmd_publish():
     published = load_published()
     failed = False
@@ -117,9 +134,14 @@ def cmd_publish():
             continue
         post = json.loads(spec.read_text())
         if post.get("needs_music") and not post.get("audio_id"):
-            print(f"SKIPPED {post_dir.name}: needs_music is set but no audio_id chosen yet")
-            failed = True
-            continue
+            track = pick_music(post)
+            if not track:
+                print(f"SKIPPED {post_dir.name}: no Instagram music available to attach yet")
+                failed = True
+                continue
+            post["audio_id"] = track["id"]
+            post.setdefault("tags", {})["music"] = f"{track.get('title')} - {track.get('display_artist')}"
+            print(f"music for {post_dir.name}: {post['tags']['music']} ({track['id']})")
         try:
             media_id = publish_post(post_dir, post)
         except Exception as e:  # keep going so one bad post doesn't block the rest
