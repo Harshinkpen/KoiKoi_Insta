@@ -1,0 +1,4 @@
+{
+  "_note": "Keyword -> link sent by DM when someone comments or DMs the keyword. Replace url with the exact card page. Aliases also match. Optional 'dm' overrides the message text.",
+  "Birthday": {"url": "https://koikoiapp.com", "aliases": ["bday", "birth day", "हैप्पी बर्थडे"]}
+}

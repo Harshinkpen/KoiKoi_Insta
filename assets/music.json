@@ -1,0 +1,12 @@
+{
+  "_note": "Search terms used to pick Instagram music at publish time, tried in order. Only Bollywood/Hindi searches are used; if none return a track, the post is skipped rather than posted with other music. Edit freely.",
+  "birthday":      ["bollywood birthday song", "baar baar din ye aaye", "hindi birthday song", "bollywood romantic"],
+  "soft-romantic": ["arijit singh romantic", "bollywood romantic song", "hindi love song", "bollywood lofi"],
+  "sorry":         ["bollywood sorry song", "hindi sad romantic", "arijit singh", "bollywood emotional"],
+  "anniversary":   ["bollywood love song", "hindi romantic duet", "arijit singh romantic"],
+  "proposal":      ["bollywood proposal song", "hindi romantic song", "bollywood love song"],
+  "friendship":    ["bollywood friendship song", "yaari dosti hindi song", "hindi dosti song"],
+  "gratitude":     ["bollywood emotional song", "hindi soulful song"],
+  "festival":      ["bollywood festival song", "hindi festive song"],
+  "default":       ["bollywood trending", "hindi trending song", "bollywood romantic"]
+}
