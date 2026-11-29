@@ -311,6 +311,27 @@ def cmd_stories():
     print("no story due")
 
 
+def cmd_comments():
+    """Read-only debug: list every comment (and replies) on tracked posts, plus recent DMs."""
+    for name, info in load_published().items():
+        try:
+            m = call("GET", info["media_id"], {"fields": "comments_count,permalink"})
+            print(f"{name}: {m}")
+            data = call("GET", f"{info['media_id']}/comments",
+                        {"fields": "id,text,username,timestamp,hidden,from,replies{id,text,username}", "limit": 50})
+            for c in data.get("data", []):
+                print("  ", json.dumps(c, ensure_ascii=False)[:300])
+        except Exception as e:
+            print(f"{name}: error {e}")
+    try:
+        convs = call("GET", f"{IG_ID}/conversations", {"platform": "instagram",
+                     "fields": "updated_time,messages.limit(3){message,from,created_time}"})
+        for c in convs.get("data", [])[:10]:
+            print("DM", json.dumps(c, ensure_ascii=False)[:300])
+    except Exception as e:
+        print(f"DMs error {e}")
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -357,7 +378,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
