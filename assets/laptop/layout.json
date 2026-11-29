@@ -1,0 +1,27 @@
+{
+ "screen_quad": [
+  [
+   -48,
+   485
+  ],
+  [
+   1060,
+   530
+  ],
+  [
+   1093,
+   1143
+  ],
+  [
+   22,
+   1300
+  ]
+ ],
+ "cta_center": [
+  539,
+  1429
+ ],
+ "cta_height": 103,
+ "hook_center_y": 295,
+ "source": "K584.mp4 reference, frame at 0.3s"
+}

@@ -11,6 +11,9 @@ Makes, publishes, and learns from Instagram content for the Koi Koi page. Runs e
 
 ## Making a reel
 
+**House format: laptop preview.** `python scripts/make_laptop_reel.py posts/<post-id>` puts a hook line on the black top band and the yellow `Comment "..." For link` box over laptop footage of a card playing (footage in `assets/footage/`). One footage clip per card; new hooks and music make new reels.
+
+Older text-only style: 
 `python scripts/make_reel.py posts/<post-id>` renders `reel.mp4` and `cover.jpg` from the folder's `reel.json`, using the Koi Koi brand guideline (fonts in `assets/fonts`, logo in `assets/logo_icon.png`). See the docstring in `scripts/make_reel.py` for the spec.
 
 ## Post format
@@ -19,6 +22,7 @@ One folder per post, e.g. `posts/2026-12-01-sorry-card-01/`, containing the medi
 
 - `type`: `reel`, `image`, or `carousel`
 - `media`: file names in the folder (one for reel/image, 2-10 for carousel). Images must be JPEG.
+- `audio_id`: Instagram music to attach (from the `Find music` workflow). `needs_music: true` blocks publishing until one is set.
 - `cover`: optional JPEG used as the reel's cover.
 - `tags`: free-form labels used for learning (topic, hook, format, length). Keep the vocabulary consistent.
 - Folders starting with `_` are ignored.

@@ -116,6 +116,10 @@ def cmd_publish():
         if post_dir.name.startswith("_") or not spec.exists() or post_dir.name in published:
             continue
         post = json.loads(spec.read_text())
+        if post.get("needs_music") and not post.get("audio_id"):
+            print(f"SKIPPED {post_dir.name}: needs_music is set but no audio_id chosen yet")
+            failed = True
+            continue
         try:
             media_id = publish_post(post_dir, post)
         except Exception as e:  # keep going so one bad post doesn't block the rest
