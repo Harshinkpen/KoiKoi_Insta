@@ -294,6 +294,36 @@ def cmd_check():
         print(f"Publishing access: OK ({lim})")
     except Exception as e:
         print(f"Publishing access: check failed ({e})")
+    try:
+        acct = call("GET", IG_ID, {"fields": "account_type,followers_count"})
+        print(f"Account: {acct}")
+    except Exception as e:
+        print(f"Account type: unknown ({e})")
+    pub = load_published()
+    if pub:
+        mid = list(pub.values())[-1]["media_id"]
+        try:
+            c = call("GET", f"{mid}/comments", {"fields": "id,text,username,timestamp"})
+            print(f"Comments access: OK ({len(c.get('data', []))} comments on latest post)")
+        except Exception as e:
+            print(f"Comments access: NOT available ({e})")
+    try:
+        call("GET", f"{IG_ID}/conversations", {"platform": "instagram"})
+        print("Messages access: OK")
+    except Exception as e:
+        print(f"Messages access: NOT available ({e})")
+    if BASE:
+        try:
+            cid = call("POST", f"{IG_ID}/media", {"media_type": "STORIES",
+                       "video_url": f"{BASE}/assets/footage/birthday-laptop-K584.mp4"})["id"]
+            for _ in range(10):
+                st = call("GET", cid, {"fields": "status_code,status"})
+                if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+                    break
+                time.sleep(20)
+            print(f"Stories access: container {st.get('status_code')} {st.get('status','')} (not published)")
+        except Exception as e:
+            print(f"Stories access: NOT available ({e})")
 
 
 if __name__ == "__main__":
