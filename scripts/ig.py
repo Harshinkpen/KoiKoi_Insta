@@ -332,6 +332,32 @@ def cmd_comments():
         print(f"DMs error {e}")
 
 
+def cmd_due():
+    """Run time-based jobs that GitHub's own timer often skips. Safe to call every minute:
+    insights once a day after 09:00 IST, the day's story once after 19:47 IST."""
+    ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    today = ist.date().isoformat()
+    hm = ist.strftime("%H:%M")
+    if hm >= "09:00":
+        last = ""
+        if METRICS.exists():
+            rows = list(csv.DictReader(METRICS.open()))
+            if rows:
+                last_utc = datetime.fromisoformat(rows[-1]["snapshot_at"])
+                last = last_utc.astimezone(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+        if last != today:
+            print("due: insights")
+            cmd_insights()
+    if hm >= "19:47":
+        done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
+        posted_today = any(v.get("published_at", "")[:10] in (today, (ist - timedelta(days=1)).date().isoformat())
+                           and datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
+                           for v in done.values())
+        if not posted_today:
+            print("due: story")
+            cmd_stories()
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -378,7 +404,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):

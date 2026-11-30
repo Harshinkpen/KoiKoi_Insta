@@ -34,9 +34,11 @@ jobs:
             # DMs every other round to stay well inside Instagram's rate limits
             if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
             python scripts/engage.py || true
-            if ! git diff --quiet data/engaged.json; then
-              git add data/engaged.json
-              (git commit -q -m "Engagement state" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
+            # daily jobs GitHub's timer tends to skip (insights 09:00, story 19:47 IST); no-ops otherwise
+            MEDIA_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/main" python scripts/ig.py due || true
+            if [ -n "$(git status --porcelain data)" ]; then
+              git add data
+              (git commit -q -m "Engagement / daily job state" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
             fi
             sleep 40
           done
