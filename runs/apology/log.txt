@@ -1,0 +1,778 @@
+
+===== step 0 {"goto": "https://dev.koikoiapp.com/apology", "shot": "apology", "full": true} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Who's this apology for?
+
+We'll drop their name right into the letter
+
+💙 Their first name
+🙏 From you
+Share what happened →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is enough…', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is fine…', 'href': ''}
+button 'Share what happened →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 1 {"goto": "https://dev.koikoiapp.com/#faq"} | https://dev.koikoiapp.com/#faq
+Koi Koi
+Surprises
+How It Works
+Stories
+Order History
+Need Help?
+Log in
+Create a Surprise
+💝
+Personalised gifts, made in minutes
+Make Something Personal
+for Someone You Love
+
+An interactive surprise you can send with a private link — make a wish, pop the question, say sorry properly, or show someone you love them, then share it anywhere.
+
+Create A Surprise
+How It Works
+4.7k
+people are creating:
+Romantic Proposal ❤️
+Birthday Card 🎂
+Apology Card 💙
+Show Your Love 💕
+Show Your Gratitude 💐
+Thanksgiving Card 🦃
+Anniversary Card 💞
+Period Card 🩸
+Koiflix Card 🎬
+The Amazing Him 🦸
+Romantic Proposal ❤️
+250K+
+Moments Created
+10
+Interactive Experiences
+150+
+Cities Reached
+4.9★
+Creator Rating
+Made for every feeling
+Find the Right Surprise
+
+Start with the feeling. Add your words, photos and memories. Send them something that feels made only for them.
+
+🔥 Bestseller
+Birthday Card 🎂
+
+A birthday they can actually interact with — make a wish, pop balloons, revisit memories and open your letter.
+
+★★★★★ 4.8
+(783 reviews)
+Create This Surprise
+✨ New
+Apology Card 💙
+
+For apologies that need more care than a text — your words, your memories, delivered as a private letter.
+
+★★★★★ 4.7
+(523 reviews)
+Create This Surprise
+★ Most Popular
+Romantic Proposal ❤️
+
+Turn one big question into a whole little moment — memories, a sealed note, and the answer waiting at the end.
+
+★★★★★ 4.9
+(834 reviews)
+Create This Surprise
+🚀 Just Launched
+Show Your Love 💕
+
+Show them exactly why you love them — personal reasons, your favourite photos, and a sealed letter to finish.
+
+★★★★★ 5.0
+(321 reviews)
+Create This Surprise
+✨ New
+Show Your Gratitude 💐
+
+They pull your thank-you notes out of a little jar, flip through your photos, untie your letter and fill a jar back up for you.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🦃 Thanksgiving
+Thanksgiving Card 🦃
+
+Serve them a turkey full of thank-yous. They lift the lid, pick each flag, open your letter and make a wish on the wishbone.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+The Amazing Him 🦸
+
+He never asks for a thank you. So make him the hero of his own comic, full of the little things you love about him.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+Koiflix Card 🎬
+
+A streaming-style surprise: your photos as the title card, a Top 5 countdown of reasons you love them, a secret message spelled in movie posters and a 'how well do you know us' quiz.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🚀 Just Launched
+Anniversary Card 💞
+
+Count the days, swipe through your photos, pull notes from 
+--- clickable ---
+a 'Koi Koi' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/'}
+a 'Surprises' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Need Help?' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#faq'}
+button 'Log in' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Create a Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'Create A Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+button 'Where can I see my created surprises?
+−' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+button 'What am I actually sending them?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Do I need an app or editing skills?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Can I preview everything first?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'When do I get the shareable link?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How long can they open it?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How much does one surprise cost?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Start Creating' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'See How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.instagram.com/koikoiapp'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a '+91 96060 12067' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'tel:+919606012067'}
+a 'Birthday Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Romantic Proposal' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Show Your Love' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Show Your Gratitude' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Thanksgiving Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Apology Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Koiflix Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'The Amazing Him' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Anniversary Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Period Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+a 'Thanksgiving 2026 date & messages' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/thanksgiving'}
+a 'Men's Day 2026 date & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/mens-day'}
+a 'Diwali 2026 dates & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/diwali'}
+a 'All cards' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/cards'}
+a 'About Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#top'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Blog' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/blog'}
+a 'Compare' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/compare'}
+a 'Contact Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Inkpen Labs Pvt Ltd' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.inkpenlabs.com/'}
+a 'Privacy Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/privacy'}
+a 'Terms of Service' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/terms'}
+a 'Refund and Cancellation Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/refund'}
+
+===== step 2 {"click": "Can I preview everything first?", "shot": "faq"} | https://dev.koikoiapp.com/#faq
+Koi Koi
+Surprises
+How It Works
+Stories
+Order History
+Need Help?
+Log in
+Create a Surprise
+💝
+Personalised gifts, made in minutes
+Make Something Personal
+for Someone You Love
+
+An interactive surprise you can send with a private link — make a wish, pop the question, say sorry properly, or show someone you love them, then share it anywhere.
+
+Create A Surprise
+How It Works
+4.7k
+people are creating:
+Romantic Proposal ❤️
+Birthday Card 🎂
+Apology Card 💙
+Show Your Love 💕
+Show Your Gratitude 💐
+Thanksgiving Card 🦃
+Anniversary Card 💞
+Period Card 🩸
+Koiflix Card 🎬
+The Amazing Him 🦸
+Romantic Proposal ❤️
+250K+
+Moments Created
+10
+Interactive Experiences
+150+
+Cities Reached
+4.9★
+Creator Rating
+Made for every feeling
+Find the Right Surprise
+
+Start with the feeling. Add your words, photos and memories. Send them something that feels made only for them.
+
+🔥 Bestseller
+Birthday Card 🎂
+
+A birthday they can actually interact with — make a wish, pop balloons, revisit memories and open your letter.
+
+★★★★★ 4.8
+(783 reviews)
+Create This Surprise
+✨ New
+Apology Card 💙
+
+For apologies that need more care than a text — your words, your memories, delivered as a private letter.
+
+★★★★★ 4.7
+(523 reviews)
+Create This Surprise
+★ Most Popular
+Romantic Proposal ❤️
+
+Turn one big question into a whole little moment — memories, a sealed note, and the answer waiting at the end.
+
+★★★★★ 4.9
+(834 reviews)
+Create This Surprise
+🚀 Just Launched
+Show Your Love 💕
+
+Show them exactly why you love them — personal reasons, your favourite photos, and a sealed letter to finish.
+
+★★★★★ 5.0
+(321 reviews)
+Create This Surprise
+✨ New
+Show Your Gratitude 💐
+
+They pull your thank-you notes out of a little jar, flip through your photos, untie your letter and fill a jar back up for you.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🦃 Thanksgiving
+Thanksgiving Card 🦃
+
+Serve them a turkey full of thank-yous. They lift the lid, pick each flag, open your letter and make a wish on the wishbone.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+The Amazing Him 🦸
+
+He never asks for a thank you. So make him the hero of his own comic, full of the little things you love about him.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+Koiflix Card 🎬
+
+A streaming-style surprise: your photos as the title card, a Top 5 countdown of reasons you love them, a secret message spelled in movie posters and a 'how well do you know us' quiz.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🚀 Just Launched
+Anniversary Card 💞
+
+Count the days, swipe through your photos, pull notes from 
+--- clickable ---
+a 'Koi Koi' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/'}
+a 'Surprises' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Need Help?' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#faq'}
+button 'Log in' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Create a Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'Create A Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+button 'Where can I see my created surprises?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+button 'What am I actually sending them?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Do I need an app or editing skills?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Can I preview everything first?
+−' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'When do I get the shareable link?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How long can they open it?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How much does one surprise cost?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Start Creating' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'See How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.instagram.com/koikoiapp'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a '+91 96060 12067' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'tel:+919606012067'}
+a 'Birthday Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Romantic Proposal' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Show Your Love' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Show Your Gratitude' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Thanksgiving Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Apology Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Koiflix Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'The Amazing Him' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Anniversary Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Period Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+a 'Thanksgiving 2026 date & messages' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/thanksgiving'}
+a 'Men's Day 2026 date & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/mens-day'}
+a 'Diwali 2026 dates & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/diwali'}
+a 'All cards' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/cards'}
+a 'About Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#top'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Blog' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/blog'}
+a 'Compare' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/compare'}
+a 'Contact Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Inkpen Labs Pvt Ltd' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.inkpenlabs.com/'}
+a 'Privacy Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/privacy'}
+a 'Terms of Service' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/terms'}
+a 'Refund and Cancellation Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/refund'}
+
+===== step 3 {"click": "How much does one surprise cost?"} | https://dev.koikoiapp.com/#faq
+Koi Koi
+Surprises
+How It Works
+Stories
+Order History
+Need Help?
+Log in
+Create a Surprise
+💝
+Personalised gifts, made in minutes
+Make Something Personal
+for Someone You Love
+
+An interactive surprise you can send with a private link — make a wish, pop the question, say sorry properly, or show someone you love them, then share it anywhere.
+
+Create A Surprise
+How It Works
+4.7k
+people are creating:
+Romantic Proposal ❤️
+Birthday Card 🎂
+Apology Card 💙
+Show Your Love 💕
+Show Your Gratitude 💐
+Thanksgiving Card 🦃
+Anniversary Card 💞
+Period Card 🩸
+Koiflix Card 🎬
+The Amazing Him 🦸
+Romantic Proposal ❤️
+250K+
+Moments Created
+10
+Interactive Experiences
+150+
+Cities Reached
+4.9★
+Creator Rating
+Made for every feeling
+Find the Right Surprise
+
+Start with the feeling. Add your words, photos and memories. Send them something that feels made only for them.
+
+🔥 Bestseller
+Birthday Card 🎂
+
+A birthday they can actually interact with — make a wish, pop balloons, revisit memories and open your letter.
+
+★★★★★ 4.8
+(783 reviews)
+Create This Surprise
+✨ New
+Apology Card 💙
+
+For apologies that need more care than a text — your words, your memories, delivered as a private letter.
+
+★★★★★ 4.7
+(523 reviews)
+Create This Surprise
+★ Most Popular
+Romantic Proposal ❤️
+
+Turn one big question into a whole little moment — memories, a sealed note, and the answer waiting at the end.
+
+★★★★★ 4.9
+(834 reviews)
+Create This Surprise
+🚀 Just Launched
+Show Your Love 💕
+
+Show them exactly why you love them — personal reasons, your favourite photos, and a sealed letter to finish.
+
+★★★★★ 5.0
+(321 reviews)
+Create This Surprise
+✨ New
+Show Your Gratitude 💐
+
+They pull your thank-you notes out of a little jar, flip through your photos, untie your letter and fill a jar back up for you.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🦃 Thanksgiving
+Thanksgiving Card 🦃
+
+Serve them a turkey full of thank-yous. They lift the lid, pick each flag, open your letter and make a wish on the wishbone.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+The Amazing Him 🦸
+
+He never asks for a thank you. So make him the hero of his own comic, full of the little things you love about him.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+Koiflix Card 🎬
+
+A streaming-style surprise: your photos as the title card, a Top 5 countdown of reasons you love them, a secret message spelled in movie posters and a 'how well do you know us' quiz.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🚀 Just Launched
+Anniversary Card 💞
+
+Count the days, swipe through your photos, pull notes from 
+--- clickable ---
+a 'Koi Koi' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/'}
+a 'Surprises' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Need Help?' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#faq'}
+button 'Log in' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Create a Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'Create A Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+button 'Where can I see my created surprises?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+button 'What am I actually sending them?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Do I need an app or editing skills?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Can I preview everything first?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'When do I get the shareable link?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How long can they open it?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How much does one surprise cost?
+−' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Start Creating' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'See How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.instagram.com/koikoiapp'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a '+91 96060 12067' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'tel:+919606012067'}
+a 'Birthday Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Romantic Proposal' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Show Your Love' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Show Your Gratitude' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Thanksgiving Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Apology Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Koiflix Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'The Amazing Him' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Anniversary Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Period Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+a 'Thanksgiving 2026 date & messages' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/thanksgiving'}
+a 'Men's Day 2026 date & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/mens-day'}
+a 'Diwali 2026 dates & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/diwali'}
+a 'All cards' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/cards'}
+a 'About Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#top'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Blog' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/blog'}
+a 'Compare' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/compare'}
+a 'Contact Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Inkpen Labs Pvt Ltd' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.inkpenlabs.com/'}
+a 'Privacy Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/privacy'}
+a 'Terms of Service' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/terms'}
+a 'Refund and Cancellation Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/refund'}
+
+===== step 4 {"click": "How long can they open it?"} | https://dev.koikoiapp.com/#faq
+Koi Koi
+Surprises
+How It Works
+Stories
+Order History
+Need Help?
+Log in
+Create a Surprise
+💝
+Personalised gifts, made in minutes
+Make Something Personal
+for Someone You Love
+
+An interactive surprise you can send with a private link — make a wish, pop the question, say sorry properly, or show someone you love them, then share it anywhere.
+
+Create A Surprise
+How It Works
+4.7k
+people are creating:
+Romantic Proposal ❤️
+Birthday Card 🎂
+Apology Card 💙
+Show Your Love 💕
+Show Your Gratitude 💐
+Thanksgiving Card 🦃
+Anniversary Card 💞
+Period Card 🩸
+Koiflix Card 🎬
+The Amazing Him 🦸
+Romantic Proposal ❤️
+250K+
+Moments Created
+10
+Interactive Experiences
+150+
+Cities Reached
+4.9★
+Creator Rating
+Made for every feeling
+Find the Right Surprise
+
+Start with the feeling. Add your words, photos and memories. Send them something that feels made only for them.
+
+🔥 Bestseller
+Birthday Card 🎂
+
+A birthday they can actually interact with — make a wish, pop balloons, revisit memories and open your letter.
+
+★★★★★ 4.8
+(783 reviews)
+Create This Surprise
+✨ New
+Apology Card 💙
+
+For apologies that need more care than a text — your words, your memories, delivered as a private letter.
+
+★★★★★ 4.7
+(523 reviews)
+Create This Surprise
+★ Most Popular
+Romantic Proposal ❤️
+
+Turn one big question into a whole little moment — memories, a sealed note, and the answer waiting at the end.
+
+★★★★★ 4.9
+(834 reviews)
+Create This Surprise
+🚀 Just Launched
+Show Your Love 💕
+
+Show them exactly why you love them — personal reasons, your favourite photos, and a sealed letter to finish.
+
+★★★★★ 5.0
+(321 reviews)
+Create This Surprise
+✨ New
+Show Your Gratitude 💐
+
+They pull your thank-you notes out of a little jar, flip through your photos, untie your letter and fill a jar back up for you.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🦃 Thanksgiving
+Thanksgiving Card 🦃
+
+Serve them a turkey full of thank-yous. They lift the lid, pick each flag, open your letter and make a wish on the wishbone.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+The Amazing Him 🦸
+
+He never asks for a thank you. So make him the hero of his own comic, full of the little things you love about him.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+✨ New
+Koiflix Card 🎬
+
+A streaming-style surprise: your photos as the title card, a Top 5 countdown of reasons you love them, a secret message spelled in movie posters and a 'how well do you know us' quiz.
+
+★★★★★ 5.0
+(New)
+Create This Surprise
+🚀 Just Launched
+Anniversary Card 💞
+
+Count the days, swipe through your photos, pull notes from 
+--- clickable ---
+a 'Koi Koi' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/'}
+a 'Surprises' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Need Help?' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#faq'}
+button 'Log in' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Create a Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'Create A Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Create This Surprise' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+button 'Where can I see my created surprises?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+button 'What am I actually sending them?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Do I need an app or editing skills?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'Can I preview everything first?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'When do I get the shareable link?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How long can they open it?
+−' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button 'How much does one surprise cost?
++' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+a 'Start Creating' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#experiences'}
+a 'See How It Works' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#how-it-works'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.instagram.com/koikoiapp'}
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a '+91 96060 12067' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'tel:+919606012067'}
+a 'Birthday Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/birthday'}
+a 'Romantic Proposal' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/proposal'}
+a 'Show Your Love' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/love'}
+a 'Show Your Gratitude' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/gratitude'}
+a 'Thanksgiving Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/thanksgiving'}
+a 'Apology Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/apology'}
+a 'Koiflix Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/koiflix'}
+a 'The Amazing Him' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/mens-day'}
+a 'Anniversary Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/anniversary-card'}
+a 'Period Card' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/period-card'}
+a 'Thanksgiving 2026 date & messages' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/thanksgiving'}
+a 'Men's Day 2026 date & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/mens-day'}
+a 'Diwali 2026 dates & wishes' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/festivals/diwali'}
+a 'All cards' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/cards'}
+a 'About Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#top'}
+a 'Stories' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '#stories'}
+a 'Blog' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/blog'}
+a 'Compare' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/compare'}
+a 'Contact Us' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://wa.me/919606012067'}
+a 'Order History' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/order-history'}
+a 'Inkpen Labs Pvt Ltd' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': 'https://www.inkpenlabs.com/'}
+a 'Privacy Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/privacy'}
+a 'Terms of Service' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/terms'}
+a 'Refund and Cancellation Policy' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/refund'}
