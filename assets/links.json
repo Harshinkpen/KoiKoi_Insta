@@ -2,7 +2,23 @@
   "_note": "Keyword -> link sent by DM when someone comments or DMs the keyword (aliases also match). 'dm' is the message text; {url} is replaced with the link.",
   "Birthday": {
     "url": "https://koikoiapp.com/birthday?utm_source=twogether_koikoiapp_birthday&utm_campaign=inhouse_insta",
-    "aliases": ["bday", "birth day", "b'day", "हैप्पी बर्थडे", "birthday card"],
+    "aliases": [
+      "bday",
+      "birth day",
+      "b'day",
+      "हैप्पी बर्थडे",
+      "birthday card"
+    ],
     "dm": "Hii, your link for birthday card is here 💌\n{url}"
+  },
+  "Sorry": {
+    "url": "https://koikoiapp.com/apology?utm_source=twogether_koikoiapp_sorry&utm_campaign=inhouse_insta",
+    "aliases": [
+      "apology",
+      "maafi",
+      "sorry card",
+      "sry"
+    ],
+    "dm": "Hii, your link for sorry card is here 💌\n{url}"
   }
 }
