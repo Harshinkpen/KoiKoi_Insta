@@ -13,6 +13,8 @@
   "hook": "emotional-tears",
   "cta": "comment-keyword",
   "music_mood": "soft-romantic",
-  "music": "reference-audio-K584"
- }
+  "music": "reference-audio-K584",
+  "addon": "comment-prompt"
+ },
+ "comment_prompt": true
 }
