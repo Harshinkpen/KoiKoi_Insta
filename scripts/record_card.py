@@ -46,7 +46,7 @@ with sync_playwright() as p:
                         record_video_dir=str(OUT), record_video_size={"width": 1440, "height": 900})
     page = ctx.new_page()
     t0 = time.time()
-    page.goto(URL, wait_until="networkidle", timeout=60000)
+    page.goto(URL, wait_until="load", timeout=90000)
     seen_same = 0
     last = None
     while time.time() - t0 < MAX_SECONDS:
