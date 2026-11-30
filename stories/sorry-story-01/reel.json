@@ -1,0 +1,14 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/sorry-laptop-01.mp4",
+ "footage_has_text": true,
+ "hook": "Fought last night? Fix it tonight 🥺💜",
+ "cta": "DM \"Sorry\" for link",
+ "cta_color": "#8730F5",
+ "cta_text_color": "white",
+ "trim": [
+  0.0,
+  12.0
+ ],
+ "cover_at": 2.0
+}
