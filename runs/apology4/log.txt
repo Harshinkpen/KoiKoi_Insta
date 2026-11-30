@@ -1,0 +1,765 @@
+
+===== step 0 {"goto": "https://dev.koikoiapp.com/apology"} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Who's this apology for?
+
+We'll drop their name right into the letter
+
+💙 Their first name
+🙏 From you
+Share what happened →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is enough…', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is fine…', 'href': ''}
+button 'Share what happened →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 1 {"fill": ["input[placeholder=\"First name is enough\u2026\"]", "Rohan"]} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Who's this apology for?
+
+We'll drop their name right into the letter
+
+💙 Their first name
+🙏 From you
+Share what happened →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is enough…', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is fine…', 'href': ''}
+button 'Share what happened →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 2 {"fill": ["input[placeholder=\"First name is fine\u2026\"]", "Ananya"]} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Who's this apology for?
+
+We'll drop their name right into the letter
+
+💙 Their first name
+🙏 From you
+Share what happened →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is enough…', 'href': ''}
+input '' {'id': '', 'name': '', 'type': 'text', 'ph': 'First name is fine…', 'href': ''}
+button 'Share what happened →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 3 {"click": "Share what happened"} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+What actually happened?
+
+Call it what it was.
+
+😬
+I said something hurtful
+💔
+We had a fight
+⏰
+I wasn’t there for them
+🤞
+I broke a promise
+📅
+I forgot something special
+💭
+Anything Else…
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '😬
+I said something hurtful' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💔
+We had a fight' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '⏰
+I wasn’t there for them' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🤞
+I broke a promise' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '📅
+I forgot something special' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💭
+Anything Else…' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 4 {"click": "We had a fight"} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Now, in your own words.
+
+Write freely — they'll feel the honesty in it
+
+Message 1
+Message 2
+Message 3
+Add a special note
+99 / 400
+SHORT ON WORDS? TAP A STARTER
+I can't stand being at odds with you. None of it matters more than you do.
+I let my ego talk when my heart just wanted peace. I choose us.
+Not talking to you feels wrong in a way I can't shake. I miss us.
+I don't want to keep score. I'm sorry for my part — you mean more to me th…
+
+That sounds like you. 🥺
+
+Add a memory →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': "Say what's really on your heart… Even a simple 'I miss you, I'm sorry' works. 💙", 'href': ''}
+button 'I can't stand being at odds with you. None of it matters mor' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I let my ego talk when my heart just wanted peace. I choose ' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Not talking to you feels wrong in a way I can't shake. I mis' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I don't want to keep score. I'm sorry for my part — you mean' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Add a memory →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 5 {"fill": ["textarea >> nth=0", "I'm sorry I got so angry last night. You didn't  | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Now, in your own words.
+
+Write freely — they'll feel the honesty in it
+
+Message 1
+Message 2
+Message 3
+Add a special note
+99 / 400
+SHORT ON WORDS? TAP A STARTER
+I can't stand being at odds with you. None of it matters more than you do.
+I let my ego talk when my heart just wanted peace. I choose us.
+Not talking to you feels wrong in a way I can't shake. I miss us.
+I don't want to keep score. I'm sorry for my part — you mean more to me th…
+
+That sounds like you. 🥺
+
+Add a memory →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': "Say what's really on your heart… Even a simple 'I miss you, I'm sorry' works. 💙", 'href': ''}
+button 'I can't stand being at odds with you. None of it matters mor' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I let my ego talk when my heart just wanted peace. I choose ' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Not talking to you feels wrong in a way I can't shake. I mis' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I don't want to keep score. I'm sorry for my part — you mean' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Add a memory →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 6 {"fill": ["textarea >> nth=1", "I let my ego talk when my heart just wanted peac | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Now, in your own words.
+
+Write freely — they'll feel the honesty in it
+
+Message 1
+Message 2
+Message 3
+Add a special note
+99 / 400
+SHORT ON WORDS? TAP A STARTER
+I can't stand being at odds with you. None of it matters more than you do.
+I let my ego talk when my heart just wanted peace. I choose us.
+Not talking to you feels wrong in a way I can't shake. I miss us.
+I don't want to keep score. I'm sorry for my part — you mean more to me th…
+
+That sounds like you. 🥺
+
+Add a memory →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': "Say what's really on your heart… Even a simple 'I miss you, I'm sorry' works. 💙", 'href': ''}
+button 'I can't stand being at odds with you. None of it matters mor' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I let my ego talk when my heart just wanted peace. I choose ' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Not talking to you feels wrong in a way I can't shake. I mis' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I don't want to keep score. I'm sorry for my part — you mean' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Add a memory →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 7 {"fill": ["textarea >> nth=2", "Not talking to you feels so wrong. I miss your s | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Now, in your own words.
+
+Write freely — they'll feel the honesty in it
+
+Message 1
+Message 2
+Message 3
+Add a special note
+99 / 400
+SHORT ON WORDS? TAP A STARTER
+I can't stand being at odds with you. None of it matters more than you do.
+I let my ego talk when my heart just wanted peace. I choose us.
+Not talking to you feels wrong in a way I can't shake. I miss us.
+I don't want to keep score. I'm sorry for my part — you mean more to me th…
+
+That sounds like you. 🥺
+
+Add a memory →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': "Say what's really on your heart… Even a simple 'I miss you, I'm sorry' works. 💙", 'href': ''}
+button 'I can't stand being at odds with you. None of it matters mor' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I let my ego talk when my heart just wanted peace. I choose ' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Not talking to you feels wrong in a way I can't shake. I mis' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I don't want to keep score. I'm sorry for my part — you mean' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Add a memory →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 8 {"fill": ["textarea >> nth=3", "I'm really sorry, Rohan. You're my favourite per | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Now, in your own words.
+
+Write freely — they'll feel the honesty in it
+
+Message 1
+Message 2
+Message 3
+Add a special note
+116 / 400
+SHORT ON WORDS? TAP A STARTER
+I can't stand being at odds with you. None of it matters more than you do.
+I let my ego talk when my heart just wanted peace. I choose us.
+Not talking to you feels wrong in a way I can't shake. I miss us.
+I don't want to keep score. I'm sorry for my part — you mean more to me th…
+
+That sounds like you. 🥺
+
+Add a memory →
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': '', 'href': ''}
+textarea '' {'id': '', 'name': '', 'type': 'textarea', 'ph': "Say what's really on your heart… Even a simple 'I miss you, I'm sorry' works. 💙", 'href': ''}
+button 'I can't stand being at odds with you. None of it matters mor' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I let my ego talk when my heart just wanted peace. I choose ' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Not talking to you feels wrong in a way I can't shake. I mis' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'I don't want to keep score. I'm sorry for my part — you mean' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Add a memory →' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 9 {"click": "Add a memory", "shot": "s3", "full": true} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Any memory worth including here?
+
+No pressure — add a photo only if it fits.
+
+Choose a photo, or just drop it here
+Works with JPG/PNG/WebP · 5 max · we handle the file size
+Do this later
+
+You can add photos after payment
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🎂
+Birthday Card
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Choose a photo, or just drop it here
+Works with JPG/PNG/WebP' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button 'Do this later' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎂
+Birthday Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦸
+The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🦃
+Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🎬
+Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💍
+Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💕
+Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💐
+Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💞
+Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '🩸
+Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
