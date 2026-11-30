@@ -385,10 +385,8 @@ def cmd_testpoll():
     which one Instagram accepts (containers expire on their own after 24 h)."""
     video = f"{BASE}/assets/footage/sorry-rohan-01.mp4"
     formats = [
-        {"options": ["Yes 🥺", "Obviously 💜"]},
-        {"options": [{"text": "Yes 🥺"}, {"text": "Obviously 💜"}]},
-        {"question": "Would you send this?", "options": [{"text": "Yes 🥺"}, {"text": "Obviously 💜"}]},
-        ["Yes 🥺", "Obviously 💜"],
+        {"option_a": "Yes 🥺", "option_b": "Obviously 💜"},
+        {"question": "Would you send this?", "option_a": "Yes", "option_b": "Obviously"},
     ]
     for f in formats:
         try:
@@ -396,7 +394,7 @@ def cmd_testpoll():
                                                  "caption": "test", "poll_attachment": json.dumps(f, ensure_ascii=False)})["id"]
             print("ACCEPTED", json.dumps(f, ensure_ascii=False), cid)
         except Exception as e:
-            print("rejected", json.dumps(f, ensure_ascii=False), str(e)[:260])
+            print("rejected", json.dumps(f, ensure_ascii=False), str(e)[150:600])
     try:
         cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video, "caption": "test",
                                              "is_comment_prompt_used": True})["id"]
