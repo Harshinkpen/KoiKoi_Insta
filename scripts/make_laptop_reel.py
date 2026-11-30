@@ -12,7 +12,9 @@ reel.json:
   "cta": "Comment \\"Birthday\\" For link",                   # black text on the yellow box
   "trim": [0, 27.1],            # optional seconds range of the footage to use
   "cover_at": 6.5,              # optional second used for the cover image
-  "audio": "assets/audio/x.m4a" # optional soundtrack baked into the video (audio the brand may use)
+  "audio": "assets/audio/x.m4a",# optional soundtrack baked into the video (audio the brand may use)
+  "keep_cta": false,            # true: keep the footage's own CTA box, only replace the hook
+  "cta_color": "#8730F5",       # optional CTA box colour (default yellow); "cta_text_color": "white"
 }
 Layout matches the reference reel (1080x1920): hook centred around y=296, CTA box 131-948 x 1378-1480.
 The output has a silent audio track; music is attached at publish time through Instagram's
@@ -27,7 +29,7 @@ FONTS = ROOT / "assets" / "fonts"
 W, H = 1080, 1920
 YELLOW = (246, 249, 133, 255)
 HOOK_Y = 296           # vertical centre of the hook line
-HOOK_BAND = (0, 230, W, 380)        # area painted black when footage already has a hook
+HOOK_BAND = (0, 230, W, 385)        # area painted black when footage already has a hook
 CTA_BOX = (131, 1378, 948, 1480)    # original CTA box; new box is never smaller than this
 
 EMOJI_RE = re.compile(
@@ -116,15 +118,19 @@ def build_overlay(spec):
         t = spec["cta"]
         w = int(f.getlength(t)) + 20
         im = Image.new("RGBA", (w, s + 40), (0, 0, 0, 0))
-        ImageDraw.Draw(im).text((10, 6), t, font=f, fill="black")
+        ImageDraw.Draw(im).text((10, 6), t, font=f, fill=spec.get("cta_text_color", "black"))
         im = im.crop(im.getbbox())
         return im.resize((int(im.width * 0.8), im.height), Image.LANCZOS)  # condense like the reference
+    if spec.get("keep_cta"):
+        return ov  # footage's own CTA box stays; only the hook changes
     cta = fit(cta_img, W - 160, 76)
     x0, y0, x1, y1 = CTA_BOX
     bw = max(x1 - x0, cta.width + 44)
     bx = (W - bw) // 2 if not spec.get("footage_has_text") else min(x0, (W - bw) // 2)
     bw = max(bw, x1 - bx) if spec.get("footage_has_text") else bw
-    d.rounded_rectangle((bx, y0, bx + bw, y1), radius=10, fill=YELLOW)
+    box = tuple(int(spec["cta_color"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,) \
+        if spec.get("cta_color") else YELLOW
+    d.rounded_rectangle((bx, y0, bx + bw, y1), radius=10, fill=box)
     ov.alpha_composite(cta, (bx + (bw - cta.width) // 2, y0 + (y1 - y0 - cta.height) // 2))
     return ov
 

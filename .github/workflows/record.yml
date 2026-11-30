@@ -1,0 +1,31 @@
+name: Record card
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Card link (https://dev.koikoiapp.com/p/...)", required: true }
+      tag: { description: "Output name", required: true }
+      pause: { description: "Seconds to wait on each scene", required: false, default: "3.2" }
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.* && python -m playwright install --with-deps chromium
+      - env:
+          CARD_URL: ${{ inputs.url }}
+          PAUSE: ${{ inputs.pause }}
+        run: python scripts/record_card.py
+      - name: Save recording to the browse branch
+        run: |
+          git config user.name "koikoi-bot"
+          git config user.email "koikoi-bot@users.noreply.github.com"
+          git fetch -q origin browse || true
+          git checkout -q -B browse origin/browse 2>/dev/null || git checkout -q --orphan browse
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p "recordings/${{ inputs.tag }}" && cp out/* "recordings/${{ inputs.tag }}/"
+          git add "recordings/${{ inputs.tag }}"
+          git commit -q -m "record ${{ inputs.tag }}" && git push -q origin browse

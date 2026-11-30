@@ -1,0 +1,41 @@
+"""Put a card screen recording onto a laptop scene -> footage for make_laptop_reel.py.
+
+Usage: python scripts/laptop_composite.py <recording.webm> <out.mp4> [--plate laptop-purple]
+       [--start 2] [--speed 1.7]
+"""
+import argparse, json, subprocess
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = Path(__file__).resolve().parent.parent
+ap = argparse.ArgumentParser()
+ap.add_argument("rec"); ap.add_argument("out")
+ap.add_argument("--plate", default="laptop-purple")
+ap.add_argument("--start", type=float, default=2.0)
+ap.add_argument("--speed", type=float, default=1.7)
+a = ap.parse_args()
+plate = json.loads((ROOT / "assets/plates/plates.json").read_text())[a.plate]
+(tl, tr, bl, br) = plate["quad"]
+tmp = Path(a.out).with_suffix(".tmp")
+tmp.mkdir(exist_ok=True)
+mask = tmp / "mask.png"
+m = Image.new("L", (1080, 1920), 0)
+ImageDraw.Draw(m).polygon([tuple(tl), tuple(tr), tuple(br), tuple(bl)], fill=255)
+m.filter(ImageFilter.GaussianBlur(1.2)).save(mask)
+warped = tmp / "warped.mkv"
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a.start), "-i", a.rec, "-vf",
+                f"setpts=PTS/{a.speed},fps=30,scale=1080:1920,format=rgba,perspective="
+                f"x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}"
+                ":sense=destination:eval=init", "-an", "-c:v", "png", "-f", "matroska", str(warped)], check=True)
+dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                      str(warped)], capture_output=True, text=True, check=True).stdout.strip()
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", dur, "-i", str(ROOT / plate["image"]),
+                "-i", str(warped), "-loop", "1", "-t", dur, "-i", str(mask), "-filter_complex",
+                "[1:v]format=rgba,eq=brightness=-0.02:saturation=0.95[w];[2:v]format=gray[m];"
+                "[w][m]alphamerge[wm];[0:v][wm]overlay=shortest=1,format=yuv420p",
+                "-r", "30", "-t", dur, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", a.out],
+               check=True)
+for f in tmp.iterdir():
+    f.unlink()
+tmp.rmdir()
+print(f"wrote {a.out} ({float(dur):.1f}s)")

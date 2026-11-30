@@ -1,9 +1,7 @@
-name: Publish approved posts
-# Merging a pull request that adds a folder under posts/ is the approval.
+name: Publish approved posts NOW (manual)
+# Approved (merged) reels normally go live at 19:00 IST, one per day, via the always-on loop
+# (scripts/ig.py due). Run this by hand only to post everything approved immediately.
 on:
-  push:
-    branches: [main]
-    paths: ["posts/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +17,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
         run: python scripts/ig.py publish
       - name: Record what was published
         if: always()

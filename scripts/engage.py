@@ -4,11 +4,13 @@
    (e.g. "Birthday") gets a private DM with that card's link plus a short public reply.
 2. DMs: a direct message containing a keyword (in the last 24 hours) gets the link back.
 Everything handled is remembered in data/engaged.json so nobody is messaged twice.
-Comments without a keyword are left for a human and listed in data/engaged.json "to_review".
+Every other comment also gets the card link by DM plus a fitting public reply (thank-you for
+compliments, "send it to them" for friend tags). Complaints or anything bad for the brand are never
+answered; they are listed in data/engaged.json "to_review".
 
 Env: IG_TOKEN, IG_USER_ID, DRY_RUN=1 to only print what would be sent.
 """
-import json, random, sys
+import json, os, random, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -44,8 +46,46 @@ def match_keyword(text):
 
 
 def dm_text(kw, info):
-    return info.get("dm") or (f"Hey! Here's the {kw.lower()} card link 💌\n{info['url']}\n\n"
+    if info.get("dm"):
+        return info["dm"].replace("{url}", info["url"])
+    return (f"Hey! Here's the {kw.lower()} card link 💌\n{info['url']}\n\n"
                               "Make it personal: add their name, your photos and your words ✨")
+
+
+STORY_REPLIES = ["Hehe same 🥹💜", "Sahi jawab 😌💗", "Haha we knew it 😄💝", "Aww 🥺 noted!"]
+THANKS = ["Thank you 💗", "Aww thank you 🥹💗", "Means a lot 💝", "Thank you so much ✨", "🥹💗💗"]
+TAG_REPLIES = ["Send it to them 😉 Link in your DMs 💌", "They deserve this one 🥹 Check your DMs 💗"]
+THANKS_DM = ["Thank you 💗 Sent you the link in DM 💌", "Aww thank you 🥹 Check your DMs 💗",
+             "Means a lot 💝 Link bhej diya DM mein", "Thank you so much ✨ Check your inbox 💌"]
+QUESTION_WORDS = ["?", "price", "kitna", "kitne", "cost", "how", "kaise", "kaha", "kahan", "where",
+                  "link", "buy", "order", "kya hai", "what is", "app", "website", "send me", "bhejo", "chahiye"]
+POSITIVE = ["love", "cute", "nice", "wow", "beautiful", "amazing", "awesome", "omg", "best", "great",
+            "sweet", "pyaara", "pyara", "mast", "superb", "lovely", "so good", "crying"]
+NEGATIVE = ["scam", "fake", "fraud", "worst", "bad", "hate", "useless", "bakwas", "refund", "chor",
+            "cheat", "loot", "waste", "complaint", "not working", "doesn't work", "didn't get", "nahi mila",
+            "paisa wapas", "ghatiya", "bekar", "faltu", "spam", "cringe", "money back", "never received"]
+POSITIVE_EMOJI = set("❤🧡💛💚💙💜🤍💗💖💕💞💓💘😍🥹🥰😭😊🔥✨👏🙌💝")
+
+
+def classify(text):
+    t = (text or "").lower().strip()
+    if any(w in t for w in NEGATIVE):
+        return "negative"          # never auto-reply; a human should handle it
+    if any(w in t for w in QUESTION_WORDS):
+        return "question"
+    if "@" in t:
+        return "tag"
+    stripped = re.sub(r"[\s\W_]+", "", t)
+    if any(w in t for w in POSITIVE) or (t and (not stripped or all(ch in POSITIVE_EMOJI for ch in t if not ch.isspace()))):
+        return "positive"
+    return "other"
+
+
+def default_link():
+    for kw, info in LINKS.items():
+        if not kw.startswith("_") and info.get("url"):
+            return kw, info
+    return None, None
 
 
 def send(path, payload):
@@ -55,35 +95,67 @@ def send(path, payload):
     return ig.call("POST", path, payload)
 
 
+def post_keyword(info):
+    card = (info.get("tags") or {}).get("card", "")
+    for kw, link in LINKS.items():
+        if kw.lower() == card.lower() and link.get("url"):
+            return kw, link
+    return None
+
+
 def handle_comments(state):
+    """One API call fetches recent posts with their comments (keeps well under rate limits)."""
     done = set(state["comments"])
-    for post_id, info in ig.load_published().items():
-        age = NOW - datetime.fromisoformat(info["published_at"])
-        if age > timedelta(days=7):  # private replies are only allowed within 7 days
+    by_media = {v["media_id"]: (k, v) for k, v in ig.load_published().items()}
+    try:
+        media = ig.call("GET", f"{ig.IG_ID}/media", {
+            "fields": "id,timestamp,comments_count,"
+                      "comments.limit(50){id,text,username,timestamp,from,replies{from}}",
+            "limit": 10}).get("data", [])
+    except Exception as e:
+        print(f"media/comments fetch failed: {e}")
+        return
+    for m in media:
+        ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
+        if NOW - ts > timedelta(days=7):  # private replies are only allowed within 7 days
             continue
-        try:
-            data = ig.call("GET", f"{info['media_id']}/comments",
-                           {"fields": "id,text,username,timestamp,from", "limit": 50}).get("data", [])
-        except Exception as e:
-            print(f"comments failed for {post_id}: {e}")
-            continue
+        post_id, info = by_media.get(m["id"], (f"media-{m['id']}", {"tags": {}}))
+        data = (m.get("comments") or {}).get("data", [])
+        visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
+        hidden = max(0, m.get("comments_count", 0) - visible)
+        if hidden != state.setdefault("invisible", {}).get(post_id):
+            state["invisible"][post_id] = hidden
+            if hidden:
+                print(f"{post_id}: {hidden} comment(s) not visible to the API (private accounts); answer in the app")
         for c in data:
             if c["id"] in done or (c.get("from") or {}).get("id") == ig.IG_ID:
                 continue
+            if any((r.get("from") or {}).get("id") == ig.IG_ID for r in (c.get("replies") or {}).get("data", [])):
+                done.add(c["id"])  # already answered (e.g. by the webhook or an earlier run)
+                continue
             kw, link = match_keyword(c.get("text"))
-            if kw:
-                try:
-                    send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
-                                                  "message": {"text": dm_text(kw, link)}})
-                    send(f"{c['id']}/replies", {"message": random.choice(PUBLIC_REPLIES)})
-                    print(f"replied to @{c.get('username')} on {post_id} ({kw})")
-                except Exception as e:
-                    print(f"reply failed for comment {c['id']}: {e}")
-                    continue
-            else:
-                state["to_review"].append({"post": post_id, "user": c.get("username"),
-                                           "text": c.get("text"), "at": c.get("timestamp")})
-                print(f"to review: @{c.get('username')}: {c.get('text')}")
+            kind = "keyword" if kw else classify(c.get("text"))
+            try:
+                if kind != "negative":
+                    if not link:
+                        kw, link = (post_keyword(info) or default_link())
+                    if link:
+                        send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
+                                                      "message": {"text": dm_text(kw, link)}})
+                    pool = {"positive": THANKS_DM, "tag": TAG_REPLIES}.get(kind, PUBLIC_REPLIES)
+                    send(f"{c['id']}/replies", {"message": random.choice(pool)})
+                    try:  # like every comment that isn't a complaint
+                        send(f"{ig.IG_ID}/likes", {"comment_id": c["id"]})
+                    except Exception as e:
+                        print(f"like failed: {e}")
+                else:  # complaints / anything bad for the brand: no reply, a person decides
+                    state["to_review"].append({"post": post_id, "user": c.get("username"),
+                                               "text": c.get("text"), "at": c.get("timestamp"),
+                                               "kind": kind})
+                print(f"{kind}: @{c.get('username')}: {c.get('text')}")
+            except Exception as e:
+                print(f"reply failed for comment {c['id']}: {e}")
+                continue
             done.add(c["id"])
     state["comments"] = sorted(done)[-2000:]
     state["to_review"] = state["to_review"][-200:]
@@ -94,7 +166,7 @@ def handle_dms(state):
     try:
         convs = ig.call("GET", f"{ig.IG_ID}/conversations",
                         {"platform": "instagram",
-                         "fields": "messages.limit(5){id,message,from,created_time}"}).get("data", [])
+                         "fields": "messages.limit(5){id,message,from,created_time,story}"}).get("data", [])
     except Exception as e:
         print(f"conversations failed: {e}")
         return
@@ -108,6 +180,19 @@ def handle_dms(state):
                 done.add(m["id"])
                 continue
             kw, link = match_keyword(m.get("message"))
+            if not kw and m.get("story"):
+                # reply to one of our question stories (e.g. "1", "2", an emoji): answer warmly + link
+                kw, link = default_link()
+                if link:
+                    try:
+                        send(f"{ig.IG_ID}/messages", {"recipient": {"id": sender}, "message": {"text":
+                             random.choice(STORY_REPLIES) + "\n\n" + dm_text(kw, link)}})
+                        print("answered a story reply")
+                    except Exception as e:
+                        print(f"story reply failed: {e}")
+                        continue
+                done.add(m["id"])
+                continue
             if kw:
                 try:
                     send(f"{ig.IG_ID}/messages", {"recipient": {"id": sender},
@@ -125,6 +210,7 @@ if __name__ == "__main__":
         sys.exit("IG_TOKEN and IG_USER_ID must be set")
     st = load_state()
     handle_comments(st)
-    handle_dms(st)
+    if os.environ.get("ENGAGE_SKIP_DMS") != "1":
+        handle_dms(st)
     if not ig.DRY:
         STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
