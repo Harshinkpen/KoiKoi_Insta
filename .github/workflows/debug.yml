@@ -1,5 +1,11 @@
 name: Debug (read-only)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "ig.py command to run (comments, testpoll)"
+        required: false
+        default: comments
 jobs:
   debug:
     runs-on: ubuntu-latest
@@ -10,4 +16,5 @@ jobs:
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python scripts/ig.py comments
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
+        run: python scripts/ig.py ${{ inputs.command || 'comments' }}

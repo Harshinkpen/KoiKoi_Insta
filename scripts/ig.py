@@ -380,6 +380,32 @@ def cmd_due():
             cmd_stories()
 
 
+def cmd_testpoll():
+    """Never publishes: tries poll_attachment formats on an unpublished reel container and reports
+    which one Instagram accepts (containers expire on their own after 24 h)."""
+    video = f"{BASE}/assets/footage/sorry-rohan-01.mp4"
+    formats = [
+        {"options": ["Yes 🥺", "Obviously 💜"]},
+        {"options": [{"text": "Yes 🥺"}, {"text": "Obviously 💜"}]},
+        {"question": "Would you send this?", "options": [{"text": "Yes 🥺"}, {"text": "Obviously 💜"}]},
+        ["Yes 🥺", "Obviously 💜"],
+    ]
+    for f in formats:
+        try:
+            cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video,
+                                                 "caption": "test", "poll_attachment": json.dumps(f, ensure_ascii=False)})["id"]
+            print("ACCEPTED", json.dumps(f, ensure_ascii=False), cid)
+        except Exception as e:
+            print("rejected", json.dumps(f, ensure_ascii=False), str(e)[:260])
+    try:
+        cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video, "caption": "test",
+                                             "is_comment_prompt_used": True})["id"]
+        print("comment prompt ACCEPTED", cid)
+    except Exception as e:
+        print("comment prompt rejected", str(e)[:260])
+    print("nothing published")
+
+
 def cmd_check():
     me = call("GET", IG_ID, {"fields": "username,media_count"})
     print(f"Token OK. Posting account: @{me.get('username')} ({me.get('media_count')} posts)")
@@ -426,7 +452,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "testpoll": cmd_testpoll, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
