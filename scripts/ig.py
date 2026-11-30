@@ -156,9 +156,10 @@ def pick_music(post):
     return None
 
 
-def cmd_publish():
+def cmd_publish(limit=None):
     published = load_published()
     failed = False
+    count = 0
     for post_dir in sorted((ROOT / "posts").iterdir()):
         spec = post_dir / "post.json"
         if post_dir.name.startswith("_") or not spec.exists() or post_dir.name in published:
@@ -182,12 +183,16 @@ def cmd_publish():
             failed = True
             continue
         print(f"published {post_dir.name} -> {media_id}")
+        count += 1
         if not DRY:
             published[post_dir.name] = {
                 "media_id": media_id, "type": post["type"], "tags": post.get("tags", {}),
                 "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             PUBLISHED.write_text(json.dumps(published, indent=2) + "\n")
-    sys.exit(1 if failed else 0)
+        if limit and count >= limit:
+            break
+    if limit is None:
+        sys.exit(1 if failed else 0)
 
 
 def cmd_insights():
@@ -332,9 +337,12 @@ def cmd_comments():
         print(f"DMs error {e}")
 
 
+REEL_TIME = os.environ.get("REEL_TIME", "19:00")  # IST; approved reels go live at this time, one per day
+
+
 def cmd_due():
     """Run time-based jobs that GitHub's own timer often skips. Safe to call every minute:
-    insights once a day after 09:00 IST, the day's story once after 19:47 IST."""
+    insights once a day after 09:00 IST, one approved reel after 19:00 IST, the day's story after 19:47."""
     ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
     today = ist.date().isoformat()
     hm = ist.strftime("%H:%M")
@@ -348,6 +356,13 @@ def cmd_due():
         if last != today:
             print("due: insights")
             cmd_insights()
+    if hm >= REEL_TIME:
+        pub = load_published()
+        posted = any(datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
+                     for v in pub.values())
+        if not posted:
+            print("due: reel")
+            cmd_publish(limit=1)
     if hm >= "19:47":
         done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
         posted_today = any(datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today

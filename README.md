@@ -5,7 +5,7 @@ Makes, publishes, and learns from Instagram content for the Koi Koi page. Runs e
 ## How it works
 
 1. Claude adds a new post as a folder under `posts/` (media + `post.json`) and opens a pull request.
-2. **Merging the pull request is the approval.** The `Publish approved posts` workflow then publishes it to Instagram and records it in `data/published.json`.
+2. **Merging the pull request is the approval.** Approved reels go live at **19:00 IST**, one per day, oldest first (the always-on `Engage` loop runs `scripts/ig.py due`). To post immediately, run `Publish approved posts NOW` by hand.
 3. The `Collect insights` workflow runs daily at 09:00 IST and appends a snapshot per post (first 30 days) to `data/metrics.csv`.
 4. Claude reads `data/metrics.csv`, updates `LEARNINGS.md`, and shapes the next posts around what is working.
 
