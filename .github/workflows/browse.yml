@@ -1,0 +1,35 @@
+name: Browse dev site
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "JSON list of browser steps (see scripts/browse.py)"
+        required: true
+      tag:
+        description: "Name for this run's output folder"
+        required: true
+permissions:
+  contents: write
+jobs:
+  browse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.* && python -m playwright install --with-deps chromium
+      - env:
+          STEPS: ${{ inputs.steps }}
+          DEV_LOGIN: ${{ secrets.DEV_LOGIN }}
+          DEV_PASSWORD: ${{ secrets.DEV_PASSWORD }}
+        run: python scripts/browse.py
+      - name: Save output to the browse branch
+        run: |
+          git config user.name "koikoi-bot"
+          git config user.email "koikoi-bot@users.noreply.github.com"
+          git fetch -q origin browse || true
+          git checkout -q -B browse origin/browse 2>/dev/null || git checkout -q --orphan browse
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p "runs/${{ inputs.tag }}" && cp -r out/* "runs/${{ inputs.tag }}/"
+          git add "runs/${{ inputs.tag }}"
+          git commit -q -m "browse ${{ inputs.tag }}" && git push -q origin browse

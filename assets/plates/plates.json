@@ -1,0 +1,4 @@
+{
+  "_note": "Laptop scenes for card recordings. quad = screen corners TL, TR, BL, BR in the 1080x1920 frame.",
+  "laptop-purple": {"image": "assets/plates/laptop-purple.png", "quad": [[0,483],[1060,527],[19,1302],[1106,1141]], "cta_color": "#8730F5", "cta_text_color": "white"}
+}

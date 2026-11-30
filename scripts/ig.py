@@ -80,6 +80,13 @@ def publish_post(post_dir, post):
     ai = {"is_ai_generated": True} if post.get("is_ai_generated", True) else {}
     if kind == "reel":
         extra = {"cover_url": media_url(post_dir, post["cover"])} if post.get("cover") else {}
+        if post.get("poll"):  # caption add-on: {"option_a": "...", "option_b": "...", (option_c, option_d)}
+            poll = {k: v for k, v in post["poll"].items() if k.startswith("option_")}
+            extra["poll_attachment"] = json.dumps(poll, ensure_ascii=False)
+            if post["poll"].get("extended"):
+                extra["is_poll_duration_extended"] = True
+        elif post.get("comment_prompt"):
+            extra["is_comment_prompt_used"] = True
         if post.get("audio_id"):
             # Licensed Instagram music (Audio API). Our videos carry a silent track, so video_volume=0.
             extra["audio_configuration"] = {"audio_id": str(post["audio_id"]),
@@ -156,14 +163,22 @@ def pick_music(post):
     return None
 
 
-def cmd_publish():
+def cmd_publish(limit=None):
     published = load_published()
     failed = False
+    count = 0
     for post_dir in sorted((ROOT / "posts").iterdir()):
         spec = post_dir / "post.json"
         if post_dir.name.startswith("_") or not spec.exists() or post_dir.name in published:
             continue
         post = json.loads(spec.read_text())
+        card = (post.get("tags") or {}).get("card")
+        links = json.loads((ROOT / "assets" / "links.json").read_text())
+        if card and not any(k.lower() == card.lower() and v.get("url") for k, v in links.items()
+                            if not k.startswith("_")):
+            print(f"SKIPPED {post_dir.name}: no DM link for card '{card}' in assets/links.json yet")
+            failed = True
+            continue
         if post.get("needs_music") and not post.get("audio_id"):
             track = pick_music(post)
             if not track:
@@ -182,12 +197,16 @@ def cmd_publish():
             failed = True
             continue
         print(f"published {post_dir.name} -> {media_id}")
+        count += 1
         if not DRY:
             published[post_dir.name] = {
                 "media_id": media_id, "type": post["type"], "tags": post.get("tags", {}),
                 "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             PUBLISHED.write_text(json.dumps(published, indent=2) + "\n")
-    sys.exit(1 if failed else 0)
+        if limit and count >= limit:
+            break
+    if limit is None:
+        sys.exit(1 if failed else 0)
 
 
 def cmd_insights():
@@ -284,8 +303,9 @@ def cmd_testaudio():
 STORIES_PUBLISHED = ROOT / "data" / "stories_published.json"
 
 
-def cmd_stories():
-    """Publish the next due story from stories/<id>/ (story.json + media). One per run."""
+def cmd_stories(slot=None):
+    """Publish the next due story from stories/<id>/ (story.json + media). One per run.
+    story.json "slot": "13:00" or "19:47" (IST, default 19:47); with slot given, only that slot's stories."""
     done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
     today = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
     folder = ROOT / "stories"
@@ -296,19 +316,84 @@ def cmd_stories():
         st = json.loads(spec.read_text())
         if st.get("post_on", today) > today:
             continue
+        if slot and st.get("slot", "19:47") != slot:
+            continue
         name = st["media"]
         key = "video_url" if is_video(name) else "image_url"
+        if not is_video(name) and not name.lower().endswith((".jpg", ".jpeg")):
+            raise ValueError("story images must be JPEG")
         params = {"media_type": "STORIES", key: f"{BASE}/stories/{d.name}/{urllib.parse.quote(name)}"}
         cid = call("POST", f"{IG_ID}/media", params)["id"]
         wait_ready(cid)
         mid = call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
         print(f"story {d.name} -> {mid}")
         if not DRY:
-            done[d.name] = {"media_id": mid, "tags": st.get("tags", {}),
+            done[d.name] = {"media_id": mid, "tags": st.get("tags", {}), "slot": st.get("slot", "19:47"),
                             "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             STORIES_PUBLISHED.write_text(json.dumps(done, indent=2) + "\n")
         return
     print("no story due")
+
+
+def cmd_comments():
+    """Read-only debug: list every comment (and replies) on tracked posts, plus recent DMs."""
+    for name, info in load_published().items():
+        try:
+            m = call("GET", info["media_id"], {"fields": "comments_count,permalink"})
+            print(f"{name}: {m}")
+            data = call("GET", f"{info['media_id']}/comments",
+                        {"fields": "id,text,username,timestamp,hidden,from,replies{id,text,username}", "limit": 50})
+            for c in data.get("data", []):
+                print("  ", json.dumps(c, ensure_ascii=False)[:300])
+        except Exception as e:
+            print(f"{name}: error {e}")
+    try:
+        convs = call("GET", f"{IG_ID}/conversations", {"platform": "instagram",
+                     "fields": "updated_time,messages.limit(3){message,from,created_time}"})
+        for c in convs.get("data", [])[:10]:
+            print("DM", json.dumps(c, ensure_ascii=False)[:300])
+    except Exception as e:
+        print(f"DMs error {e}")
+
+
+REEL_TIME = os.environ.get("REEL_TIME", "19:00")  # IST; approved reels go live at this time, one per day
+
+
+def cmd_due():
+    """Run time-based jobs that GitHub's own timer often skips. Safe to call every minute:
+    insights once a day after 09:00 IST, one approved reel after 19:00 IST, the day's story after 19:47."""
+    ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    today = ist.date().isoformat()
+    hm = ist.strftime("%H:%M")
+    if hm >= "09:00":
+        last = ""
+        if METRICS.exists():
+            rows = list(csv.DictReader(METRICS.open()))
+            if rows:
+                last_utc = datetime.fromisoformat(rows[-1]["snapshot_at"])
+                last = last_utc.astimezone(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+        if last != today:
+            print("due: insights")
+            cmd_insights()
+    if hm >= REEL_TIME:
+        pub = load_published()
+        # at most one reel per evening slot: skip if a reel went out in the last 12 hours
+        posted = any(datetime.now(timezone.utc) - datetime.fromisoformat(v["published_at"]) < timedelta(hours=12)
+                     for v in pub.values())
+        if not posted:
+            print("due: reel")
+            cmd_publish(limit=1)
+    done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
+    for slot in ("13:00", "19:47"):
+        if hm < slot:
+            continue
+        posted = any(v.get("slot", "19:47") == slot and
+                     datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
+                     for v in done.values())
+        if not posted:
+            print(f"due: story {slot}")
+            cmd_stories(slot=slot)
+            done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
 
 
 def cmd_check():
@@ -357,7 +442,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "testpoll": cmd_testpoll, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):

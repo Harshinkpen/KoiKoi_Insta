@@ -1,24 +1,50 @@
 name: Engage (comments + DMs)
+# Keeps one run active at all times: each run checks every ~40 s for ~5.5 hours, then starts the
+# next run itself. The schedule below is only a safety net in case a chain breaks.
+# (The instant webhook in api/webhook.py on Vercel can replace this later.)
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: ig-engage
+  actions: write
+concurrency:
+  group: ig-engage
+  cancel-in-progress: false
 jobs:
   engage:
     runs-on: ubuntu-latest
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - env:
+      - name: Reply to comments and DMs (checks every ~40 seconds)
+        env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python scripts/engage.py
-      - run: |
+        run: |
           git config user.name "koikoi-bot"
           git config user.email "koikoi-bot@users.noreply.github.com"
-          git add data/engaged.json
-          git diff --cached --quiet || (git commit -m "Engagement state" && git pull --rebase && git push)
+          end=$(( $(date +%s) + 330*60 ))
+          i=0
+          while [ $(date +%s) -lt $end ]; do
+            i=$((i+1))
+            git pull -q --rebase origin main || git reset -q --hard origin/main || true   # see newly approved posts + publish records
+            # DMs every other round to stay well inside Instagram's rate limits
+            if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
+            python scripts/engage.py || true
+            # daily jobs GitHub's timer tends to skip (insights 09:00, story 19:47 IST); no-ops otherwise
+            MEDIA_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/main" python scripts/ig.py due || true
+            if [ -n "$(git status --porcelain data)" ]; then
+              git add data
+              (git commit -q -m "Engagement / daily job state" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
+            fi
+            sleep 40
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run engage.yml --repo "${{ github.repository }}" --ref main
