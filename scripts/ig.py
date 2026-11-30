@@ -358,7 +358,8 @@ def cmd_due():
             cmd_insights()
     if hm >= REEL_TIME:
         pub = load_published()
-        posted = any(datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
+        # at most one reel per evening slot: skip if a reel went out in the last 12 hours
+        posted = any(datetime.now(timezone.utc) - datetime.fromisoformat(v["published_at"]) < timedelta(hours=12)
                      for v in pub.values())
         if not posted:
             print("due: reel")
