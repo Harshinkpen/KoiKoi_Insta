@@ -43,6 +43,10 @@ def handle_comment(v):
                                                  "message": {"text": engage.dm_text(kw, link)}})
     pool = {"positive": engage.THANKS_DM, "tag": engage.TAG_REPLIES}.get(kind, engage.PUBLIC_REPLIES)
     ig.call("POST", f"{cid}/replies", {"message": random.choice(pool)})
+    try:
+        ig.call("POST", f"{ig.IG_ID}/likes", {"comment_id": cid})
+    except Exception as e:
+        print(f"like failed: {e}")
     print(f"replied instantly ({kind}) to {(v.get('from') or {}).get('username')}")
 
 

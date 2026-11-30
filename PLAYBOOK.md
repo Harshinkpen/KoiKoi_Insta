@@ -29,3 +29,12 @@ proposal, photo puzzle, gratitude, bro, saheli). Audience: Gen Z India. Captions
 - Never bake copyrighted songs into videos. Only Instagram-attached music or audio in `assets/audio/`.
 - Don't post more than one reel a day; don't merge PRs; don't touch secrets.
 - Commit messages end with the attribution lines used in this repo.
+
+## Engagement (added 30 Nov)
+- Every reel gets ONE caption add-on: a poll (`"poll": {"option_a": "...", "option_b": "..."}`, 2-4 options,
+  short, playful, about the card's feeling) OR `"comment_prompt": true`. Alternate them and tag which in `tags.addon`.
+- Two stories a day: 13:00 IST a question card (`scripts/make_story_card.py`, `slot: "13:00"`, card.json with
+  question + 2 options + "Reply 1 or 2 👇"), 19:47 IST a laptop-format video story with `DM "<Keyword>" for link`.
+  Story replies are answered automatically with a warm line + link. Polls/stickers inside stories are not
+  possible through the API, so question cards ask for replies instead.
+- Good comments are liked automatically; complaints are never answered or liked.

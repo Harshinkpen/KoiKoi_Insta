@@ -52,6 +52,7 @@ def dm_text(kw, info):
                               "Make it personal: add their name, your photos and your words ✨")
 
 
+STORY_REPLIES = ["Hehe same 🥹💜", "Sahi jawab 😌💗", "Haha we knew it 😄💝", "Aww 🥺 noted!"]
 THANKS = ["Thank you 💗", "Aww thank you 🥹💗", "Means a lot 💝", "Thank you so much ✨", "🥹💗💗"]
 TAG_REPLIES = ["Send it to them 😉 Link in your DMs 💌", "They deserve this one 🥹 Check your DMs 💗"]
 THANKS_DM = ["Thank you 💗 Sent you the link in DM 💌", "Aww thank you 🥹 Check your DMs 💗",
@@ -143,6 +144,10 @@ def handle_comments(state):
                                                       "message": {"text": dm_text(kw, link)}})
                     pool = {"positive": THANKS_DM, "tag": TAG_REPLIES}.get(kind, PUBLIC_REPLIES)
                     send(f"{c['id']}/replies", {"message": random.choice(pool)})
+                    try:  # like every comment that isn't a complaint
+                        send(f"{ig.IG_ID}/likes", {"comment_id": c["id"]})
+                    except Exception as e:
+                        print(f"like failed: {e}")
                 else:  # complaints / anything bad for the brand: no reply, a person decides
                     state["to_review"].append({"post": post_id, "user": c.get("username"),
                                                "text": c.get("text"), "at": c.get("timestamp"),
@@ -161,7 +166,7 @@ def handle_dms(state):
     try:
         convs = ig.call("GET", f"{ig.IG_ID}/conversations",
                         {"platform": "instagram",
-                         "fields": "messages.limit(5){id,message,from,created_time}"}).get("data", [])
+                         "fields": "messages.limit(5){id,message,from,created_time,story}"}).get("data", [])
     except Exception as e:
         print(f"conversations failed: {e}")
         return
@@ -175,6 +180,19 @@ def handle_dms(state):
                 done.add(m["id"])
                 continue
             kw, link = match_keyword(m.get("message"))
+            if not kw and m.get("story"):
+                # reply to one of our question stories (e.g. "1", "2", an emoji): answer warmly + link
+                kw, link = default_link()
+                if link:
+                    try:
+                        send(f"{ig.IG_ID}/messages", {"recipient": {"id": sender}, "message": {"text":
+                             random.choice(STORY_REPLIES) + "\n\n" + dm_text(kw, link)}})
+                        print("answered a story reply")
+                    except Exception as e:
+                        print(f"story reply failed: {e}")
+                        continue
+                done.add(m["id"])
+                continue
             if kw:
                 try:
                     send(f"{ig.IG_ID}/messages", {"recipient": {"id": sender},

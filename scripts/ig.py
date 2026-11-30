@@ -80,6 +80,13 @@ def publish_post(post_dir, post):
     ai = {"is_ai_generated": True} if post.get("is_ai_generated", True) else {}
     if kind == "reel":
         extra = {"cover_url": media_url(post_dir, post["cover"])} if post.get("cover") else {}
+        if post.get("poll"):  # caption add-on: {"option_a": "...", "option_b": "...", (option_c, option_d)}
+            poll = {k: v for k, v in post["poll"].items() if k.startswith("option_")}
+            extra["poll_attachment"] = json.dumps(poll, ensure_ascii=False)
+            if post["poll"].get("extended"):
+                extra["is_poll_duration_extended"] = True
+        elif post.get("comment_prompt"):
+            extra["is_comment_prompt_used"] = True
         if post.get("audio_id"):
             # Licensed Instagram music (Audio API). Our videos carry a silent track, so video_volume=0.
             extra["audio_configuration"] = {"audio_id": str(post["audio_id"]),
@@ -296,8 +303,9 @@ def cmd_testaudio():
 STORIES_PUBLISHED = ROOT / "data" / "stories_published.json"
 
 
-def cmd_stories():
-    """Publish the next due story from stories/<id>/ (story.json + media). One per run."""
+def cmd_stories(slot=None):
+    """Publish the next due story from stories/<id>/ (story.json + media). One per run.
+    story.json "slot": "13:00" or "19:47" (IST, default 19:47); with slot given, only that slot's stories."""
     done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
     today = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
     folder = ROOT / "stories"
@@ -308,15 +316,19 @@ def cmd_stories():
         st = json.loads(spec.read_text())
         if st.get("post_on", today) > today:
             continue
+        if slot and st.get("slot", "19:47") != slot:
+            continue
         name = st["media"]
         key = "video_url" if is_video(name) else "image_url"
+        if not is_video(name) and not name.lower().endswith((".jpg", ".jpeg")):
+            raise ValueError("story images must be JPEG")
         params = {"media_type": "STORIES", key: f"{BASE}/stories/{d.name}/{urllib.parse.quote(name)}"}
         cid = call("POST", f"{IG_ID}/media", params)["id"]
         wait_ready(cid)
         mid = call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
         print(f"story {d.name} -> {mid}")
         if not DRY:
-            done[d.name] = {"media_id": mid, "tags": st.get("tags", {}),
+            done[d.name] = {"media_id": mid, "tags": st.get("tags", {}), "slot": st.get("slot", "19:47"),
                             "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             STORIES_PUBLISHED.write_text(json.dumps(done, indent=2) + "\n")
         return
@@ -371,37 +383,17 @@ def cmd_due():
         if not posted:
             print("due: reel")
             cmd_publish(limit=1)
-    if hm >= "19:47":
-        done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
-        posted_today = any(datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
-                           for v in done.values())
-        if not posted_today:
-            print("due: story")
-            cmd_stories()
-
-
-def cmd_testpoll():
-    """Never publishes: tries poll_attachment formats on an unpublished reel container and reports
-    which one Instagram accepts (containers expire on their own after 24 h)."""
-    video = f"{BASE}/assets/footage/sorry-rohan-01.mp4"
-    formats = [
-        {"option_a": "Yes 🥺", "option_b": "Obviously 💜"},
-        {"question": "Would you send this?", "option_a": "Yes", "option_b": "Obviously"},
-    ]
-    for f in formats:
-        try:
-            cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video,
-                                                 "caption": "test", "poll_attachment": json.dumps(f, ensure_ascii=False)})["id"]
-            print("ACCEPTED", json.dumps(f, ensure_ascii=False), cid)
-        except Exception as e:
-            print("rejected", json.dumps(f, ensure_ascii=False), str(e)[150:600])
-    try:
-        cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video, "caption": "test",
-                                             "is_comment_prompt_used": True})["id"]
-        print("comment prompt ACCEPTED", cid)
-    except Exception as e:
-        print("comment prompt rejected", str(e)[:260])
-    print("nothing published")
+    done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
+    for slot in ("13:00", "19:47"):
+        if hm < slot:
+            continue
+        posted = any(v.get("slot", "19:47") == slot and
+                     datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
+                     for v in done.values())
+        if not posted:
+            print(f"due: story {slot}")
+            cmd_stories(slot=slot)
+            done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
 
 
 def cmd_check():
