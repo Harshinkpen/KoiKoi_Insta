@@ -350,8 +350,7 @@ def cmd_due():
             cmd_insights()
     if hm >= "19:47":
         done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
-        posted_today = any(v.get("published_at", "")[:10] in (today, (ist - timedelta(days=1)).date().isoformat())
-                           and datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
+        posted_today = any(datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
                            for v in done.values())
         if not posted_today:
             print("due: story")
