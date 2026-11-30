@@ -337,7 +337,10 @@ def cmd_stories(slot=None):
 
 def cmd_comments():
     """Read-only debug: list every comment (and replies) on tracked posts, plus recent DMs."""
-    for name, info in load_published().items():
+    tracked = {v["media_id"]: k for k, v in load_published().items()}
+    recent = call("GET", f"{IG_ID}/media", {"fields": "id,timestamp,media_product_type", "limit": 5}).get("data", [])
+    for r in recent:
+        name, info = tracked.get(r["id"], f"untracked {r['timestamp']} {r.get('media_product_type')}"), {"media_id": r["id"]}
         try:
             m = call("GET", info["media_id"], {"fields": "comments_count,permalink"})
             print(f"{name}: {m}")
