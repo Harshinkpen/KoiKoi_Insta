@@ -10,7 +10,7 @@ answered; they are listed in data/engaged.json "to_review".
 
 Env: IG_TOKEN, IG_USER_ID, DRY_RUN=1 to only print what would be sent.
 """
-import json, random, re, sys
+import json, os, random, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -103,63 +103,54 @@ def post_keyword(info):
 
 
 def handle_comments(state):
+    """One API call fetches recent posts with their comments (keeps well under rate limits)."""
     done = set(state["comments"])
-    for post_id, info in ig.load_published().items():
-        age = NOW - datetime.fromisoformat(info["published_at"])
-        if age > timedelta(days=7):  # private replies are only allowed within 7 days
+    by_media = {v["media_id"]: (k, v) for k, v in ig.load_published().items()}
+    try:
+        media = ig.call("GET", f"{ig.IG_ID}/media", {
+            "fields": "id,timestamp,comments_count,"
+                      "comments.limit(50){id,text,username,timestamp,from,replies{from}}",
+            "limit": 10}).get("data", [])
+    except Exception as e:
+        print(f"media/comments fetch failed: {e}")
+        return
+    for m in media:
+        ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
+        if NOW - ts > timedelta(days=7):  # private replies are only allowed within 7 days
             continue
-        try:
-            data = ig.call("GET", f"{info['media_id']}/comments",
-                           {"fields": "id,text,username,timestamp,from,replies{id,from}", "limit": 50}).get("data", [])
-        except Exception as e:
-            print(f"comments failed for {post_id}: {e}")
-            continue
-        # Instagram hides comments from private/restricted accounts from apps. Count them so a person
-        # knows to answer those by hand in the app.
-        try:
-            total = ig.call("GET", info["media_id"], {"fields": "comments_count"}).get("comments_count", 0)
-            visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
-            hidden = max(0, total - visible)
-            state.setdefault("invisible", {})[post_id] = hidden
+        post_id, info = by_media.get(m["id"], (f"media-{m['id']}", {"tags": {}}))
+        data = (m.get("comments") or {}).get("data", [])
+        visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
+        hidden = max(0, m.get("comments_count", 0) - visible)
+        if hidden != state.setdefault("invisible", {}).get(post_id):
+            state["invisible"][post_id] = hidden
             if hidden:
                 print(f"{post_id}: {hidden} comment(s) not visible to the API (private accounts); answer in the app")
-        except Exception as e:
-            print(f"count failed for {post_id}: {e}")
         for c in data:
             if c["id"] in done or (c.get("from") or {}).get("id") == ig.IG_ID:
                 continue
             if any((r.get("from") or {}).get("id") == ig.IG_ID for r in (c.get("replies") or {}).get("data", [])):
-                done.add(c["id"])  # already answered (e.g. instantly by the webhook)
+                done.add(c["id"])  # already answered (e.g. by the webhook or an earlier run)
                 continue
             kw, link = match_keyword(c.get("text"))
-            if kw:
-                try:
-                    send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
-                                                  "message": {"text": dm_text(kw, link)}})
-                    send(f"{c['id']}/replies", {"message": random.choice(PUBLIC_REPLIES)})
-                    print(f"replied to @{c.get('username')} on {post_id} ({kw})")
-                except Exception as e:
-                    print(f"reply failed for comment {c['id']}: {e}")
-                    continue
-            else:
-                kind = classify(c.get("text"))
-                try:
-                    if kind != "negative":
-                        # Every comment that isn't a complaint gets the card link by DM + a public reply.
-                        pk, plink = (post_keyword(info) or default_link())
-                        if plink:
-                            send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
-                                                          "message": {"text": dm_text(pk, plink)}})
-                        replies = {"positive": THANKS_DM, "tag": TAG_REPLIES}.get(kind, PUBLIC_REPLIES)
-                        send(f"{c['id']}/replies", {"message": random.choice(replies)})
-                    else:  # complaints / anything bad for the brand: no reply, a person decides
-                        state["to_review"].append({"post": post_id, "user": c.get("username"),
-                                                   "text": c.get("text"), "at": c.get("timestamp"),
-                                                   "kind": kind})
-                    print(f"{kind}: @{c.get('username')}: {c.get('text')}")
-                except Exception as e:
-                    print(f"reply failed for comment {c['id']}: {e}")
-                    continue
+            kind = "keyword" if kw else classify(c.get("text"))
+            try:
+                if kind != "negative":
+                    if not link:
+                        kw, link = (post_keyword(info) or default_link())
+                    if link:
+                        send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
+                                                      "message": {"text": dm_text(kw, link)}})
+                    pool = {"positive": THANKS_DM, "tag": TAG_REPLIES}.get(kind, PUBLIC_REPLIES)
+                    send(f"{c['id']}/replies", {"message": random.choice(pool)})
+                else:  # complaints / anything bad for the brand: no reply, a person decides
+                    state["to_review"].append({"post": post_id, "user": c.get("username"),
+                                               "text": c.get("text"), "at": c.get("timestamp"),
+                                               "kind": kind})
+                print(f"{kind}: @{c.get('username')}: {c.get('text')}")
+            except Exception as e:
+                print(f"reply failed for comment {c['id']}: {e}")
+                continue
             done.add(c["id"])
     state["comments"] = sorted(done)[-2000:]
     state["to_review"] = state["to_review"][-200:]
@@ -201,6 +192,7 @@ if __name__ == "__main__":
         sys.exit("IG_TOKEN and IG_USER_ID must be set")
     st = load_state()
     handle_comments(st)
-    handle_dms(st)
+    if os.environ.get("ENGAGE_SKIP_DMS") != "1":
+        handle_dms(st)
     if not ig.DRY:
         STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
