@@ -445,7 +445,7 @@ def cmd_check():
 
 
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "testpoll": cmd_testpoll, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
