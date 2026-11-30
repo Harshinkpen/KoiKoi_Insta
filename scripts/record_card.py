@@ -1,7 +1,7 @@
 """Record a Koi Koi card playing on a desktop screen (runs on GitHub Actions).
 
 Usage: CARD_URL=https://dev.koikoiapp.com/p/xxxx python scripts/record_card.py
-Writes out/card.webm (1440x900) and out/steps.txt. Plays the card like a person: waits for each
+Writes out/card.webm (VIEWPORT, default 1152x720) and out/steps.txt. Plays the card like a person: waits for each
 scene's animation, then clicks the main button (or the main clickable thing, e.g. an envelope).
 Never clicks share / WhatsApp / payment / "make another" buttons.
 """
@@ -13,6 +13,9 @@ OUT = Path("out"); OUT.mkdir(exist_ok=True)
 URL = os.environ["CARD_URL"]
 MAX_SECONDS = int(os.environ.get("MAX_SECONDS", "75"))
 PAUSE = float(os.environ.get("PAUSE", "3.2"))
+W, H = (int(v) for v in os.environ.get("VIEWPORT", "1152x720").split("x"))  # smaller = bigger content on the laptop
+STOP_AFTER = re.compile(os.environ.get("STOP_AFTER", r"forgive|yes|accept|open my gift"), re.I)
+END_HOLD = float(os.environ.get("END_HOLD", "7"))
 SKIP = re.compile(r"mute|music|sound|share|whatsapp|copy|pay|buy|create|make another|koi ?koi|replay|download|instagram", re.I)
 log = open(OUT / "steps.txt", "w")
 
@@ -42,8 +45,8 @@ JS_CANDIDATES = """
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-    ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1,
-                        record_video_dir=str(OUT), record_video_size={"width": 1440, "height": 900})
+    ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
+                        record_video_dir=str(OUT), record_video_size={"width": W, "height": H})
     page = ctx.new_page()
     t0 = time.time()
     page.goto(URL, wait_until="load", timeout=90000)
@@ -70,7 +73,11 @@ with sync_playwright() as p:
         page.mouse.click(c["x"], c["y"])
         log.write(f"{time.time()-t0:5.1f}s click {c['kind']} '{c['text']}' at {int(c['x'])},{int(c['y'])}\n")
         log.flush()
-    page.wait_for_timeout(3000)
+        if STOP_AFTER.search(c["text"] or ""):
+            log.write(f"final scene after '{c['text']}', holding {END_HOLD}s\n")
+            page.wait_for_timeout(int(END_HOLD * 1000))
+            break
+    page.wait_for_timeout(500)
     video = page.video.path()
     ctx.close(); b.close()
     Path(video).rename(OUT / "card.webm")
