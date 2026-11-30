@@ -1,0 +1,9 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/sorry-laptop-01.mp4",
+ "footage_has_text": true,
+ "keep_cta": true,
+ "hook": "Say sorry like you actually mean it 💜",
+ "cta": "Comment \"Sorry\" For link",
+ "cover_at": 4.5
+}
