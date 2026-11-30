@@ -1,10 +1,9 @@
 {
  "media": "reel.mp4",
- "post_on": "2099-01-01",
+ "post_on": "2026-12-02",
  "tags": {
   "card": "sorry",
   "hook": "name-words",
   "cta": "dm-keyword"
- },
- "_note": "post_on is set to a real date once the Sorry DM link is in assets/links.json"
+ }
 }
