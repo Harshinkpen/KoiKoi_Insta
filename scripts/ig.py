@@ -165,6 +165,13 @@ def cmd_publish(limit=None):
         if post_dir.name.startswith("_") or not spec.exists() or post_dir.name in published:
             continue
         post = json.loads(spec.read_text())
+        card = (post.get("tags") or {}).get("card")
+        links = json.loads((ROOT / "assets" / "links.json").read_text())
+        if card and not any(k.lower() == card.lower() and v.get("url") for k, v in links.items()
+                            if not k.startswith("_")):
+            print(f"SKIPPED {post_dir.name}: no DM link for card '{card}' in assets/links.json yet")
+            failed = True
+            continue
         if post.get("needs_music") and not post.get("audio_id"):
             track = pick_music(post)
             if not track:
