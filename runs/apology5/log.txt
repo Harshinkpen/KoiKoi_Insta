@@ -302,7 +302,7 @@ Message 1
 Message 2
 Message 3
 Add a special note
-99 / 400
+65 / 400
 SHORT ON WORDS? TAP A STARTER
 I can't stand being at odds with you. None of it matters more than you do.
 I let my ego talk when my heart just wanted peace. I choose us.
@@ -385,7 +385,7 @@ Message 1
 Message 2
 Message 3
 Add a special note
-99 / 400
+65 / 400
 SHORT ON WORDS? TAP A STARTER
 I can't stand being at odds with you. None of it matters more than you do.
 I let my ego talk when my heart just wanted peace. I choose us.
@@ -468,7 +468,7 @@ Message 1
 Message 2
 Message 3
 Add a special note
-99 / 400
+65 / 400
 SHORT ON WORDS? TAP A STARTER
 I can't stand being at odds with you. None of it matters more than you do.
 I let my ego talk when my heart just wanted peace. I choose us.
@@ -551,7 +551,7 @@ Message 1
 Message 2
 Message 3
 Add a special note
-99 / 400
+65 / 400
 SHORT ON WORDS? TAP A STARTER
 I can't stand being at odds with you. None of it matters more than you do.
 I let my ego talk when my heart just wanted peace. I choose us.
@@ -696,7 +696,7 @@ Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
 button '🩸
 Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
 
-===== step 9 {"click": "Add a memory", "shot": "s3", "full": true} | https://dev.koikoiapp.com/apology
+===== step 9 {"click": "Add a memory"} | https://dev.koikoiapp.com/apology
 💙
 ✨
 🩵
@@ -763,3 +763,35 @@ button '💞
 Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
 button '🩸
 Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+
+===== step 10 {"click": "Do this later", "shot": "s4", "full": true} | https://dev.koikoiapp.com/apology
+💙
+✨
+🩵
+🥺
+💌
+🌸
+🕊️
+❤️
+🙏
+💜
+🫶
+💐
+Rohan… I Have Something to Say 🥺
+
+I just w|
+
+Add or edit photos after payment
+
+💌 YOUR LETTER FOR ROHAN IS READY
+
+$15.99
+$9.99
+Save 38% 🎉
+💙 Unlock your private link →
+
+🔒 Secure payment · ⚡ Instant access · Link stays active forever
+--- clickable ---
+button '' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
+button '' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+button '💙 Unlock your private link →' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
