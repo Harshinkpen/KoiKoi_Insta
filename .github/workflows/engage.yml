@@ -31,6 +31,7 @@ jobs:
           i=0
           while [ $(date +%s) -lt $end ]; do
             i=$((i+1))
+            git pull -q --rebase origin main || git reset -q --hard origin/main || true   # see newly approved posts + publish records
             # DMs every other round to stay well inside Instagram's rate limits
             if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
             python scripts/engage.py || true
