@@ -62,6 +62,14 @@ with sync_playwright() as p:
     last = None
     while time.time() - t0 < MAX_SECONDS:
         page.wait_for_timeout(int(PAUSE * 1000))
+        # let photos finish loading before moving on (headless CDN loads can lag)
+        for _ in range(16):
+            if page.evaluate("() => [...document.images].filter(i => i.getBoundingClientRect().width > 60)"
+                             ".every(i => i.complete && i.naturalWidth > 0)"):
+                break
+            page.wait_for_timeout(500)
+        if page.evaluate("() => /remember these|memories|photos/i.test(document.body.innerText)"):
+            page.wait_for_timeout(1800)  # linger on the photo scene
         cands = [c for c in page.evaluate(JS_CANDIDATES) if not SKIP.search(c["text"] or "")]
         # ignore tiny corner icons (logo / mute) and prefer labelled, central, large targets
         cands = [c for c in cands if not (c["y"] < 80 and (c["x"] < 120 or c["x"] > 1320))]
