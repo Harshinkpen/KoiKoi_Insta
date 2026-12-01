@@ -1,0 +1,35 @@
+name: List koikoi_builds media (read-only)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/media2.yml]
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List
+        env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+        run: |
+          python3 - <<'EOF' > ../media.txt 2>/dev/null || echo "script error" > ../media.txt
+          import json, os, urllib.request, urllib.parse
+          t = os.environ["T2"].strip(); u = os.environ["U2"].strip()
+          url = "https://graph.facebook.com/v25.0/" + u + "?" + urllib.parse.urlencode({"fields": "followers_count,media_count,media.limit(5){permalink,timestamp,like_count,comments_count}"})
+          r = urllib.request.Request(url, headers={"Authorization": "Bearer " + t})
+          with urllib.request.urlopen(r, timeout=60) as resp: d = json.load(resp)
+          print("followers:", d.get("followers_count"), "posts:", d.get("media_count"))
+          for m in d.get("media", {}).get("data", []): print(m.get("timestamp"), m.get("permalink"), "likes", m.get("like_count"), "comments", m.get("comments_count"))
+          EOF
+          grep -qE "EAA[A-Za-z0-9]{20}" ../media.txt && echo withheld > ../media.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            mkdir -p builds && cp ../media.txt builds/media_now.txt
+            git add builds/media_now.txt && git commit -q -m "media list" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
