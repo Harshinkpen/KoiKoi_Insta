@@ -1,0 +1,29 @@
+IG_TOKEN_2 present: True | prefix: EAAU
+IG_USER_ID_2 present: True | value: 17841473121522384
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+  File "<stdin>", line 11, in get
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1427, in _send_request
+    self.putheader(hdr, value)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1364, in putheader
+    raise ValueError('Invalid header value %r' % (values[i],))
+ValueError: Invalid header value b'Bearer EAAUgPpJ3BqoBTG44eT50vSEVTYM6Xe6RMoUeX4taY4lYlC338CQy695dXUdkdVdMTEPkV9JgDefTtPOH605elVL6M1lU6GOt6ZCakn9ZA7a4ZAdRkheKaDn6V6yLn6ddoZA0XHU7WQCap9ZA3c59UH19yZCzOHAMO0JSPLzevlYreDRakUjHR6WUiHj49mQZA5vyxTf7lHKBNjUjNGb0LXzncAIPrdnrxmMNwkV4YbsLMAytuljU0n5IwZDZD\ntoken'
