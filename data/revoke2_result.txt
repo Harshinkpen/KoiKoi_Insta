@@ -1,4 +1,0 @@
-before: valid = True
-revoke call: 200 {"success": true}
-after: valid = False | {"message": "Error validating access token: The user has not authorized application 1442828000888490.", "code": 190}
-REVOKED: yes
