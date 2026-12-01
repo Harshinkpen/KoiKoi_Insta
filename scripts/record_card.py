@@ -63,7 +63,7 @@ with sync_playwright() as p:
         xvfb = subprocess.Popen(["Xvfb", ":99", "-screen", "0", f"{W}x{H}x24", "-nolisten", "tcp"])
         os.environ["DISPLAY"] = ":99"
         time.sleep(1.5)
-        b = p.chromium.launch(headless=False, args=[
+        b = p.chromium.launch(headless=False, env={**os.environ, "DISPLAY": ":99"}, args=[
             "--autoplay-policy=no-user-gesture-required", "--kiosk", f"--window-size={W},{H}",
             "--window-position=0,0", "--disable-infobars", "--hide-scrollbars"])
         ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1)
