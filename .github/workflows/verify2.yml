@@ -35,7 +35,7 @@ jobs:
           u2 = os.environ.get("U2", "").strip()
           print("ACCOUNT 2")
           print("  secret is clean (no spaces/line breaks):", t2 != "" and not any(c.isspace() for c in t2) and raw2 == raw2.strip())
-          ok, d = get(t2, u2, {"fields": "username,account_type,followers_count,media_count"})
+          ok, d = get(t2, u2, {"fields": "username,followers_count,media_count"})
           print("  token works for user id:", ok, safe(d, ["username", "account_type", "followers_count", "media_count"]))
           ok, d = get(t2, f"{u2}/content_publishing_limit", {"fields": "quota_usage"})
           print("  publishing access:", ok)

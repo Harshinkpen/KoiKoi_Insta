@@ -1,8 +1,0 @@
-ACCOUNT 2
-  secret is clean (no spaces/line breaks): True
-  token works for user id: False {}
-  publishing access: True
-  read media access: True
-ACCOUNT 1 (@twogether)
-  IG_TOKEN works: True {'username': 'twogether_koikoiapp'}
-  IG_MUSIC_TOKEN works: False
