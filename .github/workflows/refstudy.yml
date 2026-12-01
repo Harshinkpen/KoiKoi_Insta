@@ -1,0 +1,75 @@
+name: Study reference account (read-only)
+on:
+  push:
+    branches: [check2]
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch reels via Business Discovery and grab frames of top ones
+        env:
+          T: ${{ secrets.IG_TOKEN_2 }}
+          U: ${{ secrets.IG_USER_ID_2 }}
+          REF: anujbuilds
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir -p out
+          python3 - <<'EOF' > out/log.txt 2>&1 || true
+          import json, os, urllib.request, urllib.parse, subprocess, pathlib
+          t = os.environ["T"].strip(); u = os.environ["U"].strip(); ref = os.environ["REF"]
+          def scrub(s): return str(s).replace(t, "***")
+          def get(params):
+              url = f"https://graph.facebook.com/v25.0/{u}?" + urllib.parse.urlencode(params)
+              r = urllib.request.Request(url, headers={"Authorization": "Bearer " + t})
+              try:
+                  with urllib.request.urlopen(r, timeout=90) as resp: return json.load(resp)
+              except urllib.error.HTTPError as e:
+                  try: return {"error": json.loads(e.read().decode())["error"].get("message", "")[:300]}
+                  except Exception: return {"error": e.code}
+              except Exception as e: return {"error": type(e).__name__}
+          mf = "id,caption,comments_count,like_count,media_type,media_product_type,media_url,permalink,timestamp"
+          media, after, profile = [], None, {}
+          for page in range(6):
+              m = f"media.limit(50){{{mf}}}" if not after else f"media.after({after}).limit(50){{{mf}}}"
+              d = get({"fields": f"business_discovery.username({ref}){{username,name,biography,followers_count,media_count,{m}}}"})
+              if "error" in d:
+                  print("ERROR:", scrub(d["error"])); break
+              bd = d["business_discovery"]
+              profile = {k: bd.get(k) for k in ("username", "name", "biography", "followers_count", "media_count")}
+              md = bd.get("media", {})
+              media += md.get("data", [])
+              after = md.get("paging", {}).get("cursors", {}).get("after")
+              if not after or not md.get("paging", {}).get("next"): break
+          print("profile:", profile, "| media fetched:", len(media))
+          for x in media:
+              x["eng"] = (x.get("like_count") or 0) + 3 * (x.get("comments_count") or 0)
+          reels = [x for x in media if x.get("media_product_type") == "REELS"]
+          reels.sort(key=lambda x: x["eng"], reverse=True)
+          urls = {x["id"]: x.pop("media_url", None) for x in media}
+          json.dump({"profile": profile, "media": media}, open("out/ref.json", "w"), indent=1, ensure_ascii=False)
+          for rank, x in enumerate(reels[:6], 1):
+              src = urls.get(x["id"])
+              if not src: print(rank, "no media_url"); continue
+              d = pathlib.Path(f"out/top{rank}"); d.mkdir()
+              try:
+                  urllib.request.urlretrieve(src, "/tmp/v.mp4")
+                  dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","/tmp/v.mp4"],capture_output=True,text=True).stdout.strip() or 0)
+                  n = 10; step = max(dur / n, 0.5)
+                  subprocess.run(["ffmpeg","-v","error","-i","/tmp/v.mp4","-vf",f"fps=1/{step:.2f},scale=320:-2","-frames:v",str(n+2),str(d/"f%02d.jpg")])
+                  # first 3 seconds densely (hook)
+                  subprocess.run(["ffmpeg","-v","error","-i","/tmp/v.mp4","-t","3","-vf","fps=2,scale=320:-2",str(d/"hook%02d.jpg")])
+                  has_audio = "audio" in subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_type","-of","csv=p=0","/tmp/v.mp4"],capture_output=True,text=True).stdout
+                  json.dump({"id": x["id"], "duration_s": round(dur,1), "step_s": round(step,2), "has_audio": has_audio}, open(d/"meta.json","w"))
+                  print(rank, "frames ok", round(dur,1), "s")
+              except Exception as e:
+                  print(rank, "download failed", type(e).__name__)
+          EOF
+          grep -rlE "EAA[A-Za-z0-9]{20}" out && rm -rf out/* && echo "withheld" > out/log.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf ref && mv out ref
+          git add ref
+          git commit -q -m "ref study result" && git push -q origin HEAD:check2
