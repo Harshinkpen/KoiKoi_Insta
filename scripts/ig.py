@@ -150,7 +150,8 @@ def pick_music(post):
                 continue
             try:
                 items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
-                                                  "search_query": q}, token=MUSIC_TOKEN or None).get("data", [])
+                                                  "search_query": q}, token=MUSIC_TOKEN or None)
+                items = _audio_items(items)
             except Exception as e:
                 print(f"music search failed ({q}): {e}")
                 continue
@@ -171,7 +172,8 @@ def pick_music(post):
     for q in dict.fromkeys(queries):
         try:
             items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
-                                              "search_query": q}, token=MUSIC_TOKEN or None).get("data", [])
+                                              "search_query": q}, token=MUSIC_TOKEN or None)
+            items = _audio_items(items)
         except Exception as e:
             print(f"music search failed ({q}): {e}")
             continue
@@ -261,14 +263,24 @@ def cmd_insights():
     print(f"wrote {len(rows)} rows")
 
 
+def _audio_items(resp):
+    """ig_audio returns {"audio": [...]} with audio_id; normalise to dicts that also carry "id"."""
+    items = resp.get("audio") or resp.get("data") or []
+    for a in items:
+        a.setdefault("id", a.get("audio_id"))
+    return items
+
+
 def cmd_music():
     """List music Instagram allows apps to attach. MUSIC_QUERY empty = trending."""
     params = {"audio_type": "music", "user_id": IG_ID}
     if os.environ.get("MUSIC_QUERY"):
         params["search_query"] = os.environ["MUSIC_QUERY"]
     data = call("GET", "ig_audio", params, token=MUSIC_TOKEN or None)
-    items = data.get("data", [])
+    items = _audio_items(data)
     print(f"{len(items)} tracks")
+    if not items:
+        print(json.dumps(data)[:800])
     for a in items[:40]:
         print(f"{a.get('id')} | {a.get('title')} | {a.get('display_artist')} | {a.get('duration_in_ms', '')}")
     print(json.dumps(items[:1], indent=1)[:1500])
@@ -305,14 +317,14 @@ def cmd_testaudio():
     audio_id = os.environ["AUDIO_ID"].strip().strip("/").split("/")[-1]
     video = f"{BASE}/assets/footage/birthday-laptop-K584.mp4"
     try:
-        info = call("GET", audio_id, {"user_id": IG_ID})
+        info = call("GET", audio_id, {"user_id": IG_ID}, token=MUSIC_TOKEN or None)
         print(f"audio lookup: {info.get('title')} | {info.get('display_artist')}")
     except Exception as e:
         print(f"audio lookup failed: {e}")
     cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "video_url": video,
-               "audio_configuration": {"audio_id": audio_id, "audio_volume": 100, "video_volume": 0}})["id"]
+               "audio_configuration": {"audio_id": audio_id, "audio_volume": 100, "video_volume": 0}}, token=MUSIC_TOKEN or None)["id"]
     for _ in range(10):
-        st = call("GET", cid, {"fields": "status_code,status"})
+        st = call("GET", cid, {"fields": "status_code,status"}, token=MUSIC_TOKEN or None)
         print("container:", st.get("status_code"), st.get("status", ""))
         if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
             break
