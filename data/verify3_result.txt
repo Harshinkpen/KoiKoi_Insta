@@ -1,8 +1,0 @@
-ACCOUNT 2
-  secret clean: True
-  token works: True {'username': 'koikoi_builds', 'followers_count': 0, 'media_count': 0}
-  publishing: True
-  insights (own views/reach): True 
-  look up other accounts: True {'id': '17841461454397521', 'followers_count': 31968, 'username': 'anujbuilds'}
-  DMs: True 
-ACCOUNT 1 token still works: True twogether_koikoiapp
