@@ -1,0 +1,38 @@
+name: Check koikoi_builds media (read-only)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/check2media.yml]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+        run: |
+          python3 - <<'EOF' > ../media.txt 2>/dev/null || echo "script error" > ../media.txt
+          import json, os, urllib.request, urllib.parse
+          t = os.environ["T2"].strip(); u = os.environ["U2"].strip()
+          url = "https://graph.facebook.com/v25.0/" + u + "?" + urllib.parse.urlencode({"fields": "media_count,media.limit(3){permalink,timestamp,media_product_type}"})
+          r = urllib.request.Request(url, headers={"Authorization": "Bearer " + t})
+          try:
+              with urllib.request.urlopen(r, timeout=60) as resp: d = json.load(resp)
+              print("media_count:", d.get("media_count"))
+              for m in d.get("media", {}).get("data", []): print(m.get("media_product_type"), m.get("timestamp"), m.get("permalink"))
+          except Exception as e:
+              print("lookup failed", type(e).__name__)
+          EOF
+          grep -qE "EAA[A-Za-z0-9]{20}" ../media.txt && echo withheld > ../media.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            mkdir -p builds/reel01 && cp ../media.txt builds/reel01/media.txt
+            git add builds/reel01/media.txt && git commit -q -m "media check" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
