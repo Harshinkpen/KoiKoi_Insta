@@ -16,7 +16,8 @@ PAUSE = float(os.environ.get("PAUSE", "3.2"))
 W, H = (int(v) for v in os.environ.get("VIEWPORT", "1152x720").split("x"))  # smaller = bigger content on the laptop
 STOP_AFTER = re.compile(os.environ.get("STOP_AFTER", r"forgive|yes|accept|open my gift"), re.I)
 END_HOLD = float(os.environ.get("END_HOLD", "7"))
-SKIP = re.compile(r"mute|music|sound|share|whatsapp|copy|pay|buy|create|make another|koi ?koi|replay|download|instagram", re.I)
+SKIP = re.compile(r"mute|music|sound|share|whatsapp|copy|pay|buy|create|make another|koi ?koi|replay|download|instagram|"
+                  r"card|proposal|gratitude|show your|amazing him|koiflix|someone special|continue →|send one", re.I)
 log = open(OUT / "steps.txt", "w")
 
 JS_CANDIDATES = """
@@ -31,7 +32,7 @@ JS_CANDIDATES = """
     out.push({kind: 'button', text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 60),
               x: r.left + r.width / 2, y: r.top + r.height / 2, area: r.width * r.height});
   });
-  if (!out.filter(o => o.text).length) {
+  if (out.filter(o => o.text).length < 1 || true) {
     document.querySelectorAll('div, img, svg, span').forEach(el => {
       if (!vis(el) || getComputedStyle(el).cursor !== 'pointer') return;
       const r = el.getBoundingClientRect();
@@ -57,7 +58,22 @@ with sync_playwright() as p:
         cands = [c for c in page.evaluate(JS_CANDIDATES) if not SKIP.search(c["text"] or "")]
         # ignore tiny corner icons (logo / mute) and prefer labelled, central, large targets
         cands = [c for c in cands if not (c["y"] < 80 and (c["x"] < 120 or c["x"] > 1320))]
+        if "/p/" not in page.url:
+            log.write(f"left the card ({page.url}), stopping\n"); break
         if not cands:
+            body = (page.inner_text("body") or "").lower()
+            if re.search(r"pull back|drag|swipe up", body):
+                # e.g. birthday bow-and-arrow: drag down from the centre-low area, then release
+                x, y = W / 2, H * 0.66
+                page.mouse.move(x, y); page.mouse.down()
+                page.mouse.move(x, y + 140, steps=25); page.wait_for_timeout(300); page.mouse.up()
+                log.write(f"{time.time()-t0:5.1f}s drag (pull back)\n"); seen_same = 0; continue
+            if re.search(r"tap anywhere|tap to|click anywhere|make a wish|pop|tap the|tap each", body):
+                page.mouse.move(W / 2, H * 0.55, steps=10); page.mouse.click(W / 2, H * 0.55)
+                log.write(f"{time.time()-t0:5.1f}s tap anywhere\n"); seen_same = 0; continue
+            if re.search(r"swipe", body):
+                page.mouse.move(W * 0.62, H / 2); page.mouse.down(); page.mouse.move(W * 0.38, H / 2, steps=15); page.mouse.up()
+                log.write(f"{time.time()-t0:5.1f}s swipe\n"); continue
             log.write(f"{time.time()-t0:5.1f}s no target\n"); seen_same += 1
             if seen_same >= 4:
                 break
