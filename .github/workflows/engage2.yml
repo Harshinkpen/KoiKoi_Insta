@@ -1,5 +1,6 @@
 name: Engage @koikoi_builds (comments + DMs)
 # Same loop as engage.yml, for the second account (@koikoi_builds), with its own links and state.
+# Each round also publishes any reel in posts_builds/ whose post_at time has arrived (scripts/publish_builds.py).
 # One run stays active: checks every ~40 s for ~5.5 h, then starts the next run itself.
 on:
   schedule:
@@ -28,6 +29,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID_2 }}
           ENGAGE_STATE: data/engaged_builds.json
           ENGAGE_LINKS: assets/links_builds.json
+          IG_MUSIC_TOKEN: ${{ secrets.IG_MUSIC_TOKEN }}
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
         run: |
           git config user.name "koikoi-bot"
           git config user.email "koikoi-bot@users.noreply.github.com"
@@ -38,8 +41,10 @@ jobs:
             git pull -q --rebase origin main || git reset -q --hard origin/main || true
             if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
             python scripts/engage.py 2>&1 | sed -E 's/(EAA|IGAA)[A-Za-z0-9]{20,}/***/g' || true
-            if [ -n "$(git status --porcelain data/engaged_builds.json)" ]; then
-              git add data/engaged_builds.json
+            # scheduled reels in posts_builds/ go out when their post_at time arrives
+            python scripts/publish_builds.py 2>&1 | sed -E 's/(EAA|IGAA)[A-Za-z0-9]{20,}/***/g' || true
+            if [ -n "$(git status --porcelain data/engaged_builds.json data/published_builds.json)" ]; then
+              git add data/engaged_builds.json data/published_builds.json 2>/dev/null || git add data/engaged_builds.json
               (git commit -q -m "Engagement state (@koikoi_builds)" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
             fi
             sleep 40
