@@ -1,0 +1,28 @@
+name: Reference account scan (one-time)
+on:
+  push:
+    branches: [check2]
+    paths: [tools/refscan.py, .github/workflows/refscan.yml]
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper
+      - name: Scan
+        env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+          T1: ${{ secrets.IG_TOKEN }}
+          U1: ${{ secrets.IG_USER_ID }}
+        run: |
+          python tools/refscan.py anujbuilds > /tmp/scan.log 2>/dev/null || echo "script error" >> /tmp/scan.log
+          mkdir -p data/ref/anujbuilds && cp /tmp/scan.log data/ref/anujbuilds/scan.log
+          if grep -rqE "EAA[A-Za-z0-9]{20}|IGAA[A-Za-z0-9]{20}" data/ref; then rm -rf data/ref; mkdir -p data/ref; echo withheld > data/ref/scan.log; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ref && git commit -q -m "refscan result" && git push -q origin HEAD:check2
