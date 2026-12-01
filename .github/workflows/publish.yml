@@ -17,6 +17,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_MUSIC_TOKEN: ${{ secrets.IG_MUSIC_TOKEN }}
           MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
         run: python scripts/ig.py publish
       - name: Record what was published

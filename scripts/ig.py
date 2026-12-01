@@ -15,6 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
+# Instagram music (Audio API) only works with a Facebook-Login user token; when IG_MUSIC_TOKEN is set,
+# music search and reels that carry Instagram music use it (graph.facebook.com).
+MUSIC_TOKEN = os.environ.get("IG_MUSIC_TOKEN", "").strip()
 # Instagram-login tokens start with "IG" and use graph.instagram.com; Facebook/system-user tokens ("EAA...")
 # use graph.facebook.com. IG_API_HOST overrides the guess.
 _HOST = os.environ.get("IG_API_HOST") or ("graph.instagram.com" if TOKEN.startswith("IG") else "graph.facebook.com")
@@ -31,11 +34,12 @@ ALL_METRICS = sorted(set(REEL_METRICS + FEED_METRICS))
 TRACK_DAYS = 30
 
 
-def call(method, path, params=None):
+def call(method, path, params=None, token=None):
     if DRY:
         print(f"[dry-run] {method} {path} {json.dumps(params or {})[:200]}")
         return {"id": "DRY", "status_code": "FINISHED", "data": []}
-    url = path if path.startswith("http") else f"{API}/{path}"
+    base = "https://graph.facebook.com/" + os.environ.get("IG_API_VERSION", "v25.0") if token else API
+    url = path if path.startswith("http") else f"{base}/{path}"
     data = None
     if method == "GET":
         if params:
@@ -43,7 +47,7 @@ def call(method, path, params=None):
     else:
         data = json.dumps(params or {}).encode()
     req = urllib.request.Request(url, data=data, method=method, headers={
-        "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+        "Authorization": f"Bearer {token or TOKEN}", "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
@@ -92,8 +96,18 @@ def publish_post(post_dir, post):
             extra["audio_configuration"] = {"audio_id": str(post["audio_id"]),
                                             "audio_volume": post.get("audio_volume", 100),
                                             "video_volume": post.get("video_volume", 0)}
+        tok = MUSIC_TOKEN if ("audio_configuration" in extra and MUSIC_TOKEN) else None
         cid = call("POST", f"{IG_ID}/media", {"media_type": "REELS", "caption": caption,
-                   "video_url": media_url(post_dir, media[0]), **extra, **ai})["id"]
+                   "video_url": media_url(post_dir, media[0]), **extra, **ai}, token=tok)["id"]
+        if tok:
+            for _ in range(10):
+                st = call("GET", cid, {"fields": "status_code"}, token=tok).get("status_code")
+                if st == "FINISHED":
+                    break
+                if st in ("ERROR", "EXPIRED"):
+                    raise RuntimeError(f"container {cid} status {st}")
+                time.sleep(30)
+            return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid}, token=tok)["id"]
     elif kind == "image":
         cid = call("POST", f"{IG_ID}/media", {"caption": caption,
                    "image_url": media_url(post_dir, media[0]), **ai})["id"]
@@ -130,7 +144,7 @@ def pick_music(post):
                 continue
             try:
                 items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
-                                                  "search_query": q}).get("data", [])
+                                                  "search_query": q}, token=MUSIC_TOKEN or None).get("data", [])
             except Exception as e:
                 print(f"music search failed ({q}): {e}")
                 continue
@@ -151,7 +165,7 @@ def pick_music(post):
     for q in dict.fromkeys(queries):
         try:
             items = call("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID,
-                                              "search_query": q}).get("data", [])
+                                              "search_query": q}, token=MUSIC_TOKEN or None).get("data", [])
         except Exception as e:
             print(f"music search failed ({q}): {e}")
             continue
@@ -246,7 +260,7 @@ def cmd_music():
     params = {"audio_type": "music", "user_id": IG_ID}
     if os.environ.get("MUSIC_QUERY"):
         params["search_query"] = os.environ["MUSIC_QUERY"]
-    data = call("GET", "ig_audio", params)
+    data = call("GET", "ig_audio", params, token=MUSIC_TOKEN or None)
     items = data.get("data", [])
     print(f"{len(items)} tracks")
     for a in items[:40]:
