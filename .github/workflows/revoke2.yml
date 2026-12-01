@@ -1,0 +1,51 @@
+name: Revoke leaked account-2 token (one-time)
+on:
+  push:
+    branches: [check2]
+permissions:
+  contents: write
+jobs:
+  revoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revoke token via Meta API
+        env:
+          RAW: ${{ secrets.IG_TOKEN_2 }}
+        run: |
+          python3 - <<'EOF' > revoke2_result.txt 2>/dev/null || echo "script error" > revoke2_result.txt
+          import json, os, urllib.request, urllib.error
+          raw = os.environ.get("RAW", "")
+          t = raw.strip().split()[0] if raw.strip() else ""
+          def scrub(s):
+              return str(s).replace(t, "***") if t else str(s)
+          def req(method, path):
+              r = urllib.request.Request("https://graph.facebook.com/v25.0/" + path, method=method,
+                                         headers={"Authorization": "Bearer " + t})
+              try:
+                  with urllib.request.urlopen(r, timeout=60) as resp:
+                      return resp.status, json.load(resp)
+              except urllib.error.HTTPError as e:
+                  try:
+                      err = json.loads(e.read().decode()).get("error", {})
+                      return e.code, {"message": scrub(err.get("message", ""))[:200], "code": err.get("code")}
+                  except Exception:
+                      return e.code, {}
+              except Exception as e:
+                  return 0, {"error": type(e).__name__}
+          if not t:
+              print("no token in secret"); raise SystemExit
+          s1, b1 = req("GET", "me?fields=id")
+          print("before: valid =", s1 == 200)
+          s2, b2 = req("DELETE", "me/permissions")
+          print("revoke call:", s2, scrub(json.dumps(b2))[:200])
+          s3, b3 = req("GET", "me?fields=id")
+          print("after: valid =", s3 == 200, "|", scrub(json.dumps(b3))[:200])
+          print("REVOKED:", "yes" if s3 != 200 else "no")
+          EOF
+          grep -q "EAA" revoke2_result.txt && echo "output withheld (possible token)" > revoke2_result.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p data && mv revoke2_result.txt data/revoke2_result.txt
+          git add data/revoke2_result.txt
+          git commit -q -m "revoke2 result" && git push -q origin HEAD:check2
