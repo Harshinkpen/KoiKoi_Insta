@@ -103,8 +103,9 @@ with sync_playwright() as p:
     page.mouse.move(W * 0.7, H * 0.8)
     seen_same = 0
     last = None
+    last_kind = None
     while time.time() - t0 < MAX_SECONDS:
-        page.wait_for_timeout(int(PAUSE * 1000))
+        page.wait_for_timeout(int((0.75 if last_kind == "pointer" else PAUSE) * 1000))
         # let photos finish loading before moving on (headless CDN loads can lag)
         for _ in range(16):
             if page.evaluate("() => [...document.images].filter(i => i.getBoundingClientRect().width > 60)"
@@ -112,7 +113,7 @@ with sync_playwright() as p:
                 break
             page.wait_for_timeout(500)
         if page.evaluate("() => /remember these|memories|photos/i.test(document.body.innerText)"):
-            page.wait_for_timeout(1800)  # linger on the photo scene
+            page.wait_for_timeout(900)  # linger a little on the photo scene
         cands = [c for c in page.evaluate(JS_CANDIDATES) if not SKIP.search(c["text"] or "")]
         # ignore tiny corner icons (logo / mute) and prefer labelled, central, large targets
         cands = [c for c in cands if not (c["y"] < 80 and (c["x"] < 120 or c["x"] > 1320))]
@@ -153,6 +154,7 @@ with sync_playwright() as p:
         page.mouse.move(c["x"], c["y"], steps=12)
         page.wait_for_timeout(350)
         page.mouse.click(c["x"], c["y"])
+        last_kind = c["kind"]
         log.write(f"{time.time()-t0:5.1f}s click {c['kind']} '{c['text']}' at {int(c['x'])},{int(c['y'])}\n")
         log.flush()
         if STOP_AFTER.search(c["text"] or ""):
