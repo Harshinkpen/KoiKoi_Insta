@@ -1,0 +1,51 @@
+name: Engage @koikoi_builds (comments + DMs)
+# Same loop as engage.yml, for the second account (@koikoi_builds), with its own links and state.
+# One run stays active: checks every ~40 s for ~5.5 h, then starts the next run itself.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/engage2.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ig-engage-builds
+  cancel-in-progress: false
+jobs:
+  engage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Reply to comments and DMs (checks every ~40 seconds)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_2 }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_2 }}
+          ENGAGE_STATE: data/engaged_builds.json
+          ENGAGE_LINKS: assets/links_builds.json
+        run: |
+          git config user.name "koikoi-bot"
+          git config user.email "koikoi-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          i=0
+          while [ $(date +%s) -lt $end ]; do
+            i=$((i+1))
+            git pull -q --rebase origin main || git reset -q --hard origin/main || true
+            if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
+            python scripts/engage.py 2>&1 | sed -E 's/(EAA|IGAA)[A-Za-z0-9]{20,}/***/g' || true
+            if [ -n "$(git status --porcelain data/engaged_builds.json)" ]; then
+              git add data/engaged_builds.json
+              (git commit -q -m "Engagement state (@koikoi_builds)" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
+            fi
+            sleep 40
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run engage2.yml --repo "${{ github.repository }}" --ref main

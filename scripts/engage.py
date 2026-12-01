@@ -9,6 +9,7 @@ compliments, "send it to them" for friend tags). Complaints or anything bad for 
 answered; they are listed in data/engaged.json "to_review".
 
 Env: IG_TOKEN, IG_USER_ID, DRY_RUN=1 to only print what would be sent.
+Optional: ENGAGE_STATE, ENGAGE_LINKS (paths from the repo root) for another account, e.g. @koikoi_builds.
 """
 import json, os, random, re, sys
 from datetime import datetime, timedelta, timezone
@@ -18,8 +19,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ig  # reuses call(), auth and host selection
 
 ROOT = ig.ROOT
-STATE = ROOT / "data" / "engaged.json"
-LINKS = json.loads((ROOT / "assets" / "links.json").read_text())
+# A second account can run this with its own state and links (defaults are @twogether's files).
+STATE = ROOT / os.environ.get("ENGAGE_STATE", "data/engaged.json")
+LINKS = json.loads((ROOT / os.environ.get("ENGAGE_LINKS", "assets/links.json")).read_text())
 NOW = datetime.now(timezone.utc)
 
 PUBLIC_REPLIES = [
