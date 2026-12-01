@@ -20,6 +20,16 @@ plate = json.loads((ROOT / "assets/plates/plates.json").read_text())[a.plate]
 (tl, tr, bl, br) = plate["quad"]
 tmp = Path(a.out).with_suffix(".tmp")
 tmp.mkdir(exist_ok=True)
+# Blank the plate's own screen first (slightly larger than the quad) so no bright edge of the
+# original footage can peek out around the new card; the gap reads as the laptop's dark bezel.
+from PIL import ImageFilter as _F
+plate_img = Image.open(ROOT / plate["image"]).convert("RGB")
+blank = Image.new("L", plate_img.size, 0)
+ImageDraw.Draw(blank).polygon([tuple(tl), tuple(tr), tuple(br), tuple(bl)], fill=255)
+blank = blank.filter(_F.MaxFilter(17)).filter(_F.GaussianBlur(2))
+plate_img.paste(Image.new("RGB", plate_img.size, (14, 9, 14)), (0, 0), blank)
+plate_path = tmp / "plate.png"
+plate_img.save(plate_path)
 mask = tmp / "mask.png"
 m = Image.new("L", (1080, 1920), 0)
 ImageDraw.Draw(m).polygon([tuple(tl), tuple(tr), tuple(br), tuple(bl)], fill=255)
@@ -32,7 +42,7 @@ subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a.start), *(["-
                 ":sense=destination:eval=init", "-an", "-c:v", "png", "-f", "matroska", str(warped)], check=True)
 dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                       str(warped)], capture_output=True, text=True, check=True).stdout.strip()
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", dur, "-i", str(ROOT / plate["image"]),
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", dur, "-i", str(plate_path),
                 "-i", str(warped), "-loop", "1", "-t", dur, "-i", str(mask), "-filter_complex",
                 "[1:v]format=rgba,eq=brightness=-0.02:saturation=0.95[w];[2:v]format=gray[m];"
                 "[w][m]alphamerge[wm];[0:v][wm]overlay=shortest=1,"
