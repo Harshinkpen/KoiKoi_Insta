@@ -1,0 +1,30 @@
+name: Repost koikoi_builds reel with Instagram music (one-time)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/repost2.yml]
+permissions:
+  contents: write
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete old reel and repost
+        env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          TM: ${{ secrets.IG_MUSIC_TOKEN }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+          BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+        run: |
+          python3 tools/repost2.py builds/reel01b 285084551212657 DgadDQ6uFRV > ../repost.txt 2>&1 || true
+          grep -qE "EAA[A-Za-z0-9]{20}|IGAA[A-Za-z0-9]{20}" ../repost.txt && echo withheld > ../repost.txt
+          grep -v "Traceback\|File \"" ../repost.txt > ../r2.txt; mv ../r2.txt ../repost.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            cp ../repost.txt builds/reel01b/result.txt
+            git add builds/reel01b/result.txt && git commit -q -m "repost result" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
