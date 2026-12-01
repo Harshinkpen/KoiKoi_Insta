@@ -103,15 +103,62 @@ def fit(make, max_w, start):
     return make(size)
 
 
+HOOK_FONT = FONTS / "HookFont.ttf"   # drop the brand's caption font here to use it
+
+
+def hook_font(size):
+    if HOOK_FONT.exists():
+        return ImageFont.truetype(str(HOOK_FONT), size), 1.0
+    return font("PlayfairDisplay.ttf", size, 700), 0.84   # condensed serif stand-in
+
+
+def big_hook(text):
+    """Large white 1-2 line hook centred above the laptop (reference style: 'Imagine wishing him at 12AM...')."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    words = text.split()
+    for size in range(104, 50, -4):
+        f, squeeze = hook_font(size)
+        # greedy wrap into at most 2 lines measured with emoji as ~1em
+        lines, cur = [], ""
+        meas = lambda t: (f.getlength(EMOJI_RE.sub("", t)) * squeeze + size * 1.05 * len(EMOJI_RE.findall(t)))
+        for w in words:
+            trial = (cur + " " + w).strip()
+            if meas(trial) > W - 150 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = trial
+        lines.append(cur)
+        if len(lines) <= 2 and all(meas(l) <= W - 150 for l in lines):
+            break
+    imgs = []
+    for l in lines:
+        im = text_with_emoji(l, f, "white", int(size * 0.95))
+        if squeeze != 1.0:
+            im = im.resize((int(im.width * squeeze), im.height), Image.LANCZOS)
+        imgs.append(im)
+    gap = int(size * 0.12)
+    total = sum(i.height for i in imgs) + gap * (len(imgs) - 1)
+    y = 300 - total // 2
+    for im in imgs:
+        # soft shadow for readability
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(im.getchannel("A").point(lambda a: a * 0.5))
+        lay.alpha_composite(sh, ((W - im.width) // 2 + 3, y + 4))
+        lay.alpha_composite(im, ((W - im.width) // 2, y)); y += im.height + gap
+    return lay
+
+
 def build_overlay(spec):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     if spec.get("footage_has_text", False):
         d.rectangle(HOOK_BAND, fill=(0, 0, 0, 255))
-    # Hook: white bold sans with colour emoji, centred.
-    hook = fit(lambda s: text_with_emoji(spec["hook"], font("Inter.ttf", s, 700), "white", int(s * 1.05)),
-               W - 140, 58)
-    ov.alpha_composite(hook, ((W - hook.width) // 2, HOOK_Y - hook.height // 2))
+    if spec.get("hook"):
+        if spec.get("hook_style", "big") == "big":
+            ov.alpha_composite(big_hook(spec["hook"]), (0, 0))
+        else:  # small one-line white sans (first reels)
+            hook = fit(lambda s: text_with_emoji(spec["hook"], font("Inter.ttf", s, 700), "white", int(s * 1.05)),
+                       W - 140, 58)
+            ov.alpha_composite(hook, ((W - hook.width) // 2, HOOK_Y - hook.height // 2))
     # CTA: condensed bold serif, black on yellow.
     def cta_img(s):
         f = font("PlayfairDisplay.ttf", s, 900)
