@@ -1,0 +1,27 @@
+name: Music search koikoi_builds (read-only)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/music2.yml]
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search
+        env:
+          TM: ${{ secrets.IG_MUSIC_TOKEN }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+        run: |
+          python3 tools/music2.py > ../music.txt 2>/dev/null || echo "script error" >> ../music.txt
+          grep -qE "EAA[A-Za-z0-9]{20}|IGAA[A-Za-z0-9]{20}" ../music.txt && echo withheld > ../music.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            mkdir -p builds/reel01 && cp ../music.txt builds/reel01/music.txt
+            git add builds/reel01/music.txt && git commit -q -m "music search" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
