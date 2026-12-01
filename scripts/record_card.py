@@ -55,9 +55,27 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
     ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
                         record_video_dir=str(OUT), record_video_size={"width": W, "height": H})
+    # visible mouse cursor (headless recordings don't draw one) so clicks look like a real person
+    ctx.add_init_script("""
+      (() => {
+        const add = () => {
+          if (document.getElementById('__kk_cursor')) return;
+          const c = document.createElement('div'); c.id = '__kk_cursor';
+          c.innerHTML = '<svg width="22" height="30" viewBox="0 0 22 30"><path d="M1 1 L1 24 L7 18 L11 28 L15 26 L11 17 L19 17 Z" fill="white" stroke="black" stroke-width="1.6"/></svg>';
+          Object.assign(c.style, {position:'fixed', left:'-50px', top:'-50px', zIndex:2147483647, pointerEvents:'none',
+                                  transition:'transform 0.08s', filter:'drop-shadow(0 1px 2px rgba(0,0,0,.4))'});
+          document.documentElement.appendChild(c);
+          addEventListener('mousemove', e => { c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; }, true);
+          addEventListener('mousedown', () => c.style.transform = 'scale(0.85)', true);
+          addEventListener('mouseup', () => c.style.transform = 'scale(1)', true);
+        };
+        document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
+      })();
+    """)
     page = ctx.new_page()
     t0 = time.time()
     page.goto(URL, wait_until="load", timeout=90000)
+    page.mouse.move(W * 0.7, H * 0.8)
     seen_same = 0
     last = None
     while time.time() - t0 < MAX_SECONDS:
