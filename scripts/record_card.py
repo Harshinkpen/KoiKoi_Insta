@@ -51,10 +51,26 @@ JS_CANDIDATES = """
 }
 """
 
+import subprocess, signal
+X11 = os.environ.get("RECORD_MODE", "x11") == "x11"   # x11: real screen capture at a steady 30 fps (smooth)
+FPS = int(os.environ.get("FPS", "30"))
+
 with sync_playwright() as p:
-    b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-    ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
-                        record_video_dir=str(OUT), record_video_size={"width": W, "height": H})
+    grab = xvfb = None
+    if X11:
+        # virtual display exactly the browser's size; Chrome runs headed in kiosk mode and ffmpeg
+        # captures the display at a constant frame rate (no dropped or repeated frames)
+        xvfb = subprocess.Popen(["Xvfb", ":99", "-screen", "0", f"{W}x{H}x24", "-nolisten", "tcp"])
+        os.environ["DISPLAY"] = ":99"
+        time.sleep(1.5)
+        b = p.chromium.launch(headless=False, args=[
+            "--autoplay-policy=no-user-gesture-required", "--kiosk", f"--window-size={W},{H}",
+            "--window-position=0,0", "--disable-infobars", "--hide-scrollbars"])
+        ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1)
+    else:
+        b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
+                            record_video_dir=str(OUT), record_video_size={"width": W, "height": H})
     # visible mouse cursor (headless recordings don't draw one) so clicks look like a real person
     ctx.add_init_script("""
       (() => {
@@ -73,6 +89,12 @@ with sync_playwright() as p:
       })();
     """)
     page = ctx.new_page()
+    if X11:
+        page.goto("about:blank"); time.sleep(0.5)
+        grab = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "x11grab", "-draw_mouse", "0",
+                                 "-framerate", str(FPS), "-video_size", f"{W}x{H}", "-i", ":99.0",
+                                 "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-pix_fmt", "yuv420p",
+                                 str(OUT / "card.mp4")], stdin=subprocess.PIPE)
     t0 = time.time()
     page.goto(URL, wait_until="load", timeout=90000)
     page.mouse.move(W * 0.7, H * 0.8)
@@ -135,7 +157,11 @@ with sync_playwright() as p:
             page.wait_for_timeout(int(END_HOLD * 1000))
             break
     page.wait_for_timeout(500)
-    video = page.video.path()
-    ctx.close(); b.close()
-    Path(video).rename(OUT / "card.webm")
+    if X11:
+        grab.stdin.write(b"q"); grab.stdin.flush(); grab.wait(timeout=60)
+        ctx.close(); b.close(); xvfb.send_signal(signal.SIGTERM)
+    else:
+        video = page.video.path()
+        ctx.close(); b.close()
+        Path(video).rename(OUT / "card.webm")
 log.close()
