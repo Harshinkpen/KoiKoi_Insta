@@ -26,6 +26,13 @@ JS_CANDIDATES = """
     return r.width > 20 && r.height > 20 && s.visibility !== 'hidden' && s.opacity !== '0' &&
            r.top >= 0 && r.bottom <= innerHeight + 5 && r.left >= 0 && r.right <= innerWidth + 5; };
   const out = [];
+  document.querySelectorAll('*').forEach(el => {
+    if (!vis(el)) return;
+    if (getComputedStyle(el).cursor === 'grab') {
+      const r = el.getBoundingClientRect();
+      out.push({kind: 'grab', text: '', x: r.left + r.width / 2, y: r.top + r.height / 2, area: r.width * r.height});
+    }
+  });
   document.querySelectorAll('button, [role=button], a').forEach(el => {
     if (!vis(el) || el.disabled) return;
     const r = el.getBoundingClientRect();
@@ -60,6 +67,12 @@ with sync_playwright() as p:
         cands = [c for c in cands if not (c["y"] < 80 and (c["x"] < 120 or c["x"] > 1320))]
         if "/p/" not in page.url:
             log.write(f"left the card ({page.url}), stopping\n"); break
+        grabs = [c for c in cands if c["kind"] == "grab"]
+        if grabs:
+            g = grabs[0]
+            page.mouse.move(g["x"], g["y"], steps=10); page.mouse.down()
+            page.mouse.move(g["x"], min(H - 5, g["y"] + 140), steps=30); page.wait_for_timeout(250); page.mouse.up()
+            log.write(f"{time.time()-t0:5.1f}s drag grab element at {int(g['x'])},{int(g['y'])}\n"); last = None; continue
         if not cands:
             body = (page.inner_text("body") or "").lower()
             if re.search(r"pull back|drag|swipe up", body):
