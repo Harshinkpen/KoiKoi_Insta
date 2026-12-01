@@ -1,0 +1,24 @@
+name: Publish koikoi_builds reel (one-time)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/publish2.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+          BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+        run: |
+          python3 tools/publish2.py builds/reel01 > result.txt 2>/dev/null || echo "script error" >> result.txt
+          grep -qE "EAA[A-Za-z0-9]{20}|IGAA[A-Za-z0-9]{20}" result.txt && echo "output withheld" > result.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mv result.txt builds/reel01/result.txt && git add builds/reel01/result.txt
+          git commit -q -m "publish result" && git push -q origin HEAD:check2
