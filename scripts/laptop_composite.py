@@ -14,6 +14,7 @@ ap.add_argument("--plate", default="laptop-purple")
 ap.add_argument("--start", type=float, default=2.0)
 ap.add_argument("--speed", type=float, default=1.7)
 ap.add_argument("--end", type=float, default=None)
+ap.add_argument("--push", type=float, default=0.07, help="slow camera push-in over the clip (0 = none)")
 a = ap.parse_args()
 plate = json.loads((ROOT / "assets/plates/plates.json").read_text())[a.plate]
 (tl, tr, bl, br) = plate["quad"]
@@ -34,7 +35,10 @@ dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duratio
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", dur, "-i", str(ROOT / plate["image"]),
                 "-i", str(warped), "-loop", "1", "-t", dur, "-i", str(mask), "-filter_complex",
                 "[1:v]format=rgba,eq=brightness=-0.02:saturation=0.95[w];[2:v]format=gray[m];"
-                "[w][m]alphamerge[wm];[0:v][wm]overlay=shortest=1,format=yuv420p",
+                "[w][m]alphamerge[wm];[0:v][wm]overlay=shortest=1,"
+                # slow push-in towards the screen centre, like a handheld filmed shot
+                f"scale=w='trunc(1080*(1+{a.push}*t/{dur})/2)*2':h='trunc(1920*(1+{a.push}*t/{dur})/2)*2':eval=frame,"
+                f"crop=1080:1920:'(in_w-1080)*0.5':'(in_h-1920)*0.47',format=yuv420p",
                 "-r", "30", "-t", dur, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", a.out],
                check=True)
 for f in tmp.iterdir():

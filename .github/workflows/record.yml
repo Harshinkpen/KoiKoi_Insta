@@ -5,6 +5,7 @@ on:
       url: { description: "Card link (https://dev.koikoiapp.com/p/...)", required: true }
       tag: { description: "Output name", required: true }
       pause: { description: "Seconds to wait on each scene", required: false, default: "3.2" }
+      viewport: { description: "Browser size (smaller = bigger card on the laptop)", required: false, default: "960x600" }
 permissions:
   contents: write
 jobs:
@@ -18,6 +19,7 @@ jobs:
       - env:
           CARD_URL: ${{ inputs.url }}
           PAUSE: ${{ inputs.pause }}
+          VIEWPORT: ${{ inputs.viewport }}
         run: python scripts/record_card.py
       - name: Save recording to the browse branch
         run: |
