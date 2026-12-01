@@ -1,0 +1,11 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/bday-priya-04.mp4",
+ "footage_has_text": true,
+ "keep_cta": true,
+ "hook": "Someone special has a December birthday? 👀🎂",
+ "cta": "Comment \"Birthday\" For link",
+ "cover_at": 9,
+ "audio": "assets/audio/tum-ho-toh-K602-ext.m4a",
+ "hook_style": "big"
+}

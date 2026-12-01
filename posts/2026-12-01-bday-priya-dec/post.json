@@ -1,0 +1,25 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "Someone special has a December birthday? 👀🎂\n\nSkip the boring \"HBD\" text this year. Send them a birthday website made just for them: their name, your photos, balloons that pop with your messages, and a heartfelt letter at the end 💌\n\nComment \"BDAY\" and we'll DM you the link 🎁\nTag the friend who needs to see this 👇 and save it for the big day 📌\n\n#decemberbirthday #birthdaysurprise #birthdaygiftideas #giftforher #koikoi",
+ "is_ai_generated": false,
+ "needs_music": false,
+ "poll": {
+  "option_a": "Mera hai 🙋",
+  "option_b": "Bae ka hai 💗"
+ },
+ "tags": {
+  "format": "laptop-preview",
+  "card": "birthday",
+  "hook": "december-birthday",
+  "cta": "comment-bday",
+  "music": "tum-ho-toh-saiyaara-K602",
+  "name": "Priya",
+  "source": "dev-recorder",
+  "addon": "poll",
+  "slot": "21:30"
+ }
+}
