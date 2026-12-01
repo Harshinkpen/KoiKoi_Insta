@@ -1,0 +1,29 @@
+name: Debug comments (read-only, one-time)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/cdebug.yml]
+permissions:
+  contents: write
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+          T1: ${{ secrets.IG_TOKEN }}
+          U1: ${{ secrets.IG_USER_ID }}
+        run: |
+          python3 tools/cdebug.py > ../c.txt 2>&1 || echo "script error" >> ../c.txt
+          grep -qE "EAA[A-Za-z0-9]{20}" ../c.txt && echo withheld > ../c.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            mkdir -p builds; cp ../c.txt builds/comments_debug.txt
+            git add builds/comments_debug.txt && git commit -q -m "comments debug" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
