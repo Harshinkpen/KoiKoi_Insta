@@ -63,10 +63,13 @@ with sync_playwright() as p:
         xvfb = subprocess.Popen(["Xvfb", ":99", "-screen", "0", f"{W}x{H}x24", "-nolisten", "tcp"])
         os.environ["DISPLAY"] = ":99"
         time.sleep(1.5)
-        b = p.chromium.launch(headless=False, env={**os.environ, "DISPLAY": ":99"}, args=[
-            "--autoplay-policy=no-user-gesture-required", "--kiosk", f"--window-size={W},{H}",
-            "--window-position=0,0", "--disable-infobars", "--hide-scrollbars"])
-        ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1)
+        # persistent context so --kiosk really applies: no tab bar / address bar, page fills the screen
+        ctx = p.chromium.launch_persistent_context(
+            "/tmp/kk-profile", headless=False, env={**os.environ, "DISPLAY": ":99"}, no_viewport=True,
+            args=["--autoplay-policy=no-user-gesture-required", "--kiosk", f"--window-size={W},{H}",
+                  "--window-position=0,0", "--disable-infobars", "--hide-scrollbars", "--no-first-run",
+                  "--test-type"], ignore_default_args=["--enable-automation"])
+        b = None
     else:
         b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
         ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
@@ -88,7 +91,7 @@ with sync_playwright() as p:
         document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
       })();
     """)
-    page = ctx.new_page()
+    page = ctx.pages[0] if X11 and ctx.pages else ctx.new_page()
     if X11:
         page.goto("about:blank"); time.sleep(0.5)
         grab = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "x11grab", "-draw_mouse", "0",
@@ -159,7 +162,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(500)
     if X11:
         grab.stdin.write(b"q"); grab.stdin.flush(); grab.wait(timeout=60)
-        ctx.close(); b.close(); xvfb.send_signal(signal.SIGTERM)
+        ctx.close(); xvfb.send_signal(signal.SIGTERM)
     else:
         video = page.video.path()
         ctx.close(); b.close()
