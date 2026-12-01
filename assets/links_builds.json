@@ -1,0 +1,8 @@
+{
+  "_note": "@koikoi_builds: keyword -> link sent by DM (same format as links.json). Birthday only on this account.",
+  "Birthday": {
+    "url": "https://koikoiapp.com/birthday?utm_source=koikoi_builds_birthday&utm_campaign=inhouse_insta",
+    "aliases": ["bday", "birth day", "b'day", "हैप्पी बर्थडे", "birthday card", "hbd", "link"],
+    "dm": "Hii, your link for birthday card is here 💌\n{url}"
+  }
+}

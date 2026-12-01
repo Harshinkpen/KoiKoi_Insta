@@ -1,0 +1,49 @@
+name: Engage @koikoi_builds (comments + DMs)
+# Same loop as engage.yml, for the second account: replies to comments and DMs with the
+# birthday link from assets/links_builds.json. Its own state lives in data/builds/engaged.json.
+# Only engagement runs here: no publishing, insights or stories for @twogether.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ig-engage-builds
+  cancel-in-progress: false
+jobs:
+  engage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Reply to comments and DMs (checks every ~40 seconds)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_2 }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_2 }}
+          ENGAGE_STATE: data/builds/engaged.json
+          LINKS_FILE: assets/links_builds.json
+        run: |
+          git config user.name "koikoi-bot"
+          git config user.email "koikoi-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          i=0
+          while [ $(date +%s) -lt $end ]; do
+            i=$((i+1))
+            git pull -q --rebase origin main || git reset -q --hard origin/main || true
+            if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
+            python scripts/engage.py > /dev/null 2>&1 || true
+            if [ -n "$(git status --porcelain data/builds)" ]; then
+              git add data/builds
+              (git commit -q -m "Engagement state (@koikoi_builds)" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
+            fi
+            sleep 40
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run engage_builds.yml --repo "${{ github.repository }}" --ref main
