@@ -22,7 +22,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for n in 1 2 3 4 5; do
             git fetch -q origin check2 && git reset -q --hard origin/check2
-            mkdir -p refvid && cp ../refvid/* refvid/ 2>/dev/null; cp ../fetch.txt refvid/fetch.txt
+            mkdir -p refvid; cp ../refvid/* refvid/ 2>/dev/null || true; cp ../fetch.txt refvid/fetch.txt
             git add refvid && git commit -q -m "reference reels" && git push -q origin HEAD:check2 && break
             sleep 5
           done
