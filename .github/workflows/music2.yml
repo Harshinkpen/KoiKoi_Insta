@@ -25,3 +25,4 @@ jobs:
             git add builds/reel01/music.txt && git commit -q -m "music search" && git push -q origin HEAD:check2 && break
             sleep 5
           done
+# rerun
