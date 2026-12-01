@@ -1,0 +1,25 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "Someone special has a December birthday? 👀🎂\nSurprise them with this cute little birthday website! 😭❤️\n\nTheir name, your photos, balloons with your words and a letter at the end 💌\n\nComment or DM \"Birthday\" for the link 🎁\n\n#decemberbirthday #decemberbaby #birthdaygift #birthdaysurprise #birthdaygiftideas #giftforher #giftforhim #personalisedgift #digitalgift #koikoi #koikoiapp",
+ "is_ai_generated": false,
+ "needs_music": false,
+ "poll": {
+  "option_a": "Mera hai 🙋",
+  "option_b": "Bae ka hai 💗"
+ },
+ "tags": {
+  "format": "laptop-preview",
+  "card": "birthday",
+  "hook": "december-birthday",
+  "cta": "comment-keyword",
+  "music": "reference-audio-K584",
+  "name": "Priya",
+  "source": "dev-recorder",
+  "addon": "poll",
+  "slot": "21:30"
+ }
+}
