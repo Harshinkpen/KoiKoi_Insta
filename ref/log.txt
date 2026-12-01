@@ -1,2 +1,7 @@
-ERROR: (#10) Application does not have permission for this action
-profile: {} | media fetched: 0
+profile: {'username': 'anujbuilds', 'name': 'Anuj Chaudhary', 'biography': 'Improving🧑\nBackup: @anujbuilds.dev', 'followers_count': 31968, 'media_count': 111} | media fetched: 50
+1 no media_url
+2 no media_url
+3 no media_url
+4 no media_url
+5 no media_url
+6 no media_url
