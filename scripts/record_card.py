@@ -83,15 +83,17 @@ with sync_playwright() as p:
             log.write(f"{time.time()-t0:5.1f}s drag grab element at {int(g['x'])},{int(g['y'])}\n"); last = None; continue
         if not cands:
             body = (page.inner_text("body") or "").lower()
-            if re.search(r"pull back|drag|swipe up", body):
-                # e.g. birthday bow-and-arrow: drag down from the centre-low area, then release
-                x, y = W / 2, H * 0.66
-                page.mouse.move(x, y); page.mouse.down()
-                page.mouse.move(x, y + 140, steps=25); page.wait_for_timeout(300); page.mouse.up()
-                log.write(f"{time.time()-t0:5.1f}s drag (pull back)\n"); seen_same = 0; continue
-            if re.search(r"tap anywhere|tap to|click anywhere|make a wish|pop|tap the|tap each", body):
+            # 1) a button hidden below the fold: scroll to it
+            if page.evaluate("() => document.scrollingElement.scrollHeight - innerHeight - scrollY > 20 || "
+                             "[...document.querySelectorAll('*')].some(e => e.scrollHeight - e.clientHeight > 20 && "
+                             "/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollTop + e.clientHeight < e.scrollHeight - 20)"):
+                page.mouse.move(W / 2, H * 0.6); page.mouse.wheel(0, 350)
+                log.write(f"{time.time()-t0:5.1f}s scroll down for hidden button\n"); continue
+            # 2) scenes that continue on a tap anywhere
+            if re.search(r"tap anywhere|click anywhere|make a wish|tap to continue", body):
                 page.mouse.move(W / 2, H * 0.55, steps=10); page.mouse.click(W / 2, H * 0.55)
                 log.write(f"{time.time()-t0:5.1f}s tap anywhere\n"); seen_same = 0; continue
+            # 3) swipeable photo strips
             if re.search(r"swipe", body):
                 page.mouse.move(W * 0.62, H / 2); page.mouse.down(); page.mouse.move(W * 0.38, H / 2, steps=15); page.mouse.up()
                 log.write(f"{time.time()-t0:5.1f}s swipe\n"); continue
