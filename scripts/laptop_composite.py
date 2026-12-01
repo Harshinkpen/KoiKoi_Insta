@@ -13,6 +13,7 @@ ap.add_argument("rec"); ap.add_argument("out")
 ap.add_argument("--plate", default="laptop-purple")
 ap.add_argument("--start", type=float, default=2.0)
 ap.add_argument("--speed", type=float, default=1.7)
+ap.add_argument("--end", type=float, default=None)
 a = ap.parse_args()
 plate = json.loads((ROOT / "assets/plates/plates.json").read_text())[a.plate]
 (tl, tr, bl, br) = plate["quad"]
@@ -23,7 +24,8 @@ m = Image.new("L", (1080, 1920), 0)
 ImageDraw.Draw(m).polygon([tuple(tl), tuple(tr), tuple(br), tuple(bl)], fill=255)
 m.filter(ImageFilter.GaussianBlur(1.2)).save(mask)
 warped = tmp / "warped.mkv"
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a.start), "-i", a.rec, "-vf",
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a.start), *(["-to", str(a.end)] if a.end else []),
+                "-i", a.rec, "-vf",
                 f"setpts=PTS/{a.speed},fps=30,scale=1080:1920,format=rgba,perspective="
                 f"x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}"
                 ":sense=destination:eval=init", "-an", "-c:v", "png", "-f", "matroska", str(warped)], check=True)

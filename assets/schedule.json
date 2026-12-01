@@ -1,0 +1,5 @@
+{
+  "_note": "Reel posting-time experiment (IST). Each approved reel goes out at the slot for its day; a post.json 'post_at' overrides it. We rotate slots to learn which time gets the most reach in the first 24h, then settle on the best 1-2.",
+  "rotation": ["21:30", "13:30", "18:00", "11:30", "20:30", "16:00", "22:30"],
+  "start_date": "2026-12-01"
+}

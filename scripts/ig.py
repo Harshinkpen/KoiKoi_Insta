@@ -362,6 +362,28 @@ def cmd_comments():
 REEL_TIME = os.environ.get("REEL_TIME", "19:00")  # IST; approved reels go live at this time, one per day
 
 
+def reel_slot(day):
+    """Posting time for a date from assets/schedule.json (rotating experiment), else REEL_TIME."""
+    try:
+        sch = json.loads((ROOT / "assets" / "schedule.json").read_text())
+        start = datetime.fromisoformat(sch["start_date"]).date()
+        rot = sch["rotation"]
+        return rot[(day - start).days % len(rot)]
+    except Exception:
+        return REEL_TIME
+
+
+def next_post():
+    """post.json of the next approved, unpublished reel (the one cmd_publish would post), or None."""
+    published = load_published()
+    for d in sorted((ROOT / "posts").iterdir()):
+        spec = d / "post.json"
+        if d.name.startswith("_") or not spec.exists() or d.name in published:
+            continue
+        return json.loads(spec.read_text())
+    return None
+
+
 def cmd_due():
     """Run time-based jobs that GitHub's own timer often skips. Safe to call every minute:
     insights once a day after 09:00 IST, one approved reel after 19:00 IST, the day's story after 19:47."""
@@ -378,13 +400,17 @@ def cmd_due():
         if last != today:
             print("due: insights")
             cmd_insights()
-    if hm >= REEL_TIME:
+    slot = reel_slot(ist.date())
+    nxt = next_post()
+    if nxt and nxt.get("post_at"):
+        slot = nxt["post_at"]
+    if hm >= slot:
         pub = load_published()
-        # at most one reel per evening slot: skip if a reel went out in the last 12 hours
+        # at most one reel per day-slot: skip if a reel went out in the last 12 hours
         posted = any(datetime.now(timezone.utc) - datetime.fromisoformat(v["published_at"]) < timedelta(hours=12)
                      for v in pub.values())
-        if not posted:
-            print("due: reel")
+        if not posted and nxt:
+            print(f"due: reel (slot {slot})")
             cmd_publish(limit=1)
     done = json.loads(STORIES_PUBLISHED.read_text()) if STORIES_PUBLISHED.exists() else {}
     for slot in ("13:00", "19:47"):
