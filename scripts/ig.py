@@ -1,3 +1,4 @@
+import re
 """Koi Koi Instagram automation: publish approved posts and collect insights.
 
 Usage:
@@ -17,7 +18,12 @@ ROOT = Path(__file__).resolve().parent.parent
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
 # Instagram music (Audio API) only works with a Facebook-Login user token; when IG_MUSIC_TOKEN is set,
 # music search and reels that carry Instagram music use it (graph.facebook.com).
-MUSIC_TOKEN = os.environ.get("IG_MUSIC_TOKEN", "").strip()
+_raw_mt = os.environ.get("IG_MUSIC_TOKEN", "")
+# keep only the EAA... token itself (pasted secrets sometimes carry labels, spaces or line breaks)
+_m = re.search(r"EAA[A-Za-z0-9]+", _raw_mt)
+MUSIC_TOKEN = _m.group(0) if _m else re.sub(r"[^A-Za-z0-9]", "", _raw_mt)
+if _raw_mt and MUSIC_TOKEN != _raw_mt.strip():
+    print("note: IG_MUSIC_TOKEN had extra characters; cleaned (len %d -> %d)" % (len(_raw_mt), len(MUSIC_TOKEN)))
 # Instagram-login tokens start with "IG" and use graph.instagram.com; Facebook/system-user tokens ("EAA...")
 # use graph.facebook.com. IG_API_HOST overrides the guess.
 _HOST = os.environ.get("IG_API_HOST") or ("graph.instagram.com" if TOKEN.startswith("IG") else "graph.facebook.com")
