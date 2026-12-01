@@ -25,5 +25,21 @@
       "source": "dev-recorder"
     },
     "published_at": "2026-11-30T13:32:53+00:00"
+  },
+  "2026-12-01-bday-priya-dec": {
+    "media_id": "18004500806810153",
+    "type": "reel",
+    "tags": {
+      "format": "laptop-preview",
+      "card": "birthday",
+      "hook": "december-birthday",
+      "cta": "comment-bday",
+      "music": "tum-ho-toh-saiyaara-K602",
+      "name": "Priya",
+      "source": "dev-recorder",
+      "addon": "poll",
+      "slot": "21:30"
+    },
+    "published_at": "2026-12-01T11:14:24+00:00"
   }
 }
