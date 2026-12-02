@@ -105,13 +105,27 @@ def post_keyword(info):
     return None
 
 
+def caption_keyword(caption):
+    """For reels posted by hand (not in published.json): take the card from the caption's
+    call to action, e.g. 'Comment "WEDDING" for the link', else any card keyword in the caption."""
+    if not caption:
+        return None
+    m = re.search(r'comment\s*["“”\'‘’]?\s*([^\s"“”\'‘’]+)', caption, re.I)
+    if m:
+        kw, link = match_keyword(m.group(1))
+        if kw:
+            return kw, link
+    kw, link = match_keyword(caption)
+    return (kw, link) if kw else None
+
+
 def handle_comments(state):
     """One API call fetches recent posts with their comments (keeps well under rate limits)."""
     done = set(state["comments"])
     by_media = {v["media_id"]: (k, v) for k, v in ig.load_published().items()}
     try:
         media = ig.call("GET", f"{ig.IG_ID}/media", {
-            "fields": "id,timestamp,comments_count,"
+            "fields": "id,timestamp,caption,comments_count,"
                       "comments.limit(50){id,text,username,timestamp,from,replies{from}}",
             "limit": 10}).get("data", [])
     except Exception as e:
@@ -122,6 +136,7 @@ def handle_comments(state):
         if NOW - ts > timedelta(days=7):  # private replies are only allowed within 7 days
             continue
         post_id, info = by_media.get(m["id"], (f"media-{m['id']}", {"tags": {}}))
+        caption_link = caption_keyword(m.get("caption"))
         data = (m.get("comments") or {}).get("data", [])
         visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
         hidden = max(0, m.get("comments_count", 0) - visible)
@@ -140,7 +155,7 @@ def handle_comments(state):
             try:
                 if kind != "negative":
                     if not link:
-                        kw, link = (post_keyword(info) or default_link())
+                        kw, link = (post_keyword(info) or caption_link or default_link())
                     if link:
                         send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
                                                       "message": {"text": dm_text(kw, link)}})
@@ -207,7 +222,43 @@ def handle_dms(state):
     state["messages"] = sorted(done)[-2000:]
 
 
+def fix_links(hours=24):
+    """Resend the right card link to people who got the default (birthday) link on a reel
+    posted by hand. Only touches untracked reels from the last `hours`."""
+    tracked = {v["media_id"] for v in ig.load_published().values()}
+    media = ig.call("GET", f"{ig.IG_ID}/media", {
+        "fields": "id,timestamp,caption,permalink,comments.limit(50){id,text,username,from,replies{from}}",
+        "limit": 10}).get("data", [])
+    for m in media:
+        ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
+        if m["id"] in tracked or NOW - ts > timedelta(hours=hours):
+            continue
+        right = caption_keyword(m.get("caption"))
+        dflt = default_link()
+        if not right or right[0] == dflt[0]:
+            continue
+        kw, link = right
+        print(f"{m.get('permalink')}: card {kw}")
+        for c in (m.get("comments") or {}).get("data", []):
+            who = c.get("from") or {}
+            if who.get("id") == ig.IG_ID:
+                continue
+            answered = any((r.get("from") or {}).get("id") == ig.IG_ID for r in (c.get("replies") or {}).get("data", []))
+            own_kw, _ = match_keyword(c.get("text"))
+            if not answered or own_kw == kw:
+                continue  # not replied yet (the loop will now send the right link) or already got the right one
+            try:
+                send(f"{ig.IG_ID}/messages", {"recipient": {"id": who.get("id")},
+                                              "message": {"text": "Sorry, wrong link earlier 🙈\n\n" + dm_text(kw, link)}})
+                print(f"  sent {kw} link to @{c.get('username')}")
+            except Exception as e:
+                print(f"  could not DM @{c.get('username')} ({c.get('text')!r}): {e}")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "fixlinks":
+        fix_links()
+        sys.exit(0)
     if not ig.DRY and not (ig.TOKEN and ig.IG_ID):
         sys.exit("IG_TOKEN and IG_USER_ID must be set")
     st = load_state()
