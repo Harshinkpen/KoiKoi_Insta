@@ -4,7 +4,7 @@
     "image": "assets/plates/laptop-purple.png",
     "quad": [
       [
-        0,
+        -30,
         483
       ],
       [
@@ -12,7 +12,7 @@
         527
       ],
       [
-        19,
+        -12,
         1302
       ],
       [
@@ -33,7 +33,7 @@
     "image": "assets/plates/laptop-pink.png",
     "quad": [
       [
-        0,
+        -30,
         486
       ],
       [
@@ -41,7 +41,7 @@
         530
       ],
       [
-        19,
+        -12,
         1302
       ],
       [

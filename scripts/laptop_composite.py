@@ -15,6 +15,7 @@ ap.add_argument("--start", type=float, default=2.0)
 ap.add_argument("--speed", type=float, default=1.7)
 ap.add_argument("--end", type=float, default=None)
 ap.add_argument("--cta", default=None, help="draw this CTA onto the plate keyboard so it moves with the push-in (then use keep_cta in reel.json)")
+ap.add_argument("--edges", default="0,0", help="pixels to trim from the recording's left/right and top/bottom edges, e.g. 26,4 (drops card side curtains / stray lines)")
 ap.add_argument("--push", type=float, default=0.07, help="slow camera push-in over the clip (0 = none)")
 a = ap.parse_args()
 plate = json.loads((ROOT / "assets/plates/plates.json").read_text())[a.plate]
@@ -50,9 +51,11 @@ m = Image.new("L", (1080, 1920), 0)
 ImageDraw.Draw(m).polygon([tuple(tl), tuple(tr), tuple(br), tuple(bl)], fill=255)
 m.filter(ImageFilter.GaussianBlur(1.2)).save(mask)
 warped = tmp / "warped.mkv"
+_lr, _tb = (int(v) for v in a.edges.split(","))
+edge_crop = f"crop=iw-{2*_lr}:ih-{2*_tb}:{_lr}:{_tb}," if (_lr or _tb) else ""
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a.start), *(["-to", str(a.end)] if a.end else []),
                 "-i", a.rec, "-vf",
-                f"setpts=PTS/{a.speed},fps=30,scale=1080:1920,format=rgba,perspective="
+                f"{edge_crop}setpts=PTS/{a.speed},fps=30,scale=1080:1920,format=rgba,perspective="
                 f"x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}"
                 ":sense=destination:eval=init", "-an", "-c:v", "png", "-f", "matroska", str(warped)], check=True)
 dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
