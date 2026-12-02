@@ -1,0 +1,4 @@
+ 25.9s not found: ^step inside$
+ 50.0s not found: ^open the doors
+ 74.1s not found: ^next: celebrations
+ 98.3s not found: ^next: our big day
