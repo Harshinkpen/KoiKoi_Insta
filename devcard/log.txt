@@ -206,8 +206,8 @@ Anniversary Card
 Period Card
   balloon idea: You make me want to be a better version
   balloon idea failed TimeoutError
-  balloon idea failed TimeoutError
-  balloon idea failed TimeoutError
+  balloon idea: You make ordinary plans feel
+  balloon idea: You notice the small things
   clicked Continue
 
 ===== round 4 | https://dev.koikoiapp.com/birthday
@@ -326,3 +326,64 @@ Save 38% 🎉
 
 🔒 Secure payment · ⚡ Instant access · Link stays active forever
 STOP: payment screen reached
+
+===== pay step 0 | https://dev.koikoiapp.com/birthday
+I
+t
+'
+s
+ 
+y
+o
+u
+r
+ 
+b
+i
+r
+t
+h
+d
+a
+y
+!
+Yay!!! 🎉
+
+tap anywhere to continue
+
+Add or edit photos after payment
+
+🎉 DIYA'S SURPRISE IS READY
+
+$15.99
+$9.99
+Save 38% 🎉
+Opening secure checkout…
+
+🔒 Secure payment · ⚡ Instant access · Link stays active forever
+
+Birthday Card 🎂
+
+One personalised gift, sent as a private link
+
+$9.99
+
+$15.99
+
+×
+  frame https://api.razorpay.com/v1/checkout/public?traffic_env=production&build=17d09a70223e3b3168b47b03e1b: window.session_token="613A198AFAC0F07841DE6A3796FE1C6B3CC4825CC44E53D16DFFC8CBF5E7FD63EA66B4CDF1A79BC89F8EAF41250DC0E85EFFCFD98E8AF04FD69E6766C14BB5BDADA73B099D3DFEC423A52B168C5231167777149468C7BA77F956FA9FD063D51C1A846A284CAC8EB1";try{if(window.session_token.length>14&&!location.search.match("session_token")){var tokenString="session_token="+window.session_token;history.replaceState(null,"",locat
+  frame https://checkout.dodopayments.com/inline/session/cks_0NtCa2gJAOmufgrztNN0n?session=sess_6iPM2akkf9: OR | Email | Email |  | Secure • PCI DSS Compliant |  | This order process is conducted by our online reseller & Merchant of Record, dodopayments.com, who also handles order-related inquiries and returns. |  | Privacy | Terms
+  frame https://static.airwallex.com/webapp/fraud/device-fingerprint/risk-iframe.html?sessionId=cks_0NtCa2gJ: 
+  frame about:blank: 
+  frame https://js.stripe.com/v3/controller-with-preconnect-6d67fcecfe131109761bbc8b2709429a.html#__shared_p: 
+  frame https://js.stripe.com/v3/m-outer-0edadf75b42c6ef7240c043f3272f3f9.html#url=https%3A%2F%2Fcheckout.do: 
+  frame https://sdk-v2.hs.dodopayments.com/1.1.0/checkout.html?publishableKey=pk_snd_091bba0fefcd4852a44cccd: CVC
+  frame https://sdk-v2.hs.dodopayments.com/1.1.0/checkout.html?publishableKey=pk_snd_091bba0fefcd4852a44cccd: CVC
+  frame https://m.stripe.network/inner.html#url=https%3A%2F%2Fcheckout.dodopayments.com%2Finline%2Fsession%2: 
+  frame https://pay.google.com/gp/p/ui/payframe?origin=https%3A%2F%2Fsdk-v2.hs.dodopayments.com&mid=&expids=: window.wiz_progress&&window.wiz_progress();window.wiz_tick&&window.wiz_tick('qpNYXe');(function(){'use strict';var c=window,d=[];c.aft_counter=d;var e=[],f=0;function _recordIsAboveFold(a){if(!c._isLazyImage(a)&&!a.hasAttribute("data-noaft")&&a.src){var b=(c._isVisible||function(){})(c.document,a);a.setAttribute("data-atf",b);b&&(e.indexOf(a)!==-1||d.indexOf(a)!==-1||a.complete||d.push(a),a.hasAtt
+  frame https://pay.google.com/gp/p/ui/payframe?origin=https%3A%2F%2Fsdk-v2.hs.dodopayments.com&mid=&expids=: window.wiz_progress&&window.wiz_progress();window.wiz_tick&&window.wiz_tick('qpNYXe');(function(){'use strict';var c=window,d=[];c.aft_counter=d;var e=[],f=0;function _recordIsAboveFold(a){if(!c._isLazyImage(a)&&!a.hasAttribute("data-noaft")&&a.src){var b=(c._isVisible||function(){})(c.document,a);a.setAttribute("data-atf",b);b&&(e.indexOf(a)!==-1||d.indexOf(a)!==-1||a.complete||d.push(a),a.hasAtt
+  frame https://js.stripe.com/v3/hcaptcha-invisible-3975c4ee0810266e8d6ecef49192ad6a.html#debugMode=false&pa: 
+  frame https://b.stripecdn.com/stripethirdparty-srv/assets/v37.5/HCaptchaInvisible.html?id=b5d04ed7-9489-41: 
+  frame https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.h: Please try again. ⚠️ | Verify | EN
+  frame https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.h:  |     /* { "version": "1", "hash": "MEYCIQC0RK3QveHuK/8WeT5PqwCF7sBhSt/6Fl7cofG4Y8LvmQIhAKeZjMHQszo8BwdmElpfbAG79bgU51DkdIbbR8yzBuRm" } */ | /* https://hcaptcha.com/license */ | !function(){"use strict";function t(t){var e=this.constructor;return this.then((function(i){return e.resolve(t()).then((function(){return i}))}),(function(i){return e.resolve(t()).then((function(){return e.reject(i)}))}))}funct
+  clicking "I\nt\n'\ns\n\xa0\ny\no\nu\nr\n\xa0\nb\ni\nr\nt\nh\nd\na\ny\n!\nYa"
