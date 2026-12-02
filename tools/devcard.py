@@ -31,6 +31,8 @@ def fill_inputs(p):
             s = ph + " " + lab
             if "date" in t or "date" in s:
                 continue
+            if "age" in s or t == "number":
+                el.fill("22"); log.write("  filled age -> 22\n"); continue
             if any(k in s for k in ("your name", "from you", "your first", "sender", "signed", "from")):
                 v = FROM
             elif "name" in s or "who" in s or "nick" in s:
@@ -68,7 +70,8 @@ with sync_playwright() as pw:
                 pass
         fill_inputs(p)
         clicked = False
-        for label in ("Next", "Continue", "Do this later", "Skip", "Looks good", "Preview", "Create", "Done"):
+        for label in ("Next", "Continue", "Start the surprise", "Do this later", "Skip", "Looks good", "Preview",
+                      "Create", "Done", "Save", "Use this", "Generate", "Write it", "→"):
             loc = p.get_by_role("button", name=re.compile(label, re.I))
             try:
                 if loc.count() and loc.first.is_visible() and loc.first.is_enabled():
