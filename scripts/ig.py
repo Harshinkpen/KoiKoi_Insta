@@ -113,7 +113,7 @@ def publish_post(post_dir, post):
                 if st in ("ERROR", "EXPIRED"):
                     raise RuntimeError(f"container {cid} status {st}")
                 time.sleep(30)
-            return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid}, token=tok)["id"]
+            return publish_container(cid, caption, token=tok)
     elif kind == "image":
         cid = call("POST", f"{IG_ID}/media", {"caption": caption,
                    "image_url": media_url(post_dir, media[0]), **ai})["id"]
@@ -132,7 +132,7 @@ def publish_post(post_dir, post):
     else:
         raise ValueError(f"unknown type {kind!r}")
     wait_ready(cid)
-    return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid})["id"]
+    return publish_container(cid, caption)
 
 
 def pick_music(post):
@@ -185,6 +185,36 @@ def pick_music(post):
     return None
 
 
+class AlreadyPosted(Exception):
+    def __init__(self, media_id):
+        super().__init__(f"already on the account as {media_id}")
+        self.media_id = media_id
+
+
+def find_posted(caption):
+    """Return the id of a recent account post with the same caption (guards against two runs
+    publishing the same post at once, e.g. the manual Publish NOW and the daily scheduler)."""
+    key = (caption or "").strip()[:80]
+    if not key:
+        return None
+    try:
+        recent = call("GET", f"{IG_ID}/media", {"fields": "id,caption,timestamp", "limit": 10}).get("data", [])
+    except Exception as e:
+        print(f"duplicate check failed: {e}")
+        return None
+    for m in recent:
+        if (m.get("caption") or "").strip()[:80] == key:
+            return m["id"]
+    return None
+
+
+def publish_container(cid, caption, token=None):
+    dup = find_posted(caption)
+    if dup:
+        raise AlreadyPosted(dup)
+    return call("POST", f"{IG_ID}/media_publish", {"creation_id": cid}, token=token)["id"]
+
+
 def cmd_publish(limit=None):
     published = load_published()
     failed = False
@@ -212,8 +242,14 @@ def cmd_publish(limit=None):
             post["tags"]["music_id"] = track["id"]
             post["tags"]["music_query"] = track["_query"]
             print(f"music for {post_dir.name}: {post['tags']['music']} ({track['id']})")
+        dup = find_posted(post.get("caption"))
         try:
+            if dup:
+                raise AlreadyPosted(dup)
             media_id = publish_post(post_dir, post)
+        except AlreadyPosted as e:
+            print(f"{post_dir.name}: {e}; recording it instead of posting again")
+            media_id = e.media_id
         except Exception as e:  # keep going so one bad post doesn't block the rest
             print(f"FAILED {post_dir.name}: {e}")
             failed = True
