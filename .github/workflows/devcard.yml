@@ -1,8 +1,8 @@
-name: Dev site birthday card (explore, no payment)
+name: Dev site birthday card (walk wizard, stop before payment)
 on:
   push:
     branches: [check2]
-    paths: [.github/workflows/devcard.yml]
+    paths: [.github/workflows/devcard.yml, tools/devcard.py]
 permissions:
   contents: write
 jobs:
@@ -13,13 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q playwright==1.* && python -m playwright install --with-deps chromium >/dev/null
-      - env:
-          STEPS: >-
-            [{"goto": "https://dev.koikoiapp.com/birthday", "shot": "a-start", "full": true},
-             {"fill": ["input >> nth=0", "Diya"]},
-             {"fill": ["input >> nth=1", "Gaurav"], "shot": "b-names"},
-             {"click": "button[type=button] >> text=/→/", "shot": "c-next", "full": true}]
-        run: python tools/browse.py || true
+      - env: { NAME: Diya, FROM: Gaurav }
+        run: python tools/devcard.py || true
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
@@ -28,6 +23,6 @@ jobs:
           for n in 1 2 3 4 5; do
             git fetch -q origin check2 && git reset -q --hard origin/check2
             rm -rf devcard && mkdir -p devcard && cp -r ../o/* devcard/ 2>/dev/null || true
-            git add devcard && git commit -q -m "devcard explore" && git push -q origin HEAD:check2 && break
+            git add -A devcard && git commit -q -m "devcard walk" && git push -q origin HEAD:check2 && break
             sleep 5
           done
