@@ -14,6 +14,7 @@ ap.add_argument("--plate", default="laptop-purple")
 ap.add_argument("--start", type=float, default=2.0)
 ap.add_argument("--speed", type=float, default=1.7)
 ap.add_argument("--end", type=float, default=None)
+ap.add_argument("--cta", default=None, help="draw this CTA onto the plate keyboard so it moves with the push-in (then use keep_cta in reel.json)")
 ap.add_argument("--push", type=float, default=0.07, help="slow camera push-in over the clip (0 = none)")
 a = ap.parse_args()
 plate = json.loads((ROOT / "assets/plates/plates.json").read_text())[a.plate]
@@ -28,6 +29,20 @@ blank = Image.new("L", plate_img.size, 0)
 ImageDraw.Draw(blank).polygon([tuple(tl), tuple(tr), tuple(br), tuple(bl)], fill=255)
 blank = blank.filter(_F.MaxFilter(17)).filter(_F.GaussianBlur(2))
 plate_img.paste(Image.new("RGB", plate_img.size, (14, 9, 14)), (0, 0), blank)
+if a.cta:
+    import sys; sys.path.insert(0, str(ROOT / "scripts"))
+    from make_laptop_reel import build_overlay
+    ov = build_overlay({"cta": a.cta, "footage_has_text": True, "cta_color": plate.get("cta_color"),
+                        "cta_text_color": plate.get("cta_text_color", "black")})
+    plate_img = Image.alpha_composite(plate_img.convert("RGBA"), ov).convert("RGB")
+elif plate.get("cta_box"):
+    # erase the plate's own burned-in CTA so it can't peek out from under ours during the push-in
+    import cv2, numpy as np
+    x0, y0, x1, y1 = plate["cta_box"]
+    arr = cv2.cvtColor(np.array(plate_img), cv2.COLOR_RGB2BGR)
+    hole = np.zeros(arr.shape[:2], np.uint8); hole[y0:y1, x0:x1] = 255
+    arr = cv2.inpaint(arr, hole, 9, cv2.INPAINT_TELEA)
+    plate_img = Image.fromarray(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB))
 plate_path = tmp / "plate.png"
 plate_img.save(plate_path)
 mask = tmp / "mask.png"

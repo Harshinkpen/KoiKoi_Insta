@@ -21,7 +21,13 @@
       ]
     ],
     "cta_color": "#8730F5",
-    "cta_text_color": "white"
+    "cta_text_color": "white",
+    "cta_box": [
+      160,
+      1358,
+      920,
+      1488
+    ]
   },
   "laptop-pink": {
     "image": "assets/plates/laptop-pink.png",
@@ -44,6 +50,12 @@
       ]
     ],
     "cta_color": "#F6F985",
-    "cta_text_color": "black"
+    "cta_text_color": "black",
+    "cta_box": [
+      118,
+      1362,
+      964,
+      1494
+    ]
   }
 }

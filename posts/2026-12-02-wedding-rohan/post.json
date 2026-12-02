@@ -1,0 +1,27 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "POV: your wedding invite is a whole palace 🏰💍\n\nNo more boring PDF invites on WhatsApp. Your guests drive in, unroll the scroll, open the palace doors and see every function: mehendi, sangeet and the big day 🥹✨\n\nComment \"WEDDING\" and we'll DM you the link 💌\nTag the couple getting married this season 👇\n\n#weddinginvitation #weddinginvite #digitalinvitation #indianwedding #koikoi",
+ "is_ai_generated": false,
+ "needs_music": false,
+ "audio_id": "1616190105226164",
+ "poll": {
+  "option_a": "Meri shaadi 💍",
+  "option_b": "Dost ki shaadi 🥳"
+ },
+ "tags": {
+  "format": "laptop-preview",
+  "card": "wedding",
+  "hook": "wedding-invite-like-this",
+  "cta": "comment-wedding",
+  "music": "ig:Shaadi-Sahiljeet Singh",
+  "music_id": "1616190105226164",
+  "name": "Rohan & Ananya",
+  "source": "dev-recorder",
+  "addon": "poll",
+  "slot": "now"
+ }
+}
