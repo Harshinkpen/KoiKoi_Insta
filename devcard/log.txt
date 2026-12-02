@@ -101,5 +101,207 @@ Anniversary Card
 Period Card
   filled [e.g. babe, first name… | 'their name'] -> Diya
   filled [your first name or nickname | 'your name'] -> Gaurav
-  filled [e.g. 25 | 'turning age (optional)'] -> That evening on the terrace wh
-  no next button. visible buttons: ['', '', 'Start the surprise ✨', '🦸\nThe Amazing Him', '🦃\nThanksgiving Card', '🎬\nKoiflix Card', '💙\nApology Card', '💍\nRomantic Proposal', '💕\nShow Your Love', '💐\nShow Your Gratitude', '💞\nAnniversary Card', '🩸\nPeriod Card']
+  filled age -> 22
+  clicked Start the surprise
+
+===== round 2 | https://dev.koikoiapp.com/birthday
+🎂
+🎈
+🎉
+🎁
+✨
+🕯️
+🎊
+⭐
+🌟
+✏️
+🎂
+🎈
+📸
+💌
+Step 3 of 6 · The Cake
+Choose their cake
+
+Diya will light it, wish on it, and cut it.
+
+Chocolate Eclipse
+Dark, fudgy & celebratory
+Strawberry Bloom
+Fresh, pink & playful
+Vanilla Pearl
+Simple, elegant & comforting
+Continue
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💙
+Apology Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+  clicked Continue
+
+===== round 3 | https://dev.koikoiapp.com/birthday
+🎂
+🎈
+🎉
+🎁
+✨
+🕯️
+🎊
+⭐
+🌟
+✏️
+🎂
+🎈
+📸
+💌
+Step 4 of 6 · The Balloons
+Fill their balloons 🎈
+
+Every balloon carries one special message, they will reveal them one by one
+
+NEED AN IDEA? TAP TO USE ONE
+
+You make me want to be a better version of myself
+Every year with you gives me a new favorite memory
+You still give me butterflies on the most random days
+You make ordinary plans feel like something worth looking forward to
+You notice the small things I don't think you're paying attention to
+You call me out when I need it, and I actually appreciate it
+Continue
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💙
+Apology Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+  filled [write 4 reasons why diya is special | ''] -> Happy Birthday, Diya! You make
+  clicked Continue
+
+===== round 4 | https://dev.koikoiapp.com/birthday
+🎂
+🎈
+🎉
+🎁
+✨
+🕯️
+🎊
+⭐
+🌟
+✏️
+🎂
+🎈
+📸
+💌
+Step 5 of 6 · The Memories
+Upload photos to add magic
+
+Share memories of Diya. Choose up to 5 photos and add a tiny note beneath each one like "Our first trip together"
+
+Add photos
+JPG, PNG or WebP · max 12MB each
+Do this later
+
+You can add photos after payment
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💙
+Apology Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+  clicked Do this later
+
+===== round 5 | https://dev.koikoiapp.com/birthday
+🎂
+🎈
+🎉
+🎁
+✨
+🕯️
+🎊
+⭐
+🌟
+✏️
+🎂
+🎈
+📸
+💌
+Step 6 of 6 · The Letter
+End with your birthday letter
+
+The part that turns a sweet surprise into a lasting memory.
+
+172 / 500
+NEED AN IDEA? TAP TO USE ONE
+I was going to write something short and cute, but honestly there's too much I actually want to say — starting with how you make even boring days feel worth showing up for…
+I don't say this enough, but you're still the best part of my everyday, even the completely ordinary ones. This year I wanted to actually put that into words…
+
+Good. This sounds like you. 🥺
+
+Bring it all to life ✨
+
+OTHER GIFTS YOU MIGHT LIKE
+
+🦸
+The Amazing Him
+🦃
+Thanksgiving Card
+🎬
+Koiflix Card
+💙
+Apology Card
+💍
+Romantic Proposal
+💕
+Show Your Love
+💐
+Show Your Gratitude
+💞
+Anniversary Card
+🩸
+Period Card
+  no next button. visible buttons: ['', '', 'I was going to write something short and', "I don't say this enough, but you're stil", 'Bring it all to life ✨', '🦸\nThe Amazing Him', '🦃\nThanksgiving Card', '🎬\nKoiflix Card', '💙\nApology Card', '💍\nRomantic Proposal', '💕\nShow Your Love', '💐\nShow Your Gratitude', '💞\nAnniversary Card', '🩸\nPeriod Card']
