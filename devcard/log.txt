@@ -204,7 +204,10 @@ Show Your Gratitude
 Anniversary Card
 🩸
 Period Card
-  filled [write 4 reasons why diya is special | ''] -> Happy Birthday, Diya! You make
+  balloon idea: You make me want to be a better version
+  balloon idea failed TimeoutError
+  balloon idea failed TimeoutError
+  balloon idea failed TimeoutError
   clicked Continue
 
 ===== round 4 | https://dev.koikoiapp.com/birthday
@@ -304,4 +307,22 @@ Show Your Gratitude
 Anniversary Card
 🩸
 Period Card
-  no next button. visible buttons: ['', '', 'I was going to write something short and', "I don't say this enough, but you're stil", 'Bring it all to life ✨', '🦸\nThe Amazing Him', '🦃\nThanksgiving Card', '🎬\nKoiflix Card', '💙\nApology Card', '💍\nRomantic Proposal', '💕\nShow Your Love', '💐\nShow Your Gratitude', '💞\nAnniversary Card', '🩸\nPeriod Card']
+  letter written
+  clicked Bring it all to life
+
+===== round 6 | https://dev.koikoiapp.com/birthday
+Your birthday surprise starts here
+
+Pull back the arrow to begin
+
+Add or edit photos after payment
+
+🎉 DIYA'S SURPRISE IS READY
+
+$15.99
+$9.99
+Save 38% 🎉
+✉️ Unlock your private link →
+
+🔒 Secure payment · ⚡ Instant access · Link stays active forever
+STOP: payment screen reached
