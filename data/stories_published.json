@@ -35,5 +35,14 @@
     },
     "slot": "19:47",
     "published_at": "2026-12-01T14:17:57+00:00"
+  },
+  "2026-12-02-q-bday-gift": {
+    "media_id": "18134935372704981",
+    "tags": {
+      "type": "question",
+      "hook": "bday-gift-preference"
+    },
+    "slot": "13:00",
+    "published_at": "2026-12-02T07:30:17+00:00"
   }
 }
