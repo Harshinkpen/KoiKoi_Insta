@@ -218,11 +218,13 @@ def main():
     sc, hc = code_clip.render_sheet(sub(CODE_C))
     tabs = ["BirthdayCard.jsx", "Cake.jsx", "card.config.js"]
     t = 3.2
-    for sheet, hgt, fname, secs in ((sa, ha, "BirthdayCard.jsx", 1.6), (sc, hc, "Cake.jsx", 1.6), (sb, hb, "card.config.js", 1.6)):
+    cut = float(cfg.get("cut_seconds", 0.8))          # each of the 3 code cuts (Harsh: keep the code part short)
+    end = t + 3 * cut
+    for sheet, hgt, fname, secs in ((sa, ha, "BirthdayCard.jsx", cut), (sc, hc, "Cake.jsx", cut), (sb, hb, "card.config.js", cut)):
         frames = code_clip.scroll_frames(sheet, hgt, fname, tabs, int(secs * FPS))
         for i, img in enumerate(frames):
             tt = t + i / FPS
-            kk = ease((tt - 3.45) / 0.3) if tt < 7.7 else max(0, 1 - (tt - 7.7) / 0.3)
+            kk = ease((tt - 3.3) / 0.25) if tt < end - 0.25 else max(0, 1 - (tt - (end - 0.25)) / 0.25)
             text_card(img, cfg["build"], kk, 190)
             if i < 4:
                 flash(img, 1 - i / 4)
