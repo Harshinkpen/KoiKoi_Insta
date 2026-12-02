@@ -124,21 +124,27 @@ with sync_playwright() as p:
                 hit = None
                 rx = re.compile(arg, re.I)
                 for _ in range(40):
-                    # search every frame (cards can render inside an iframe); Playwright pierces open shadow roots
+                    # search every frame (cards can render inside an iframe); Playwright pierces open shadow roots.
+                    # prefer real buttons, then the smallest visible text match; positions must stay put for 0.4s
+                    found = []
                     for fr in page.frames:
-                        try:
-                            loc = fr.get_by_text(rx)
-                            for i in range(min(loc.count(), 6)):
-                                el = loc.nth(i)
-                                if el.is_visible():
+                        for loc in (fr.get_by_role("button", name=rx), fr.get_by_role("link", name=rx), fr.get_by_text(rx)):
+                            try:
+                                for i in range(min(loc.count(), 8)):
+                                    el = loc.nth(i)
+                                    if not el.is_visible():
+                                        continue
                                     bb = el.bounding_box()   # main-page coordinates
-                                    if bb and bb["width"] > 5 and 0 <= bb["y"] + bb["height"] / 2 <= H:
-                                        hit = {"x": bb["x"] + bb["width"] / 2, "y": bb["y"] + bb["height"] / 2}
-                                        break
-                        except Exception:
-                            pass
-                        if hit: break
-                    if hit: break
+                                    if bb and 5 < bb["width"] < W * 0.8 and 0 <= bb["y"] and bb["y"] + bb["height"] <= H:
+                                        found.append((bb["width"] * bb["height"], bb))
+                            except Exception:
+                                pass
+                        if found: break
+                    if found:
+                        bb = min(found, key=lambda f: f[0])[1]
+                        page.wait_for_timeout(400)
+                        hit = {"x": bb["x"] + bb["width"] / 2, "y": bb["y"] + bb["height"] / 2}
+                        break
                     page.wait_for_timeout(500)
                 if not hit:
                     log.write(f"{time.time()-t0:5.1f}s not found: {arg}\n"); continue
