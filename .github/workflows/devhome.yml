@@ -1,0 +1,27 @@
+name: Dev site home (look for credits/login)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/devhome.yml]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright==1.* && python -m playwright install --with-deps chromium >/dev/null
+      - run: python tools/devhome.py || true
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p ../o && cp -r out/* ../o/ 2>/dev/null || true
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            rm -rf devhome && mkdir -p devhome && cp -r ../o/* devhome/ 2>/dev/null || true
+            git add -A devhome && git commit -q -m "devhome look" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
