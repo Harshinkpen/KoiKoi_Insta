@@ -19,8 +19,11 @@ jobs:
           CARD_URL: https://dev.koikoiapp.com/p/z9pjahbw
           VIEWPORT: 540x960
           PAUSE: "2.6"
-          MAX_SECONDS: "80"
-        run: python scripts/record_card.py || true
+          MAX_SECONDS: "120"
+        run: |
+          # wait longer for the long letter to finish typing before giving up (12 checks instead of 4)
+          sed -i 's/if seen_same >= 4:/if seen_same >= 12:/' scripts/record_card.py
+          python scripts/record_card.py || true
       - name: Save
         run: |
           mkdir -p ../o && cp out/card.mp4 out/steps.txt ../o/ 2>/dev/null || true
@@ -28,7 +31,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for n in 1 2 3 4 5; do
             git fetch -q origin check2 && git checkout -q -B check2 origin/check2
-            mkdir -p rec_diya && cp ../o/* rec_diya/ 2>/dev/null; ls rec_diya > rec_diya/done.txt
+            rm -rf rec_diya && mkdir -p rec_diya && cp ../o/* rec_diya/ 2>/dev/null; ls rec_diya > rec_diya/done.txt
             git add rec_diya && git commit -q -m "diya recording" && git push -q origin HEAD:check2 && break
             sleep 5
           done
