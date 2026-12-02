@@ -41,5 +41,22 @@
       "slot": "21:30"
     },
     "published_at": "2026-12-01T11:14:24+00:00"
+  },
+  "2026-12-02-wedding-rohan": {
+    "media_id": "17935617429161577",
+    "type": "reel",
+    "tags": {
+      "format": "laptop-preview",
+      "card": "wedding",
+      "hook": "wedding-invite-like-this",
+      "cta": "comment-wedding",
+      "music": "ig:Shaadi-Sahiljeet Singh",
+      "music_id": "1616190105226164",
+      "name": "Rohan & Ananya",
+      "source": "dev-recorder",
+      "addon": "poll",
+      "slot": "now"
+    },
+    "published_at": "2026-12-02T09:43:36+00:00"
   }
 }
