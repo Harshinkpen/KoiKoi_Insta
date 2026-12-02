@@ -20,5 +20,18 @@
       "sry"
     ],
     "dm": "Hii, your link for sorry card is here 💌\n{url}"
+  },
+  "Wedding": {
+    "url": "https://koikoiapp.com/wedding-invitation?utm_source=twogether_koikoiapp_wedding&utm_campaign=inhouse_insta",
+    "aliases": [
+      "shaadi",
+      "shadi",
+      "invite",
+      "invitation",
+      "wedding card",
+      "marriage",
+      "vivah"
+    ],
+    "dm": "Hii, your link for wedding invitation is here 💌\n{url}"
   }
 }
