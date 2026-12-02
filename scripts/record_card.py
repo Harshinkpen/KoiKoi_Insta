@@ -122,8 +122,22 @@ with sync_playwright() as p:
                     page.mouse.wheel(0, 120); page.wait_for_timeout(60)
             elif kind == "click":
                 hit = None
+                rx = re.compile(arg, re.I)
                 for _ in range(40):
-                    hit = page.evaluate(FIND, arg)
+                    # search every frame (cards can render inside an iframe); Playwright pierces open shadow roots
+                    for fr in page.frames:
+                        try:
+                            loc = fr.get_by_text(rx)
+                            for i in range(min(loc.count(), 6)):
+                                el = loc.nth(i)
+                                if el.is_visible():
+                                    bb = el.bounding_box()   # main-page coordinates
+                                    if bb and bb["width"] > 5 and 0 <= bb["y"] + bb["height"] / 2 <= H:
+                                        hit = {"x": bb["x"] + bb["width"] / 2, "y": bb["y"] + bb["height"] / 2}
+                                        break
+                        except Exception:
+                            pass
+                        if hit: break
                     if hit: break
                     page.wait_for_timeout(500)
                 if not hit:
