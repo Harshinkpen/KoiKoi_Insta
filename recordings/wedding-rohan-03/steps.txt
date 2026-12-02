@@ -1,4 +1,0 @@
- 16.9s click '^\s*step inside\s*$' at 479,401
- 23.9s click 'open the doors' at 479,469
- 49.2s not found: next: celebrations
- 74.5s not found: next: our big day
