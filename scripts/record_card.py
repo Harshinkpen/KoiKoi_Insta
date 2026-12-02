@@ -101,6 +101,39 @@ with sync_playwright() as p:
     t0 = time.time()
     page.goto(URL, wait_until="load", timeout=90000)
     page.mouse.move(W * 0.7, H * 0.8)
+    SCRIPT = os.environ.get("SCRIPT", "").strip()
+    if SCRIPT:
+        # scripted play, e.g. "wait:8;click:step inside;wait:5;click:open the doors;hold:6".
+        # click waits (up to 20s) for a visible element whose text matches, searching inside shadow roots too.
+        FIND = """(rx) => { const re = new RegExp(rx, 'i'); let best = null;
+          const walk = root => root.querySelectorAll('*').forEach(el => {
+            if (el.shadowRoot) walk(el.shadowRoot);
+            const t = (el.innerText || el.textContent || '').trim(); if (!t || t.length > 80 || !re.test(t)) return;
+            const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
+            if (r.width < 10 || r.height < 10 || r.bottom < 0 || r.top > innerHeight || s.visibility === 'hidden' || +s.opacity < 0.3) return;
+            if (!best || r.width * r.height < best.a) best = {x: r.left + r.width / 2, y: r.top + r.height / 2, a: r.width * r.height};
+          }); walk(document); return best; }"""
+        for step in SCRIPT.split(";"):
+            kind, _, arg = step.strip().partition(":")
+            if kind == "wait" or kind == "hold":
+                page.wait_for_timeout(int(float(arg) * 1000))
+            elif kind == "scroll":
+                for _ in range(int(arg or 1)):
+                    page.mouse.wheel(0, 120); page.wait_for_timeout(60)
+            elif kind == "click":
+                hit = None
+                for _ in range(40):
+                    hit = page.evaluate(FIND, arg)
+                    if hit: break
+                    page.wait_for_timeout(500)
+                if not hit:
+                    log.write(f"{time.time()-t0:5.1f}s not found: {arg}\n"); continue
+                page.wait_for_timeout(600)
+                page.mouse.move(hit["x"], hit["y"], steps=18); page.wait_for_timeout(350)
+                page.mouse.click(hit["x"], hit["y"])
+                log.write(f"{time.time()-t0:5.1f}s click '{arg}' at {int(hit['x'])},{int(hit['y'])}\n")
+            log.flush()
+        MAX_SECONDS = 0   # skip the automatic player below
     seen_same = 0
     last = None
     last_kind = None

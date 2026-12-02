@@ -6,6 +6,7 @@ on:
       tag: { description: "Output name", required: true }
       pause: { description: "Seconds to wait on each scene", required: false, default: "3.2" }
       viewport: { description: "Browser size (smaller = bigger card on the laptop)", required: false, default: "960x600" }
+      script: { description: "Optional scripted play, e.g. wait:8;click:step inside;hold:6", required: false, default: "" }
 permissions:
   contents: write
 jobs:
@@ -21,6 +22,7 @@ jobs:
           CARD_URL: ${{ inputs.url }}
           PAUSE: ${{ inputs.pause }}
           VIEWPORT: ${{ inputs.viewport }}
+          SCRIPT: ${{ inputs.script }}
         run: python scripts/record_card.py
       - name: Save recording to the browse branch
         run: |
