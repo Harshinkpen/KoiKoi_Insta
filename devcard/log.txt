@@ -1,5 +1,5 @@
 
-===== step 0 {"goto": "https://dev.koikoiapp.com/birthday", "shot": "a-start", "full": true} | https://dev.koikoiapp.com/birthday
+===== round 0 | https://dev.koikoiapp.com/birthday
 🎂
 🎈
 🎉
@@ -50,41 +50,11 @@ Show Your Gratitude
 Anniversary Card
 🩸
 Period Card
---- clickable ---
-a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
-button '' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
-button '💞Partner' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '👨‍👩‍👧‍👦Family' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🤝Friends' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Girlfriend' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Boyfriend' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Wife' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Husband' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Next →' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
-button '🦸
-The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🦃
-Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🎬
-Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💙
-Apology Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💍
-Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💕
-Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💐
-Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💞
-Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🩸
-Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-STEP 1 FAILED {'fill': ['input >> nth=0', 'Diya']}: Locator.fill: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator("input").first.first
+  chose Partner
+  chose Girlfriend
+  clicked Next
 
-
-===== error at step 1 | https://dev.koikoiapp.com/birthday
+===== round 1 | https://dev.koikoiapp.com/birthday
 🎂
 🎈
 🎉
@@ -99,21 +69,15 @@ Call log:
 🎈
 📸
 💌
-Step 1 of 6 · The Star
-Who are we surprising? 🎀
+Step 2 of 6 · About Them
+What do you call them? 💬
 
-Something unforgettable is waiting to be shared 💝
+A couple of details and we're set.
 
-Who's it for?
-💞Partner
-👨‍👩‍👧‍👦Family
-🤝Friends
-Who are they to you?
-Girlfriend
-Boyfriend
-Wife
-Husband
-Next →
+Their name
+Your name
+Turning age (optional)
+Start the surprise ✨
 
 OTHER GIFTS YOU MIGHT LIKE
 
@@ -135,32 +99,7 @@ Show Your Gratitude
 Anniversary Card
 🩸
 Period Card
---- clickable ---
-a '' {'id': '', 'name': '', 'type': '', 'ph': '', 'href': '/#experiences'}
-button '' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
-button '💞Partner' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '👨‍👩‍👧‍👦Family' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🤝Friends' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Girlfriend' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Boyfriend' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Wife' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Husband' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button 'Next →' {'id': '', 'name': '', 'type': 'submit', 'ph': '', 'href': ''}
-button '🦸
-The Amazing Him' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🦃
-Thanksgiving Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🎬
-Koiflix Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💙
-Apology Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💍
-Romantic Proposal' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💕
-Show Your Love' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💐
-Show Your Gratitude' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '💞
-Anniversary Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
-button '🩸
-Period Card' {'id': '', 'name': '', 'type': 'button', 'ph': '', 'href': ''}
+  filled [e.g. babe, first name… | 'their name'] -> Diya
+  filled [your first name or nickname | 'your name'] -> Gaurav
+  filled [e.g. 25 | 'turning age (optional)'] -> That evening on the terrace wh
+  no next button. visible buttons: ['', '', 'Start the surprise ✨', '🦸\nThe Amazing Him', '🦃\nThanksgiving Card', '🎬\nKoiflix Card', '💙\nApology Card', '💍\nRomantic Proposal', '💕\nShow Your Love', '💐\nShow Your Gratitude', '💞\nAnniversary Card', '🩸\nPeriod Card']
