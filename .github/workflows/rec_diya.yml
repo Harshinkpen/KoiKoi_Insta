@@ -27,6 +27,7 @@ jobs:
       - name: Save
         run: |
           mkdir -p ../o && cp out/card.mp4 out/steps.txt ../o/ 2>/dev/null || true
+          git checkout -q -- . || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for n in 1 2 3 4 5; do
