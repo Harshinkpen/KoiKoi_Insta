@@ -3,6 +3,12 @@
 Account: @twogether_koikoiapp (Koi Koi, personalised digital gift cards: birthday, sorry, anniversary,
 proposal, photo puzzle, gratitude, bro, saheli). Audience: Gen Z India. Captions in Hinglish.
 
+## Rule 0: nothing goes live without Harsh's OK
+Before any reel or story is published (scheduled or "Publish NOW"), send Harsh the final video/image,
+the caption, music and poll, and wait for an explicit "post it" in chat. Only then commit the post to
+main or run Publish. Anything on main is picked up by the daily scheduler, so unapproved posts stay
+off main (keep them local or on an open PR).
+
 ## Every day
 1. Read `data/metrics.csv`, `data/published.json`, `data/stories_published.json`, `data/engaged.json`.
 2. Once a week (Mondays) or when 3+ new posts have 3 days of data: update `LEARNINGS.md` with which
