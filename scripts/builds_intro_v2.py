@@ -3,7 +3,7 @@
 Usage: python scripts/builds_intro_v2.py <out_dir> <name>
 Writes <out_dir>/intro.mp4 (silent).
 """
-import math, re, subprocess, sys
+import json, math, re, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -11,6 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_builds_intro import font, emoji, loader_frame, ease, FPS, W, H  # noqa: E402
 
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+# Chat lines (text, emoji codepoint). Override with a JSON file: {"msg1": [..], "msg2": [..], "reply": [..], "pov": ".."}
+MSG = {"msg1": ["It's my birthday today", "1f382"], "msg2": ["Where's my gift??", "1f440"],
+       "reply": ["Wait na… your surprise is loading", "1f48c"], "pov": ""}
 IG_BG, IG_GREY, IG_TXT2 = (0, 0, 0), (38, 38, 38), (168, 168, 168)
 OUT_A, OUT_B = (128, 40, 245), (55, 110, 250)   # outgoing bubble gradient (purple -> blue)
 
@@ -138,15 +141,15 @@ def dm_frame(t, name, typed=""):
     if 0.12 < t < 0.55:
         typing_dots(img, y, t)
     elif k1 > 0:
-        y = bubble_in(img, y, "It's my birthday today", "1f382", k1, show_avatar=False) + 14
+        y = bubble_in(img, y, MSG["msg1"][0], MSG["msg1"][1], k1, show_avatar=False) + 14
         k2 = ease((t - 1.25) / 0.18)
         if 0.7 < t < 1.25:
             typing_dots(img, y, t)
         elif k2 > 0:
-            y = bubble_in(img, y, "Where's my gift??", "1f440", k2, show_avatar=True) + 40
+            y = bubble_in(img, y, MSG["msg2"][0], MSG["msg2"][1], k2, show_avatar=True) + 40
     ko = ease((t - 2.55) / 0.15)
     if ko > 0:
-        bubble_out(img, y, "Wait na… your surprise is loading", "1f48c", ko)
+        bubble_out(img, y, MSG["reply"][0], MSG["reply"][1], ko)
         d.text((W - 60, y + 140), "Seen", font=font(30, 500), fill=IG_TXT2, anchor="rm") if t > 2.9 else None
 
     # message bar
@@ -165,7 +168,32 @@ def dm_frame(t, name, typed=""):
         d.text((150, 1823), "Message...", font=font(42, 500), fill=IG_TXT2, anchor="lm")
         for i, x in enumerate([820, 900, 980]):  # mic / gallery / sticker
             d.ellipse((x - 20, 1803, x + 20, 1843), outline="white", width=4)
+    if MSG.get("pov"):
+        pov_banner(img, MSG["pov"], t)
     return img
+
+
+def pov_banner(img, text, t):
+    """Big hook text on a white rounded card near the top, like the reference reels' POV line."""
+    f = font(54, 800)
+    d = ImageDraw.Draw(img)
+    words, lines, cur = text.split(), [], ""
+    for w_ in words:
+        test = (cur + " " + w_).strip()
+        if d.textlength(test, font=f) > W - 200:
+            lines.append(cur); cur = w_
+        else:
+            cur = test
+    lines.append(cur)
+    k = ease(t / 0.25)
+    h = 40 + 72 * len(lines)
+    y0 = 1430
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    ld.rounded_rectangle((60, y0, W - 60, y0 + h), 36, fill=(255, 255, 255, int(245 * k)))
+    for i, ln in enumerate(lines):
+        ld.text((W // 2, y0 + 20 + 36 + i * 72), ln, font=f, fill=(20, 10, 16, int(255 * k)), anchor="mm")
+    img.alpha_composite(layer)
 
 
 # ---------------------------------------------------------------- fast-scrolling code editor
@@ -377,7 +405,9 @@ def main():
         nonlocal k
         im.convert("RGB").save(frames_dir / f"{k:05d}.jpg", quality=92); k += 1
 
-    reply = "Wait na… your surprise is loading"
+    if len(sys.argv) > 3:
+        MSG.update(json.loads(Path(sys.argv[3]).read_text()))
+    reply = MSG["reply"][0]
     for i in range(int(3.3 * FPS)):                       # 0-3.3s DM hook
         t = i / FPS
         typed = reply[:int(len(reply) * ease((t - 1.6) / 0.85))] if t > 1.6 else ""
