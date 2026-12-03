@@ -54,5 +54,14 @@
     },
     "slot": "19:47",
     "published_at": "2026-12-02T14:18:25+00:00"
+  },
+  "2026-12-03-q-love-language": {
+    "media_id": "17915649624572469",
+    "tags": {
+      "type": "question",
+      "hook": "love-language"
+    },
+    "slot": "13:00",
+    "published_at": "2026-12-03T07:30:13+00:00"
   }
 }
