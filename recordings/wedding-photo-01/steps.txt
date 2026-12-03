@@ -1,4 +1,0 @@
- 22.9s click '^\s*step inside\s*$' at 479,400
- 36.7s click 'open the doors' at 479,377
- 46.4s click 'next: celebrations' at 463,557
- 55.1s click 'next: our big day' at 493,557
