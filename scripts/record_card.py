@@ -117,6 +117,29 @@ with sync_playwright() as p:
             kind, _, arg = step.strip().partition(":")
             if kind == "wait" or kind == "hold":
                 page.wait_for_timeout(int(float(arg) * 1000))
+            elif kind == "glideto":
+                # "glideto:REGEX:SECONDS": smooth-scroll until the first element matching REGEX sits
+                # ~18% from the top of the window (section headings line up at any window size)
+                rx_s, _, secs = arg.rpartition(":")
+                rx = re.compile(rx_s, re.I); bb = None
+                for fr in page.frames:
+                    try:
+                        loc = fr.get_by_text(rx)
+                        for i in range(min(loc.count(), 6)):
+                            b2 = loc.nth(i).bounding_box()
+                            if b2 and b2["height"] > 0:
+                                bb = b2; break
+                    except Exception:
+                        pass
+                    if bb: break
+                if not bb:
+                    log.write(f"{time.time()-t0:5.1f}s glideto not found: {rx_s}\n"); continue
+                dy = bb["y"] - H * 0.18
+                n = max(1, int(float(secs or 2) * 30))
+                page.mouse.move(W / 2, H / 2)
+                for _ in range(n):
+                    page.mouse.wheel(0, dy / n); page.wait_for_timeout(33)
+                log.write(f"{time.time()-t0:5.1f}s glideto '{rx_s}' {dy:.0f}px\n")
             elif kind == "glide":
                 # smooth scroll: "glide:PIXELS:SECONDS" in small wheel steps at ~30 steps/s
                 px, _, secs = arg.partition(":")
