@@ -33,5 +33,15 @@
       "vivah"
     ],
     "dm": "Hii, your link for wedding invitation is here 💌\n{url}"
+  },
+  "Koiflix": {
+    "url": "https://koikoiapp.com/koiflix?utm_source=twogether_koikoiapp_koiflix&utm_campaign=inhouse_insta",
+    "aliases": [
+      "koi flix",
+      "netflix",
+      "koiflix card",
+      "flix"
+    ],
+    "dm": "Hii, your link for Koiflix card is here 🎬💌\n{url}"
   }
 }
