@@ -1,0 +1,26 @@
+name: koikoi_builds reel stats (read-only)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/perf2.yml]
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          T2: ${{ secrets.IG_TOKEN_2 }}
+          U2: ${{ secrets.IG_USER_ID_2 }}
+        run: |
+          python3 tools/perf2.py > ../perf.txt 2>&1 || echo "script error" >> ../perf.txt
+          if grep -qE "EAA[A-Za-z0-9]{20}" ../perf.txt; then echo withheld > ../perf.txt; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin check2 && git reset -q --hard origin/check2
+            mkdir -p builds && cp ../perf.txt builds/perf.txt
+            git add builds/perf.txt && git commit -q -m "perf" && git push -q origin HEAD:check2 && break
+            sleep 5
+          done
