@@ -1,1 +1,0 @@
- 12.2s click '^\s*Ananya\s*$' at 407,389
