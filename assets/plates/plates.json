@@ -57,5 +57,34 @@
       964,
       1494
     ]
+  },
+  "laptop-pink-fit": {
+    "image": "assets/plates/laptop-pink.png",
+    "quad": [
+      [
+        0,
+        486
+      ],
+      [
+        1060,
+        530
+      ],
+      [
+        0,
+        1302
+      ],
+      [
+        1106,
+        1141
+      ]
+    ],
+    "cta_color": "#F6F985",
+    "cta_text_color": "black",
+    "cta_box": [
+      118,
+      1362,
+      964,
+      1494
+    ]
   }
 }

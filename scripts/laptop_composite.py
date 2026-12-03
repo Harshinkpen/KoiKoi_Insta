@@ -62,7 +62,7 @@ dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duratio
                       str(warped)], capture_output=True, text=True, check=True).stdout.strip()
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", dur, "-i", str(plate_path),
                 "-i", str(warped), "-loop", "1", "-t", dur, "-i", str(mask), "-filter_complex",
-                "[1:v]format=rgba,eq=brightness=-0.02:saturation=0.95[w];[2:v]format=gray[m];"
+                "[1:v]format=rgba,eq=brightness=0.03:contrast=1.04:saturation=1.0[w];[2:v]format=gray[m];"
                 "[w][m]alphamerge[wm];[0:v][wm]overlay=shortest=1,"
                 # slow push-in towards the screen centre, like a handheld filmed shot
                 f"scale=w='trunc(1080*(1+{a.push}*t/{dur})/2)*2':h='trunc(1920*(1+{a.push}*t/{dur})/2)*2':eval=frame,"
