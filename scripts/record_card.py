@@ -117,6 +117,13 @@ with sync_playwright() as p:
             kind, _, arg = step.strip().partition(":")
             if kind == "wait" or kind == "hold":
                 page.wait_for_timeout(int(float(arg) * 1000))
+            elif kind == "glide":
+                # smooth scroll: "glide:PIXELS:SECONDS" in small wheel steps at ~30 steps/s
+                px, _, secs = arg.partition(":")
+                n = max(1, int(float(secs or 1) * 30)); stepy = float(px) / n
+                page.mouse.move(W / 2, H / 2)
+                for _ in range(n):
+                    page.mouse.wheel(0, stepy); page.wait_for_timeout(33)
             elif kind == "scroll":
                 for _ in range(int(arg or 1)):
                     page.mouse.wheel(0, 120); page.wait_for_timeout(60)
