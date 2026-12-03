@@ -1,0 +1,2 @@
+ 12.4s click '^\s*Ananya\s*$' at 407,389
+ 86.1s not found: ^\s*You\s*$
