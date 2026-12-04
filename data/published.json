@@ -58,5 +58,22 @@
       "slot": "now"
     },
     "published_at": "2026-12-02T09:43:36+00:00"
+  },
+  "2026-12-04-him-aarav": {
+    "media_id": "18113371145216283",
+    "type": "reel",
+    "tags": {
+      "format": "laptop-preview",
+      "card": "him",
+      "hook": "hell-never-say-it",
+      "cta": "comment-him",
+      "music": "ig:Winter In Delhi-Dhruv Goel",
+      "music_id": "456705843118348",
+      "name": "Aarav from Ananya",
+      "source": "dev-recorder",
+      "addon": "poll",
+      "slot": "18:30"
+    },
+    "published_at": "2026-12-04T12:59:01+00:00"
   }
 }
