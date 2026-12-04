@@ -31,6 +31,13 @@ jobs:
           git fetch -q origin browse || true
           git checkout -q -B browse origin/browse 2>/dev/null || git checkout -q --orphan browse
           git rm -rq --cached . >/dev/null 2>&1 || true
+          # GitHub rejects files over 100 MB: re-encode big recordings (busy patterns) until they fit
+          for crf in 18 22 26; do
+            sz=$(stat -c%s out/card.mp4 2>/dev/null || echo 0)
+            [ "$sz" -lt 90000000 ] && break
+            ffmpeg -loglevel error -y -i out/card.mp4 -c:v libx264 -preset veryfast -crf $crf -pix_fmt yuv420p -an out/card_small.mp4 && mv out/card_small.mp4 out/card.mp4
+            echo "re-encoded at crf $crf: $(stat -c%s out/card.mp4) bytes"
+          done
           mkdir -p "recordings/${{ inputs.tag }}" && cp out/* "recordings/${{ inputs.tag }}/"
           git add "recordings/${{ inputs.tag }}"
           git commit -q -m "record ${{ inputs.tag }}" && git push -q origin browse
