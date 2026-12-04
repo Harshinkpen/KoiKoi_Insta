@@ -1,0 +1,28 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "He'll never ask for it, but he deserves his own comic book 🦸‍♂️❤️\nComment \"HIM\" for the link 💌\n\n#giftforhim #giftforboyfriend #giftideas #couplegoals #koikoi",
+ "is_ai_generated": false,
+ "needs_music": false,
+ "audio_id": "456705843118348",
+ "post_at": "18:30",
+ "poll": {
+  "option_a": "Tagging him 👀",
+  "option_b": "He needs this 🥹"
+ },
+ "tags": {
+  "format": "laptop-preview",
+  "card": "him",
+  "hook": "hell-never-say-it",
+  "cta": "comment-him",
+  "music": "ig:Winter In Delhi-Dhruv Goel",
+  "music_id": "456705843118348",
+  "name": "Aarav from Ananya",
+  "source": "dev-recorder",
+  "addon": "poll",
+  "slot": "18:30"
+ }
+}
