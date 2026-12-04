@@ -117,6 +117,11 @@ with sync_playwright() as p:
             kind, _, arg = step.strip().partition(":")
             if kind == "wait" or kind == "hold":
                 page.wait_for_timeout(int(float(arg) * 1000))
+            elif kind == "key":
+                # "key:ArrowDown" - press a key (step-by-step cards that move on arrow keys)
+                page.mouse.move(W / 2, H * 0.9)
+                page.keyboard.press(arg or "ArrowDown")
+                log.write(f"{time.time()-t0:5.1f}s key {arg}\n")
             elif kind == "glideto":
                 # "glideto:REGEX:SECONDS": smooth-scroll until the first element matching REGEX sits
                 # ~18% from the top of the window (section headings line up at any window size)
