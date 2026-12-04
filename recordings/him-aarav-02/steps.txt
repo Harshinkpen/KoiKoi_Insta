@@ -1,7 +1,0 @@
-  9.7s click 'is this about me' at 639,478
- 33.7s not found: open the comic
- 39.0s click 'tap to flip' at 638,631
- 60.6s click 'chief reel sender' at 603,406
- 63.7s click 'the best listener' at 675,403
-103.7s not found: same joke, every time
-125.6s not found: knows a guy

@@ -1,0 +1,13 @@
+  9.7s click 'is this about me' at 639,478
+ 16.6s click 'tap to flip' at 639,628
+ 19.1s key ArrowDown
+ 21.7s key ArrowDown
+ 25.7s click 'chief reel sender' at 553,450
+ 28.9s click 'the best listener' at 751,489
+ 31.4s key ArrowDown
+ 34.0s key ArrowDown
+ 37.7s click 'same joke, every time' at 549,436
+ 40.7s click 'knows a guy' at 752,463
+ 43.3s key ArrowDown
+ 47.3s key ArrowDown
+ 52.3s key ArrowDown
