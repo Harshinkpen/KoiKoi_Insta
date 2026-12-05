@@ -1,3 +1,0 @@
-card.mp4
-done.txt
-steps.txt
