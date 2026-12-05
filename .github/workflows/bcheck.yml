@@ -1,0 +1,23 @@
+name: builds check (one-time)
+on:
+  push:
+    branches: [check2]
+    paths: [tools/bcheck.py, .github/workflows/bcheck.yml]
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_2 }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_2 }}
+        run: mkdir -p data && python tools/bcheck.py
+      - name: save
+        run: |
+          git config user.name koikoi-bot; git config user.email koikoi-bot@users.noreply.github.com
+          ! grep -qE "(EAA|IGAA)[A-Za-z0-9]{20,}" data/bcheck.txt
+          git add data/bcheck.txt; git commit -qm "bcheck result"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin check2 && git push -q origin HEAD:check2 && break; sleep 5; done
