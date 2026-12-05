@@ -75,5 +75,21 @@
       "slot": "18:30"
     },
     "published_at": "2026-12-04T12:59:01+00:00"
+  },
+  "2026-12-05-bday-riya": {
+    "media_id": "18132057137312448",
+    "type": "reel",
+    "published_at": "2026-12-05T12:33:46+00:00",
+    "manual": true,
+    "tags": {
+      "format": "laptop-preview",
+      "card": "birthday",
+      "hook": "if-he-sends-marry-him",
+      "cta": "comment-bday",
+      "music": "manual:Ehsaas",
+      "name": "Riya from Kabir",
+      "source": "dev-recorder",
+      "slot": "18:00"
+    }
   }
 }
