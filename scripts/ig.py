@@ -538,8 +538,33 @@ def cmd_check():
             print(f"Stories access: NOT available ({e})")
 
 
+def cmd_discover():
+    """Competitor study: public stats of Business/Creator accounts listed in assets/competitors.txt.
+    Prints one line per post: handle|date|type|likes|comments|permalink|caption."""
+    handles = [h.strip().lstrip("@") for h in open(ROOT / "assets" / "competitors.txt") if h.strip() and not h.startswith("#")]
+    fields = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink"
+    for h in handles:
+        posts, after, info = [], None, {}
+        for _ in range(4):
+            cur = f".after({after})" if after else ""
+            try:
+                r = call("GET", IG_ID, {"fields": f"business_discovery.username({h}){{username,followers_count,media_count,media.limit(50){cur}{{{fields}}}}}"})
+            except Exception as e:
+                print(f"DISCOVER {h}: not readable ({str(e)[:120]})"); break
+            bd = r.get("business_discovery", {}); info = bd
+            m = bd.get("media", {}); posts += m.get("data", [])
+            after = (m.get("paging", {}).get("cursors") or {}).get("after")
+            if not after or not m.get("paging", {}).get("next"):
+                break
+        if info:
+            print(f"DISCOVER {h}: followers={info.get('followers_count')} posts={info.get('media_count')} fetched={len(posts)}")
+        for p in posts:
+            cap = (p.get("caption") or "").replace("\n", " / ").replace("|", "/")[:160]
+            print(f"POST {h}|{p.get('timestamp','')[:10]}|{p.get('media_product_type') or p.get('media_type')}|{p.get('like_count')}|{p.get('comments_count')}|{p.get('permalink')}|{cap}")
+
+
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music, "discover": cmd_discover}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
