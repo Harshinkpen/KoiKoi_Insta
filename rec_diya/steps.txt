@@ -1,0 +1,85 @@
+  7.6s click button 'Unwrap it ✨' at 269,596
+ 11.1s drag grab element at 269,792
+ 14.3s click button 'I
+t
+'
+s
+ 
+y
+o
+u
+r
+ 
+b
+i
+r
+t
+h
+d
+a
+y
+!
+
+tap anywhere to conti' at 269,479
+ 17.5s click button '💖
+✨
+🎁
+🎊
+⭐
+💕
+🎉
+🎁
+⭐
+💗
+
+it's officially your day
+
+Happy ' at 269,479
+ 20.8s click button '💖
+✨
+🎁
+🎊
+⭐
+💕
+🎉
+🎁
+⭐
+💗
+
+it's officially your day
+
+Happy ' at 269,479
+ 24.0s click pointer 'Cake first. Obviously. 🎂
+
+|
+
+Tap anywhere & make a wish 🕯️' at 269,479
+ 25.3s click pointer 'Cake first. Obviously. 🎂
+
+|
+
+Wish sent ✨' at 269,479
+ 27.1s click pointer '' at 138,556
+ 28.4s click pointer '' at 403,500
+ 29.8s click pointer '' at 205,483
+ 31.1s click pointer '' at 341,438
+ 32.4s click button 'Keep going 💛' at 269,752
+ 36.5s click button 'Keep going ✨' at 269,778
+ 39.7s click button 'A' at 269,491
+ 42.3s no target
+ 44.9s no target
+ 47.5s no target
+ 50.1s no target
+ 53.3s click button 'Keep going' at 269,702
+ 55.9s no target
+ 58.6s no target
+ 61.2s no target
+ 63.8s no target
+ 66.4s no target
+ 69.0s no target
+ 71.6s no target
+ 74.3s no target
+ 76.9s no target
+ 79.5s no target
+ 82.1s no target
+ 84.7s no target
