@@ -40,5 +40,19 @@
    "reference": "anujbuilds/DNlIuX6yHSp",
    "music": "reference song mixed in"
   }
+ },
+ "2026-12-05-midnight-kavya": {
+  "media_id": null,
+  "permalink": "https://www.instagram.com/reel/Dgkf3ZshhGZ/",
+  "published_at": "2026-12-05T14:31:19+00:00",
+  "post_at": "2026-12-05T20:00:00+05:30",
+  "tags": {
+   "format": "midnight-lockscreen-15s",
+   "card": "birthday",
+   "card_name": "Kavya",
+   "card_url": "https://dev.koikoiapp.com/p/1k19k42q",
+   "music": "Ehsaas mixed in",
+   "note": "record added by hand; loop published but did not save"
+  }
  }
 }
