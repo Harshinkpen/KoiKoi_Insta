@@ -10,6 +10,8 @@ def get(path, **p):
 out = []
 r = get(f"{U}/media", fields="timestamp,permalink,media_product_type,caption", limit=6)
 for m in r.get("data", []):
+    ins = get(f"{m['id']}/insights", metric="views,reach,likes,comments,shares,saved,ig_reels_avg_watch_time,total_interactions")
+    out.append("  " + ", ".join(f"{x['name']}={x['values'][0]['value']}" for x in ins.get("data", [])) + (" ERR " + ins["error"][:120] if "error" in ins else ""))
     out.append(f"{m.get('timestamp')} {m.get('media_product_type')} {m.get('permalink')} | {(m.get('caption') or '')[:50]!r}")
 if "error" in r: out.append("media error: " + r["error"])
 lim = get(f"{U}/content_publishing_limit", fields="quota_usage,config")
