@@ -1,57 +1,66 @@
 {
-  "_note": "Keyword -> link sent by DM when someone comments or DMs the keyword (aliases also match). 'dm' is the message text; {url} is replaced with the link.",
-  "Birthday": {
-    "url": "https://koikoiapp.com/birthday?utm_source=twogether_koikoiapp_birthday&utm_campaign=inhouse_insta",
-    "aliases": [
-      "bday",
-      "birth day",
-      "b'day",
-      "हैप्पी बर्थडे",
-      "birthday card"
-    ],
-    "dm": "Hii, your link for birthday card is here 💌\n{url}"
-  },
-  "Sorry": {
-    "url": "https://koikoiapp.com/apology?utm_source=twogether_koikoiapp_sorry&utm_campaign=inhouse_insta",
-    "aliases": [
-      "apology",
-      "maafi",
-      "sorry card",
-      "sry"
-    ],
-    "dm": "Hii, your link for sorry card is here 💌\n{url}"
-  },
-  "Wedding": {
-    "url": "https://koikoiapp.com/wedding-invitation?utm_source=twogether_koikoiapp_wedding&utm_campaign=inhouse_insta",
-    "aliases": [
-      "shaadi",
-      "shadi",
-      "invite",
-      "invitation",
-      "wedding card",
-      "marriage",
-      "vivah"
-    ],
-    "dm": "Hii, your link for wedding invitation is here 💌\n{url}"
-  },
-  "Koiflix": {
-    "url": "https://koikoiapp.com/koiflix?utm_source=twogether_koikoiapp_koiflix&utm_campaign=inhouse_insta",
-    "aliases": [
-      "koi flix",
-      "netflix",
-      "koiflix card",
-      "flix"
-    ],
-    "dm": "Hii, your link for Koiflix card is here 🎬💌\n{url}"
-  },
-  "Him": {
-    "url": "https://koikoiapp.com/mens-day?utm_source=twogether_koikoiapp_him&utm_campaign=inhouse_insta",
-    "aliases": [
-      "amazing him",
-      "the amazing him",
-      "for him",
-      "mens day"
-    ],
-    "dm": "Hii, your link for The Amazing Him card is here 🦸💌\n{url}"
-  }
+ "_note": "Keyword -> link sent by DM when someone comments or DMs the keyword (aliases also match). 'dm' is the message text; {url} is replaced with the link.",
+ "Birthday": {
+  "url": "https://koikoiapp.com/birthday?utm_source=twogether_koikoiapp_birthday&utm_campaign=inhouse_insta",
+  "aliases": [
+   "bday",
+   "birth day",
+   "b'day",
+   "हैप्पी बर्थडे",
+   "birthday card"
+  ],
+  "dm": "Hii, your link for birthday card is here 💌\n{url}"
+ },
+ "Sorry": {
+  "url": "https://koikoiapp.com/apology?utm_source=twogether_koikoiapp_sorry&utm_campaign=inhouse_insta",
+  "aliases": [
+   "apology",
+   "maafi",
+   "sorry card",
+   "sry"
+  ],
+  "dm": "Hii, your link for sorry card is here 💌\n{url}"
+ },
+ "Wedding": {
+  "url": "https://koikoiapp.com/wedding-invitation?utm_source=twogether_koikoiapp_wedding&utm_campaign=inhouse_insta",
+  "aliases": [
+   "shaadi",
+   "shadi",
+   "invite",
+   "invitation",
+   "wedding card",
+   "marriage",
+   "vivah"
+  ],
+  "dm": "Hii, your link for wedding invitation is here 💌\n{url}"
+ },
+ "Koiflix": {
+  "url": "https://koikoiapp.com/koiflix?utm_source=twogether_koikoiapp_koiflix&utm_campaign=inhouse_insta",
+  "aliases": [
+   "koi flix",
+   "netflix",
+   "koiflix card",
+   "flix"
+  ],
+  "dm": "Hii, your link for Koiflix card is here 🎬💌\n{url}"
+ },
+ "Him": {
+  "url": "https://koikoiapp.com/mens-day?utm_source=twogether_koikoiapp_him&utm_campaign=inhouse_insta",
+  "aliases": [
+   "amazing him",
+   "the amazing him",
+   "for him",
+   "mens day"
+  ],
+  "dm": "Hii, your link for The Amazing Him card is here 🦸💌\n{url}"
+ },
+ "Love": {
+  "url": "https://koikoiapp.com/love?utm_source=twogether_koikoiapp_love&utm_campaign=inhouse_insta",
+  "aliases": [
+   "show your love",
+   "love card",
+   "pyaar"
+  ],
+  "dm": "Hii, your link for the Show Your Love card is here 💌\n{url}"
+ }
 }
