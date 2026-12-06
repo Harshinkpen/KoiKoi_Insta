@@ -142,5 +142,21 @@
    "slot": "17:30",
    "collab": "none"
   }
+ },
+ "2026-12-06-bday-tara": {
+  "media_id": "18114778367362728",
+  "type": "reel",
+  "published_at": "2026-12-06T15:40:10+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "card": "Birthday",
+   "hook": "send-to-december-birthday",
+   "cta": "comment-bday",
+   "music": "manual:Tum Ho",
+   "name": "Tara from Kian",
+   "source": "dev-recorder",
+   "slot": "20:30"
+  }
  }
 }
