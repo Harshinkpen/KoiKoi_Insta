@@ -1,7 +1,0 @@
- 10.1s click 'Hear me out' at 639,525
- 18.3s click 'Next' at 639,588
- 25.5s click 'Next' at 639,556
- 32.7s click 'Next' at 639,537
- 38.4s click 'Unseal|Open your letter' at 639,593
- 45.4s glideto not found: I forgive you
- 48.1s click 'I forgive you' at 639,552
