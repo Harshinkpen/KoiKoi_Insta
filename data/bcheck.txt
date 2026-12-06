@@ -1,13 +1,13 @@
   views=0, reach=0, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=0, total_interactions=0
+2026-12-06T16:31:15+0000 REELS https://www.instagram.com/reel/DgnSbOEhoCW/ | "What's inside the birthday gift I made her 🎁👇\n1. H"
+  views=125, reach=113, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2560, total_interactions=1
+2026-12-06T14:30:55+0000 REELS https://www.instagram.com/reel/DgnEp8Ig56k/ | "She didn't cry at the gift… she cried at the lette"
+  views=154, reach=133, likes=2, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=5088, total_interactions=3
 2026-12-06T07:31:19+0000 REELS https://www.instagram.com/reel/DgmUoLRMQye/ | "She asked what I'm planning for her birthday 👀\nSo "
-  views=131, reach=114, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2776, total_interactions=0
+  views=132, reach=115, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2755, total_interactions=0
 2026-12-05T16:01:11+0000 REELS https://www.instagram.com/reel/DgkqMXQpq5M/ | 'Miles apart, but you can still be the first thing '
   views=135, reach=106, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=4841, total_interactions=0
 2026-12-05T14:31:19+0000 REELS https://www.instagram.com/reel/Dgkf3ZshhGZ/ | "POV: it's 12 am on her birthday and you're the fir"
-  views=154, reach=124, likes=6, comments=0, shares=1, saved=0, ig_reels_avg_watch_time=5692, total_interactions=8
+  views=155, reach=125, likes=6, comments=0, shares=1, saved=0, ig_reels_avg_watch_time=5686, total_interactions=8
 2026-12-04T12:28:40+0000 REELS https://www.instagram.com/reel/DghtExbhkp-/ | 'Surprise her on her birthday like this 🎂💝\nNot with'
-  views=127, reach=101, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=4673, total_interactions=1
-2026-12-03T14:31:32+0000 REELS https://www.instagram.com/reel/DgfWSgfCthy/ | "It's not about the gift 🎁\nIt's about the moment sh"
-  views=111, reach=98, likes=2, comments=0, shares=0, saved=1, ig_reels_avg_watch_time=3864, total_interactions=3
-2026-12-02T13:31:38+0000 REELS https://www.instagram.com/reel/DgcqoyAgw0f/ | "POV: It's her birthday… but you can't be there 🥺\nS"
-publish limit: {"data": [{"quota_usage": 2, "config": {"quota_total": 100, "quota_duration": 86400}}]}
+publish limit: {"data": [{"quota_usage": 3, "config": {"quota_total": 100, "quota_duration": 86400}}]}
