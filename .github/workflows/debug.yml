@@ -18,4 +18,4 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
         run: |
-          if [ "${{ inputs.command }}" = fixlinks ]; then python scripts/engage.py fixlinks; else python scripts/ig.py ${{ inputs.command || 'comments' }}; fi
+          if [ "${{ inputs.command }}" = fixlinks ]; then python scripts/engage.py fixlinks; else python scripts/ig.py ${{ inputs.command || 'comments' }}; fi; [ "${{ inputs.command }}" = insights ] && tail -8 data/metrics.csv || true
