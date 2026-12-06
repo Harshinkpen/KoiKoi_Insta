@@ -125,5 +125,22 @@
    "slot": "12:30",
    "collab": "none"
   }
+ },
+ "2026-12-06-love-anaya": {
+  "media_id": "17927258715220156",
+  "type": "reel",
+  "published_at": "2026-12-06T12:23:25+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "card": "Love",
+   "hook": "if-he-sends-no-reason",
+   "cta": "comment-love",
+   "music": "manual:Pehle Bhi Main",
+   "name": "Anaya from Reyansh",
+   "source": "dev-recorder",
+   "slot": "17:30",
+   "collab": "none"
+  }
  }
 }
