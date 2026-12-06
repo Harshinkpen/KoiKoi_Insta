@@ -61,5 +61,18 @@
   "published_at": "2026-12-05T16:00:35.337669+00:00",
   "post_at": "2026-12-05T21:30:00+05:30",
   "tags": []
+ },
+ "2026-12-06-chat-diya": {
+  "media_id": "18660380086040321",
+  "permalink": "https://www.instagram.com/reel/DgmUoLRMQye/",
+  "published_at": "2026-12-06T07:30:11.042149+00:00",
+  "post_at": "2026-12-06T13:00:00+05:30",
+  "tags": {
+   "format": "chat-code-15s",
+   "card_name": "Diya",
+   "card_url": "https://dev.koikoiapp.com/p/z9pjahbw",
+   "card": "birthday",
+   "music": "mixed in"
+  }
  }
 }
