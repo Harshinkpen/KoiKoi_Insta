@@ -105,7 +105,8 @@
    "music": "manual:Khat",
    "name": "Meera from Arjun",
    "source": "dev-recorder",
-   "slot": "21:15"
+   "slot": "21:15",
+   "collab": "main-koikoi"
   }
  }
 }
