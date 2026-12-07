@@ -158,5 +158,23 @@
    "source": "dev-recorder",
    "slot": "20:30"
   }
+ },
+ "2026-12-07-him-vihaan": {
+  "media_id": "18130474492913926",
+  "type": "reel",
+  "published_at": "2026-12-07T07:05:02+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "card": "Him",
+   "hook": "girl-your-turn-reciprocate",
+   "cta": "comment-him",
+   "music": "manual",
+   "name": "Vihaan from Sana",
+   "source": "dev-recorder",
+   "slot": "12:30",
+   "collab": "none",
+   "test": "zoom-intro"
+  }
  }
 }
