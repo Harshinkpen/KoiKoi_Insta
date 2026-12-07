@@ -1,4 +1,4 @@
-profile: {'username': 'anujbuilds', 'name': 'Anuj Chaudhary', 'biography': 'Improving🧑\nBackup: @anujbuilds.dev', 'followers_count': 31834, 'media_count': 112} | media fetched: 50
+profile: {'username': 'anujbuilds', 'name': 'Anuj Chaudhary', 'biography': 'Improving🧑\nBackup: @anujbuilds.dev', 'followers_count': 31763, 'media_count': 112} | media fetched: 50
 1 no media_url
 2 no media_url
 3 no media_url
