@@ -176,5 +176,23 @@
    "collab": "none",
    "test": "zoom-intro"
   }
+ },
+ "2026-12-07-sorry-ira": {
+  "media_id": "18092371238323385",
+  "type": "reel",
+  "published_at": "2026-12-07T15:27:29+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "card": "Sorry",
+   "hook": "breakup-karne-wali-thi",
+   "cta": "comment-sorry",
+   "music": "manual",
+   "name": "Ira from Dev",
+   "source": "dev-recorder",
+   "slot": "20:30",
+   "collab": "main-koikoi (planned, unconfirmed)",
+   "test": "zoom-intro"
+  }
  }
 }
