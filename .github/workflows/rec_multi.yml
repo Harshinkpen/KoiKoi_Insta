@@ -1,0 +1,40 @@
+name: Record cards portrait (one-time, 7 Dec)
+on:
+  push:
+    branches: [check2]
+    paths: [.github/workflows/rec_multi.yml]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        card: [dlz2ddlo, 79g822sa, ugzsh7zw]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg >/dev/null
+      - run: pip install -q playwright==1.* && python -m playwright install --with-deps chromium >/dev/null
+      - env:
+          CARD_URL: https://dev.koikoiapp.com/p/${{ matrix.card }}
+          VIEWPORT: 540x960
+          PAUSE: "2.6"
+          MAX_SECONDS: "120"
+        run: |
+          sed -i 's/if seen_same >= 4:/if seen_same >= 12:/' scripts/record_card.py
+          python scripts/record_card.py || true
+      - name: Save
+        run: |
+          mkdir -p ../o && cp out/card.mp4 out/steps.txt ../o/ 2>/dev/null || true
+          git checkout -q -- . || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin check2 && git checkout -q -B check2 origin/check2
+            D=rec_${{ matrix.card }}; rm -rf $D && mkdir -p $D && cp ../o/* $D/ 2>/dev/null; ls $D > $D/done.txt
+            git add $D && git commit -q -m "recording ${{ matrix.card }}" && git push -q origin HEAD:check2 && break
+            sleep $((5 + n * 3))
+          done
