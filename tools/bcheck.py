@@ -1,3 +1,4 @@
+# run 2026-12-07T14:50
 # run 2026-12-06T22:08
 # run 2026-12-06T13:08
 import json, os, urllib.request, urllib.parse, re
@@ -10,7 +11,7 @@ def get(path, **p):
     except urllib.error.HTTPError as e:
         return {"error": re.sub(r"(EAA|IGAA)[A-Za-z0-9]{20,}", "***", e.read().decode()[:300])}
 out = []
-r = get(f"{U}/media", fields="timestamp,permalink,media_product_type,caption", limit=6)
+r = get(f"{U}/media", fields="timestamp,permalink,media_product_type,caption", limit=25)
 for m in r.get("data", []):
     ins = get(f"{m['id']}/insights", metric="views,reach,likes,comments,shares,saved,ig_reels_avg_watch_time,total_interactions")
     out.append("  " + ", ".join(f"{x['name']}={x['values'][0]['value']}" for x in ins.get("data", [])) + (" ERR " + ins["error"][:120] if "error" in ins else ""))
