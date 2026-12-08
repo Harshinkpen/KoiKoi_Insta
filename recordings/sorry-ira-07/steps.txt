@@ -1,6 +1,0 @@
- 10.5s click 'Hear me out' at 639,525
- 18.7s click 'Next' at 639,588
- 25.9s click 'Next' at 639,556
- 33.1s click 'Next' at 639,537
- 38.9s click 'Unseal|Open your letter' at 639,593
- 48.6s click 'I forgive you' at 639,563
