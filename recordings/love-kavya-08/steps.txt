@@ -1,0 +1,6 @@
+ 13.1s click 'Read My Message' at 639,525
+ 21.3s click 'Next' at 639,601
+ 30.0s click 'Next' at 639,556
+ 38.8s click 'Next' at 639,557
+ 44.5s click 'Unseal|Open your letter' at 639,593
+ 53.7s click 'Continue' at 639,474
