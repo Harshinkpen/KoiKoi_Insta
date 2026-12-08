@@ -212,5 +212,23 @@
    "collab": "main-koikoi (planned, unconfirmed)",
    "test": "zoom-intro"
   }
+ },
+ "2026-12-08-sorry-riya": {
+  "media_id": "18120356561466141",
+  "type": "reel",
+  "published_at": "2026-12-08T15:53:19+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "card": "Sorry",
+   "hook": "3-din-se-baat-nahi",
+   "cta": "comment-sorry",
+   "music": "manual:Khat",
+   "name": "Riya from Kabir",
+   "source": "dev-recorder",
+   "slot": "21:00",
+   "collab": "main-koikoi (planned, unconfirmed)",
+   "test": "zoom-intro; remix of sorry-ira winner, hook changed only"
+  }
  }
 }
