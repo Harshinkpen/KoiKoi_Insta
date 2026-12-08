@@ -1,5 +1,5 @@
 {
-  "_note": "@koikoi_builds: keyword -> link sent by DM. This page is birthday-only, so every comment gets the birthday link.",
+  "_note": "@koikoi_builds: keyword -> link sent by DM. Comments without a keyword get the link named in the reel caption's 'Comment \"X\"' line (birthday by default).",
   "Birthday": {
     "url": "https://koikoiapp.com/birthday?utm_source=koikoi_builds_birthday&utm_campaign=inhouse_insta",
     "aliases": [
@@ -9,10 +9,21 @@
       "hbd",
       "happy birthday",
       "birthday card",
-      "हैप्पी बर्थडे",
-      "link",
-      "card"
+      "हैप्पी बर्थडे"
     ],
     "dm": "Hii, your link for the birthday card is here 💌\n{url}\n\nAdd their name, your photos and your words ✨"
+  },
+  "Sorry": {
+    "url": "https://koikoiapp.com/apology?utm_source=koikoi_builds_sorry&utm_campaign=inhouse_insta",
+    "aliases": [
+      "apology",
+      "apology card",
+      "im sorry",
+      "i'm sorry",
+      "sorry card",
+      "maafi",
+      "माफ़ी"
+    ],
+    "dm": "Hii, your link for the apology card is here 💙\n{url}\n\nAdd their name, what happened and your words. They'll actually feel it ✨"
   }
 }
