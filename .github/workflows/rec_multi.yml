@@ -1,4 +1,4 @@
-name: Record cards portrait (one-time, 7 Dec)
+name: Record cards portrait (one-time, 8 Dec apology)
 on:
   push:
     branches: [check2]
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        card: [dlz2ddlo, 79g822sa, ugzsh7zw]
+        card: [fhjix4gp]
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
