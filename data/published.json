@@ -194,5 +194,23 @@
    "collab": "main-koikoi (planned, unconfirmed)",
    "test": "zoom-intro"
   }
+ },
+ "2026-12-08-love-kavya": {
+  "media_id": "18162174295450294",
+  "type": "reel",
+  "published_at": "2026-12-08T08:24:06+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "card": "Love",
+   "hook": "tum-badal-gaye-ho",
+   "cta": "comment-love",
+   "music": "manual",
+   "name": "Kavya from Rohan",
+   "source": "dev-recorder",
+   "slot": "13:54",
+   "collab": "main-koikoi (planned, unconfirmed)",
+   "test": "zoom-intro"
+  }
  }
 }
