@@ -1,4 +1,4 @@
-name: Record cards portrait (one-time, 10 Dec apology Rohit)
+name: Record cards portrait (one-time, 10 Dec Koiflix + Proposal)
 on:
   push:
     branches: [check2]
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        card: [a3t7ylz4]
+        card: [i7skqtki, 3e4bhwzj]
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
