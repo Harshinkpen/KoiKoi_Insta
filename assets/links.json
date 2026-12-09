@@ -62,5 +62,13 @@
    "pyaar"
   ],
   "dm": "Hii, your link for the Show Your Love card is here 💌\n{url}"
+ },
+ "Anniversary": {
+  "url": "https://koikoiapp.com/anniversary-card?utm_source=twogether_koikoiapp_anniversary&utm_campaign=inhouse_insta",
+  "aliases": [
+   "anniversary card",
+   "anniv"
+  ],
+  "dm": "Hii, your link for the Anniversary card is here 💞\n{url}"
  }
 }
