@@ -1,13 +1,13 @@
-  5.7s no target
-  8.9s click button 'Hear me out 💗' at 269,605
- 11.5s no target
- 14.7s click button 'Next →' at 269,649
- 17.8s click button 'Next →' at 269,630
- 20.4s no target
- 23.6s click button 'Next →' at 269,617
- 26.8s click button 'R' at 269,505
- 29.9s no target
- 32.5s no target
- 35.1s no target
- 38.3s click button 'I forgive you 💙' at 269,694
+  6.2s no target
+  9.3s click button 'Hear me out 💗' at 269,605
+ 12.0s no target
+ 15.1s click button 'Next →' at 269,649
+ 18.3s click button 'Next →' at 269,630
+ 20.9s no target
+ 24.1s click button 'Next →' at 269,617
+ 27.3s click button 'R' at 269,505
+ 30.4s no target
+ 33.0s no target
+ 35.6s no target
+ 38.8s click button 'I forgive you 💙' at 269,694
 final scene after 'I forgive you 💙', holding 7.0s
