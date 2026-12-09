@@ -1,1 +1,12 @@
- 10.1s pressxy 640,432
+ 10.8s pressxy 640,432
+ 15.5s click 'what's inside' at 626,547
+ 20.2s click 'Feed me immediately' at 618,423
+ 25.4s click 'PRETENDING' at 1830,378
+ 28.6s click 'STUPID QUESTION' at 2006,378
+ 31.7s click 'SEE FOOD' at 1826,584
+ 34.9s click 'SURVIVING' at 2010,578
+ 39.6s click 'emergency chocolate' at 3223,288
+ 43.2s click 'Unlimited hugs' at 3223,420
+ 46.9s click 'lifetime supply' at 3223,552
+ 51.6s click 'hot water bottle' at 4476,325
+ 57.3s click 'Send chocolate' at 5645,444
