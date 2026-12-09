@@ -1,13 +1,5 @@
-  views=137, reach=100, likes=1, comments=4, shares=0, saved=0, ig_reels_avg_watch_time=5315, total_interactions=5
+  views=139, reach=101, likes=1, comments=4, shares=0, saved=0, ig_reels_avg_watch_time=5361, total_interactions=5
 2026-12-08T11:31:01+0000 REELS https://www.instagram.com/reel/Dgr5p0TBC1f/ | 'Breakup karne wali thi… tabhi maine ye bheja 🥺💙\nJo'
-  views=114, reach=98, likes=2, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2891, total_interactions=2
+  views=116, reach=99, likes=2, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2887, total_interactions=2
 2026-12-07T16:31:16+0000 REELS https://www.instagram.com/reel/Dgp3OS9qjUN/ | 'She said "don\'t do anything special" 🙄\nSo I made h'
-  views=104, reach=96, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2596, total_interactions=0
-2026-12-07T14:31:12+0000 REELS https://www.instagram.com/reel/DgppetThXTy/ | 'Guys never get birthday surprises… so I made him t'
-  views=158, reach=148, likes=0, comments=0, shares=0, saved=1, ig_reels_avg_watch_time=2761, total_interactions=1
-2026-12-07T07:31:28+0000 REELS https://www.instagram.com/reel/Dgo5b2JOKGh/ | "Made this for Maa's birthday 🎂🥹\nEvery little thing"
-  views=145, reach=119, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2990, total_interactions=1
-2026-12-06T16:31:15+0000 REELS https://www.instagram.com/reel/DgnSbOEhoCW/ | "What's inside the birthday gift I made her 🎁👇\n1. H"
-  views=136, reach=123, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2560, total_interactions=1
-2026-12-06T14:30:55+0000 REELS https://www.instagram.com/reel/DgnEp8Ig56k/ | "She didn't cry at the gift… she cried at the lette"
-publish limit: {"data": [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]}
+publish limit: {"data": [{"quota_usage": 0, "config": {"quota_total": 100, "quota_duration": 86400}}]}
