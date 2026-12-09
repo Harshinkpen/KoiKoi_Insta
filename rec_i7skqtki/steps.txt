@@ -1,0 +1,11 @@
+  8.6s click button 'Skip intro' at 470,918
+ 12.1s scroll down for hidden button
+ 15.7s scroll down for hidden button
+ 19.2s scroll down for hidden button
+ 22.7s scroll down for hidden button
+ 26.3s scroll down for hidden button
+ 29.8s scroll down for hidden button
+ 33.9s click button '↻ Watch it unfold again' at 269,762
+ 38.0s click button '↻ Watch it unfold again' at 269,762
+ 42.0s click button '↻ Watch it unfold again' at 269,762
+ 45.5s stuck on {'kind': 'button', 'text': '↻ Watch it unfold again', 'x': 269.5, 'y': 762.828125, 'area': 8276.625}
