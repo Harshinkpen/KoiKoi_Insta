@@ -91,6 +91,9 @@ with sync_playwright() as p:
         document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
       })();
     """)
+    if os.environ.get("SCRIPT", "").strip().startswith("kkauto"):
+        # cards that ship a built-in auto-play (window.KKAUTO) play themselves start to finish
+        ctx.add_init_script("window.KKAUTO = true;")
     page = ctx.pages[0] if X11 and ctx.pages else ctx.new_page()
     if X11:
         page.goto("about:blank"); time.sleep(0.5)
@@ -115,6 +118,8 @@ with sync_playwright() as p:
           }); walk(document); return best; }"""
         for step in SCRIPT.split(";"):
             kind, _, arg = step.strip().partition(":")
+            if kind == "kkauto":
+                continue
             if kind == "wait" or kind == "hold":
                 page.wait_for_timeout(int(float(arg) * 1000))
             elif kind == "key":
