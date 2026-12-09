@@ -25,5 +25,25 @@
       "माफ़ी"
     ],
     "dm": "Hii, your link for the apology card is here 💙\n{url}\n\nAdd their name, what happened and your words. They'll actually feel it ✨"
+  },
+  "Koiflix": {
+    "url": "https://koikoiapp.com/koiflix?utm_source=koikoi_builds_koiflix&utm_campaign=inhouse_insta",
+    "aliases": [
+      "netflix",
+      "koi flix",
+      "series",
+      "netflix card"
+    ],
+    "dm": "Hii, your link for the Koiflix card is here 🎬\n{url}\n\nTurn your story into their favourite series ✨"
+  },
+  "Proposal": {
+    "url": "https://koikoiapp.com/proposal?utm_source=koikoi_builds_proposal&utm_campaign=inhouse_insta",
+    "aliases": [
+      "propose",
+      "proposal card",
+      "will you be mine",
+      "marry"
+    ],
+    "dm": "Hii, your link for the proposal card is here 💍\n{url}\n\nAsk them in a way they'll never forget (the No button runs away 😉)"
   }
 }
