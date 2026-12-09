@@ -175,6 +175,14 @@ with sync_playwright() as p:
                     except Exception:
                         pass
                 log.write(f"{time.time()-t0:5.1f}s jsclick {arg} {'ok' if ok else 'not found'}\n")
+            elif kind == "scratch":
+                # "scratch:X1:X2:Y" zig-zag drag across a scratch card between X1 and X2 around height Y
+                x1, x2, y = (float(v) for v in arg.split(":")[:3])
+                page.mouse.move(x1, y - 25, steps=6); page.mouse.down()
+                for k in range(7):
+                    page.mouse.move(x2 if k % 2 == 0 else x1, y - 25 + k * 8, steps=10)
+                page.mouse.up()
+                log.write(f"{time.time()-t0:5.1f}s scratch {x1:.0f}-{x2:.0f} @ {y:.0f}\n")
             elif kind in ("pressxy", "clickxy"):
                 # "pressxy:X:Y:SECONDS" press-and-hold at viewport coords; "clickxy:X:Y" plain click there
                 parts = arg.split(":")
