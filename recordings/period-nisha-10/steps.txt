@@ -1,12 +1,12 @@
- 10.8s pressxy 640,432
- 15.5s click 'what's inside' at 626,547
- 20.2s click 'Feed me immediately' at 618,423
- 25.4s click 'PRETENDING' at 1830,378
- 28.6s click 'STUPID QUESTION' at 2006,378
- 31.7s click 'SEE FOOD' at 1826,584
- 34.9s click 'SURVIVING' at 2010,578
- 39.6s click 'emergency chocolate' at 3223,288
- 43.2s click 'Unlimited hugs' at 3223,420
- 46.9s click 'lifetime supply' at 3223,552
- 51.6s click 'hot water bottle' at 4476,325
- 57.3s click 'Send chocolate' at 5645,444
+ 10.6s pressxy 640,432
+ 15.4s click 'what's inside' at 626,547
+ 18.4s jsclick Feed me immediately ok
+ 21.9s jsclick PRETENDING ok
+ 23.4s jsclick STUPID QUESTION ok
+ 24.9s jsclick SEE FOOD ok
+ 26.4s jsclick SURVIVING ok
+ 29.4s jsclick emergency chocolate ok
+ 31.4s jsclick Unlimited hugs ok
+ 33.4s jsclick lifetime supply ok
+ 40.1s pressxy 640,420
+ 43.1s jsclick Send chocolate ok
