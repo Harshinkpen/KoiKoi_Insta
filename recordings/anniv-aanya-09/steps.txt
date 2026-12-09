@@ -1,4 +1,10 @@
-  5.9s no target
-  8.4s no target
- 10.9s no target
- 13.4s no target
+  9.1s click 'just open' at 639,606
+ 13.8s click 'How long' at 628,742
+ 19.0s click 'in the jar' at 627,742
+ 22.7s click 'show them all' at 639,560
+ 27.4s click 'year ahead' at 628,742
+ 31.2s click 'tap me' at 701,312
+ 35.4s click 'letter for me' at 628,742
+ 39.1s click 'tap gently|to break' at 639,492
+ 45.3s click 'write back' at 628,742
+ 49.0s click 'Crying a little' at 626,519
