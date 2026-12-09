@@ -1,0 +1,8 @@
+{
+ "_note": "Human mode from 9 Dec 2026 (Harsh): look like a real page. Review on 11 Dec evening.",
+ "public_reply_chance": 0.0,
+ "like_chance": 0.6,
+ "dm_delay_seconds": [120, 600],
+ "vary_dm_text": true,
+ "stories": false
+}

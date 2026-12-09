@@ -23,6 +23,9 @@ ROOT = ig.ROOT
 STATE = ROOT / os.environ.get("ENGAGE_STATE", "data/engaged.json")
 LINKS = json.loads((ROOT / os.environ.get("ENGAGE_LINKS", "assets/links.json")).read_text())
 NOW = datetime.now(timezone.utc)
+# "Human mode" (Harsh, 9 Dec): look like a real page, not a bot. Edit assets/engage_config.json to change.
+_cfg_path = ROOT / os.environ.get("ENGAGE_CONFIG", "assets/engage_config.json")
+CFG = json.loads(_cfg_path.read_text()) if _cfg_path.exists() else {}
 
 PUBLIC_REPLIES = [
     "Sent you the link in DM 💌", "Check your DMs 💗", "Link bhej diya DM mein 💌",
@@ -47,7 +50,17 @@ def match_keyword(text):
     return None, None
 
 
+DM_OPENERS = ["Hey! Here's the {kw} card link 💌", "Hii 🥹 here's the {kw} card", "Here you go 💗 {kw} card link",
+              "Sending you the {kw} card 💌", "Heyy! This is the {kw} card link ✨"]
+DM_CLOSERS = ["Make it personal: add their name, your photos and your words ✨",
+              "Add their name and your photos, they'll love it 🥹", "Takes 2 mins to make it yours 💗", ""]
+
+
 def dm_text(kw, info):
+    if CFG.get("vary_dm_text") and not info.get("dm_fixed"):
+        opener = random.choice(DM_OPENERS).format(kw=kw.lower())
+        closer = random.choice(DM_CLOSERS)
+        return f"{opener}\n{info['url']}" + (f"\n\n{closer}" if closer else "")
     if info.get("dm"):
         return info["dm"].replace("{url}", info["url"])
     return (f"Hey! Here's the {kw.lower()} card link 💌\n{info['url']}\n\n"
@@ -150,6 +163,11 @@ def handle_comments(state):
             if any((r.get("from") or {}).get("id") == ig.IG_ID for r in (c.get("replies") or {}).get("data", [])):
                 done.add(c["id"])  # already answered (e.g. by the webhook or an earlier run)
                 continue
+            lo, hi = (CFG.get("dm_delay_seconds") or [0, 0])
+            if hi > lo:  # answer after a human-looking pause (fixed per comment, 2-10 min by default)
+                age = (NOW - datetime.fromisoformat(c["timestamp"].replace("+0000", "+00:00"))).total_seconds()
+                if age < lo + int(c["id"]) % (hi - lo):
+                    continue
             kw, link = match_keyword(c.get("text"))
             kind = "keyword" if kw else classify(c.get("text"))
             try:
@@ -160,11 +178,13 @@ def handle_comments(state):
                         send(f"{ig.IG_ID}/messages", {"recipient": {"comment_id": c["id"]},
                                                       "message": {"text": dm_text(kw, link)}})
                     pool = {"positive": THANKS_DM, "tag": TAG_REPLIES}.get(kind, PUBLIC_REPLIES)
-                    send(f"{c['id']}/replies", {"message": random.choice(pool)})
-                    try:  # like every comment that isn't a complaint
-                        send(f"{ig.IG_ID}/likes", {"comment_id": c["id"]})
-                    except Exception as e:
-                        print(f"like failed: {e}")
+                    if random.random() < CFG.get("public_reply_chance", 1.0):
+                        send(f"{c['id']}/replies", {"message": random.choice(pool)})
+                    if random.random() < CFG.get("like_chance", 1.0):
+                        try:  # like the comment (not complaints)
+                            send(f"{ig.IG_ID}/likes", {"comment_id": c["id"]})
+                        except Exception as e:
+                            print(f"like failed: {e}")
                 else:  # complaints / anything bad for the brand: no reply, a person decides
                     state["to_review"].append({"post": post_id, "user": c.get("username"),
                                                "text": c.get("text"), "at": c.get("timestamp"),

@@ -487,6 +487,9 @@ def cmd_due():
         posted = any(v.get("slot", "19:47") == slot and
                      datetime.fromisoformat(v["published_at"]).astimezone(ist.tzinfo).date().isoformat() == today
                      for v in done.values())
+        cfg = ROOT / "assets" / "engage_config.json"
+        if not posted and cfg.exists() and json.loads(cfg.read_text()).get("stories") is False:
+            print("due: stories paused (assets/engage_config.json)"); break
         if not posted:
             print(f"due: story {slot}")
             cmd_stories(slot=slot)
