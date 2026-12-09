@@ -152,6 +152,24 @@ with sync_playwright() as p:
                 page.mouse.move(W / 2, H / 2)
                 for _ in range(n):
                     page.mouse.wheel(0, stepy); page.wait_for_timeout(33)
+            elif kind == "jsclick":
+                # "jsclick:REGEX" - click via JS in whichever frame has a matching button/text (moving targets)
+                JS = """(rx) => { const re = new RegExp(rx, 'i');
+                  const els = [...document.querySelectorAll('button,[role=button],a,div,span,li,p')]
+                    .filter(e => re.test((e.innerText || '').trim()) && (e.innerText || '').trim().length < 80);
+                  if (!els.length) return false; els.sort((a, b) => a.innerText.length - b.innerText.length);
+                  const e = els[0]; const r = e.getBoundingClientRect();
+                  const o = {bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 1, isPrimary: true};
+                  for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) e.dispatchEvent(new (t.startsWith('pointer') ? PointerEvent : MouseEvent)(t, o));
+                  e.click(); return true; }"""
+                ok = False
+                for fr in page.frames:
+                    try:
+                        if fr.evaluate(JS, arg):
+                            ok = True; break
+                    except Exception:
+                        pass
+                log.write(f"{time.time()-t0:5.1f}s jsclick {arg} {'ok' if ok else 'not found'}\n")
             elif kind in ("pressxy", "clickxy"):
                 # "pressxy:X:Y:SECONDS" press-and-hold at viewport coords; "clickxy:X:Y" plain click there
                 parts = arg.split(":")
