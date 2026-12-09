@@ -152,6 +152,16 @@ with sync_playwright() as p:
                 page.mouse.move(W / 2, H / 2)
                 for _ in range(n):
                     page.mouse.wheel(0, stepy); page.wait_for_timeout(33)
+            elif kind in ("pressxy", "clickxy"):
+                # "pressxy:X:Y:SECONDS" press-and-hold at viewport coords; "clickxy:X:Y" plain click there
+                parts = arg.split(":")
+                x, y = float(parts[0]), float(parts[1])
+                page.mouse.move(x, y, steps=8)
+                if kind == "clickxy":
+                    page.mouse.click(x, y)
+                else:
+                    page.mouse.down(); page.wait_for_timeout(int(float(parts[2] if len(parts) > 2 else 2) * 1000)); page.mouse.up()
+                log.write(f"{time.time()-t0:5.1f}s {kind} {x:.0f},{y:.0f}\n")
             elif kind == "scroll":
                 for _ in range(int(arg or 1)):
                     page.mouse.wheel(0, 120); page.wait_for_timeout(60)
