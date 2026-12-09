@@ -230,5 +230,24 @@
    "collab": "main-koikoi (planned, unconfirmed)",
    "test": "zoom-intro; remix of sorry-ira winner, hook changed only"
   }
+ },
+ "2026-12-09-anniv-aanya": {
+  "media_id": "18137461744706729",
+  "type": "reel",
+  "published_at": "2026-12-09T13:32:30+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "plate": "laptop-purple",
+   "card": "Anniversary",
+   "hook": "pov-counted-every-day",
+   "cta": "comment-anniversary",
+   "music": "manual",
+   "name": "Aanya from Ishaan",
+   "source": "dev-recorder",
+   "slot": "19:00",
+   "collab": "main-koikoi (planned, unconfirmed)",
+   "test": "human-mode day 1; new card; new plate; no reused photos; zoom-intro"
+  }
  }
 }
