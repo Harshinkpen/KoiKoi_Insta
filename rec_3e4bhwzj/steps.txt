@@ -1,0 +1,12 @@
+  6.7s click button 'Unwrap it
+💝' at 269,555
+  9.9s click button 'Z' at 269,457
+ 12.5s no target
+ 15.1s no target
+ 17.7s no target
+ 21.8s click button 'See our memories
+→' at 269,619
+ 25.0s click button 'Just one more thing, Zoya
+→' at 269,643
+ 28.2s click button 'Yes 💕' at 269,505
+final scene after 'Yes 💕', holding 7.0s
