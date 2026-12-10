@@ -78,5 +78,14 @@
    "periods"
   ],
   "dm": "Hii, your link for the Period card is here 🩷\n{url}"
+ },
+ "Proposal": {
+  "url": "https://koikoiapp.com/proposal?utm_source=twogether_koikoiapp_proposal&utm_campaign=inhouse_insta",
+  "aliases": [
+   "proposal card",
+   "propose",
+   "marry me"
+  ],
+  "dm": "Hii, your link for the Proposal card is here 💍\n{url}"
  }
 }
