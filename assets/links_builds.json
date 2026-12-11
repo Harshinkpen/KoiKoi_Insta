@@ -45,5 +45,15 @@
       "marry"
     ],
     "dm": "Hii, your link for the proposal card is here 💍\n{url}\n\nAsk them in a way they'll never forget (the No button runs away 😉)"
+  },
+  "Santa": {
+    "url": "https://koikoiapp.com/secret-santa?utm_source=koikoi_builds_santa&utm_campaign=inhouse_insta",
+    "aliases": [
+      "secret santa",
+      "santa card",
+      "christmas",
+      "xmas"
+    ],
+    "dm": "Ho ho ho 🎅 your Secret Santa link is here\n{url}\n\nSanta calls them with your gift, and your name stays secret until you reveal it 🤫"
   }
 }
