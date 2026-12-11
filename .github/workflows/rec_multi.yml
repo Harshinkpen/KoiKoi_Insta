@@ -1,4 +1,4 @@
-name: Record cards portrait (one-time, 12 Dec apology + Santa)
+name: Record cards portrait (one-time, 12 Dec Santa retry)
 on:
   push:
     branches: [check2]
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        card: [022hlh1a, 9j387ciy]
+        card: [9j387ciy]
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -28,6 +28,7 @@ jobs:
           STOP_AFTER: ${{ matrix.card == '9j387ciy' && 'zzzz-never' || 'forgive|yes|accept|open my gift' }}
         run: |
           sed -i 's/if seen_same >= 4:/if seen_same >= 12:/' scripts/record_card.py
+          sed -i 's/^SKIP = re.compile(r"mute|/SKIP = re.compile(r"go back|decline|back|mute|/' scripts/record_card.py
           python scripts/record_card.py || true
       - name: Save
         run: |
