@@ -1,4 +1,4 @@
-name: Record cards portrait (one-time, 10 Dec Koiflix + Proposal)
+name: Record cards portrait (one-time, 12 Dec apology + Santa)
 on:
   push:
     branches: [check2]
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        card: [i7skqtki, 3e4bhwzj]
+        card: [022hlh1a, 9j387ciy]
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -25,6 +25,7 @@ jobs:
           VIEWPORT: 540x960
           PAUSE: "2.6"
           MAX_SECONDS: "120"
+          STOP_AFTER: ${{ matrix.card == '9j387ciy' && 'zzzz-never' || 'forgive|yes|accept|open my gift' }}
         run: |
           sed -i 's/if seen_same >= 4:/if seen_same >= 12:/' scripts/record_card.py
           python scripts/record_card.py || true
