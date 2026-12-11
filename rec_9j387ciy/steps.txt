@@ -1,0 +1,37 @@
+  8.0s click button 'Decline' at 125,808
+ 11.2s click button 'Accept' at 413,808
+ 14.4s click button 'Ho ho ho, Riya!' at 269,410
+ 17.5s click button 'Open Santa's sack' at 269,690
+ 20.7s click button 'Go back' at 38,96
+ 23.9s click button 'Go back' at 38,96
+ 27.0s click button 'Decline' at 125,808
+ 30.2s click button 'Accept' at 413,808
+ 33.4s click button 'Ho ho ho, Riya!' at 269,410
+ 36.6s click button 'Open Santa's sack' at 269,690
+ 39.7s click button 'Go back' at 38,96
+ 42.9s click button 'Go back' at 38,96
+ 46.0s click button 'Decline' at 125,808
+ 49.2s click button 'Accept' at 413,808
+ 52.4s click button 'Ho ho ho, Riya!' at 269,410
+ 55.6s click button 'Open Santa's sack' at 269,690
+ 58.7s click button 'Go back' at 38,96
+ 61.9s click button 'Go back' at 38,96
+ 65.0s click button 'Decline' at 125,808
+ 68.2s click button 'Accept' at 413,808
+ 71.4s click button 'Ho ho ho, Riya!' at 269,410
+ 74.6s click button 'Open Santa's sack' at 269,690
+ 77.7s click button 'Go back' at 38,96
+ 80.9s click button 'Go back' at 38,96
+ 84.0s click button 'Decline' at 125,808
+ 87.2s click button 'Accept' at 413,808
+ 90.4s click button 'Ho ho ho, Riya!' at 269,410
+ 93.5s click button 'Open Santa's sack' at 269,690
+ 96.7s click button 'Go back' at 38,96
+ 99.9s click button 'Go back' at 38,96
+103.0s click button 'Decline' at 125,808
+106.2s click button 'Accept' at 413,808
+109.4s click button 'Ho ho ho, Riya!' at 269,410
+112.5s click button 'Open Santa's sack' at 269,690
+115.7s click button 'Go back' at 38,96
+118.9s click button 'Go back' at 38,96
+122.0s click button 'Decline' at 125,808
