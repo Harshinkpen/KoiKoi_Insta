@@ -249,5 +249,24 @@
    "collab": "main-koikoi (planned, unconfirmed)",
    "test": "human-mode day 1; new card; new plate; no reused photos; zoom-intro"
   }
+ },
+ "2026-12-10-period-nisha": {
+  "media_id": "17983926002939713",
+  "type": "reel",
+  "published_at": "2026-12-10T15:15:46+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "plate": "laptop-pink-fit",
+   "card": "Period",
+   "hook": "day-1-periods-keeper",
+   "cta": "comment-period",
+   "music": "manual",
+   "name": "Nisha from Arnav",
+   "source": "dev-recorder",
+   "slot": "20:45",
+   "collab": "main-koikoi (planned, unconfirmed)",
+   "test": "human-mode; new card; no photos; zoom-intro"
+  }
  }
 }
