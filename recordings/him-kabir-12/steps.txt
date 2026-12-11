@@ -1,0 +1,11 @@
+  9.3s click 'about me' at 639,478
+ 33.5s not found: open the comic
+ 38.5s click 'tap to flip' at 638,631
+ 41.5s key ArrowDown
+ 44.5s key ArrowDown
+ 48.4s click 'reel sender' at 528,476
+ 51.8s click 'best listener' at 753,491
+ 53.8s key ArrowDown
+ 56.9s key ArrowDown
+ 59.4s key ArrowDown
+ 64.4s key ArrowDown
