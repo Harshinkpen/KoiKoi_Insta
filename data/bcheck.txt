@@ -1,13 +1,11 @@
-  views=0, reach=0, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=0, total_interactions=0
+  views=91, reach=76, likes=0, comments=0, shares=1, saved=0, ig_reels_avg_watch_time=2681, total_interactions=1
 2026-12-10T16:32:10+0000 REELS https://www.instagram.com/reel/DgxlsHcBUUv/ | "I didn't propose on a call… I sent her this 🥺💌\nEve"
-  views=121, reach=96, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=4322, total_interactions=0
+  views=123, reach=99, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=4239, total_interactions=0
 2026-12-10T13:31:53+0000 REELS https://www.instagram.com/reel/DgxREj6CDcq/ | '3 din se baat nahi ho rahi thi… 😶\nToh maine sorry '
-  views=112, reach=92, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=3536, total_interactions=0
+  views=113, reach=93, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=3584, total_interactions=0
 2026-12-10T07:30:47+0000 REELS https://www.instagram.com/reel/DgwnwXEhqeu/ | 'I turned our love story into a Netflix series 🎬🍿\nS'
-  views=121, reach=98, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2090, total_interactions=1
+  views=122, reach=99, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2080, total_interactions=1
 2026-12-09T12:23:23+0000 REELS https://www.instagram.com/reel/DgukSvnSuxI/ | 'Har saal wo mujhe surprise karta tha… is baar meri'
-  views=140, reach=102, likes=1, comments=4, shares=0, saved=0, ig_reels_avg_watch_time=5325, total_interactions=5
+  views=141, reach=103, likes=1, comments=4, shares=0, saved=0, ig_reels_avg_watch_time=5285, total_interactions=5
 2026-12-08T11:31:01+0000 REELS https://www.instagram.com/reel/Dgr5p0TBC1f/ | 'Breakup karne wali thi… tabhi maine ye bheja 🥺💙\nJo'
-  views=116, reach=99, likes=2, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2887, total_interactions=2
-2026-12-07T16:31:16+0000 REELS https://www.instagram.com/reel/Dgp3OS9qjUN/ | 'She said "don\'t do anything special" 🙄\nSo I made h'
-publish limit: {"data": [{"quota_usage": 3, "config": {"quota_total": 100, "quota_duration": 86400}}]}
+publish limit: {"data": [{"quota_usage": 0, "config": {"quota_total": 100, "quota_duration": 86400}}]}
