@@ -1,0 +1,7 @@
+ 11.5s click 'Unwrap' at 639,477
+ 17.3s click 'Open your letter' at 639,545
+ 32.0s click 'See our memories' at 639,560
+ 37.7s click 'one more thing' at 639,549
+ 40.3s clickxy 640,497
+ 41.7s clickxy 640,497
+ 44.9s click '^Yes' at 639,407
