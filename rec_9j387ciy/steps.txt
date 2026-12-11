@@ -1,37 +1,25 @@
-  8.0s click button 'Decline' at 125,808
- 11.2s click button 'Accept' at 413,808
- 14.4s click button 'Ho ho ho, Riya!' at 269,410
- 17.5s click button 'Open Santa's sack' at 269,690
- 20.7s click button 'Go back' at 38,96
- 23.9s click button 'Go back' at 38,96
- 27.0s click button 'Decline' at 125,808
- 30.2s click button 'Accept' at 413,808
- 33.4s click button 'Ho ho ho, Riya!' at 269,410
- 36.6s click button 'Open Santa's sack' at 269,690
- 39.7s click button 'Go back' at 38,96
- 42.9s click button 'Go back' at 38,96
- 46.0s click button 'Decline' at 125,808
- 49.2s click button 'Accept' at 413,808
- 52.4s click button 'Ho ho ho, Riya!' at 269,410
- 55.6s click button 'Open Santa's sack' at 269,690
- 58.7s click button 'Go back' at 38,96
- 61.9s click button 'Go back' at 38,96
- 65.0s click button 'Decline' at 125,808
- 68.2s click button 'Accept' at 413,808
- 71.4s click button 'Ho ho ho, Riya!' at 269,410
- 74.6s click button 'Open Santa's sack' at 269,690
- 77.7s click button 'Go back' at 38,96
- 80.9s click button 'Go back' at 38,96
- 84.0s click button 'Decline' at 125,808
- 87.2s click button 'Accept' at 413,808
- 90.4s click button 'Ho ho ho, Riya!' at 269,410
- 93.5s click button 'Open Santa's sack' at 269,690
- 96.7s click button 'Go back' at 38,96
- 99.9s click button 'Go back' at 38,96
-103.0s click button 'Decline' at 125,808
-106.2s click button 'Accept' at 413,808
-109.4s click button 'Ho ho ho, Riya!' at 269,410
-112.5s click button 'Open Santa's sack' at 269,690
-115.7s click button 'Go back' at 38,96
-118.9s click button 'Go back' at 38,96
-122.0s click button 'Decline' at 125,808
+  8.4s click button 'Accept' at 413,808
+ 11.6s click button 'Ho ho ho, Riya!' at 269,410
+ 14.8s click button 'Open Santa's sack' at 269,690
+ 17.9s click pointer '' at 158,661
+ 19.3s click button 'Open the gift' at 269,573
+ 22.4s click pointer '' at 37,96
+ 24.6s click button 'Scratch for
+Scratch for
+Scratch for
+ONE REASON
+ONE REASON
+ON' at 269,461
+ 28.0s click pointer 'FOR RIYA
+
+You make every room feel like the good part of the' at 269,494
+ 29.3s click pointer 'FOR RIYA
+
+You make every room feel like the good part of the' at 270,494
+ 30.7s click pointer 'FOR RIYA
+
+You make every room feel like the good part of the' at 270,494
+ 32.0s click pointer 'FOR RIYA
+
+You make every room feel like the good part of the' at 270,494
+ 32.8s stuck on {'kind': 'pointer', 'text': 'FOR RIYA\n\nYou make every room feel like the good part of the', 'x': 270.5625686645508, 'y': 494.0711212158203, 'area': 132747.67161731143}
