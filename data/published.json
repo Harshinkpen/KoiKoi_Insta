@@ -268,5 +268,24 @@
    "collab": "main-koikoi (planned, unconfirmed)",
    "test": "human-mode; new card; no photos; zoom-intro"
   }
+ },
+ "2026-12-12-proposal-zoya": {
+  "media_id": "18133468331310237",
+  "type": "reel",
+  "published_at": "2026-12-12T13:51:27+00:00",
+  "manual": true,
+  "tags": {
+   "format": "laptop-preview",
+   "plate": "laptop-purple",
+   "card": "Proposal",
+   "hook": "pov-didnt-kneel",
+   "cta": "comment-proposal",
+   "music": "manual:Labon Ko",
+   "name": "Zoya from Aditya",
+   "source": "dev-recorder",
+   "slot": "19:21",
+   "collab": "none",
+   "test": "organic only; new card; no photos; zoom-intro"
+  }
  }
 }
