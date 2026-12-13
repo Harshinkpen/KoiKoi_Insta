@@ -1,0 +1,12 @@
+  9.6s jsclick ^Start our recap ok
+ 12.6s jsclick the memories not found
+ 16.1s jsclick Late-night walk not found
+ 18.6s jsclick tap to put it back not found
+ 19.6s jsclick ^Back to surprises not found
+ 21.7s jsclick a message for you not found
+ 27.7s jsclick ^Next$ not found
+ 30.7s jsclick ^▶$ not found
+ 33.2s jsclick ^▶$ not found
+ 35.7s jsclick ^Back to surprises not found
+ 37.7s jsclick our song not found
+ 39.7s jsclick ^Back to surprises not found
