@@ -87,5 +87,15 @@
    "marry me"
   ],
   "dm": "Hii, your link for the Proposal card is here 💍\n{url}"
+ },
+ "Recap": {
+  "url": "https://koikoiapp.com/yearly-recap?utm_source=twogether_koikoiapp_recap&utm_campaign=inhouse_insta",
+  "aliases": [
+   "yearly recap",
+   "year recap",
+   "2026 recap",
+   "wrapped"
+  ],
+  "dm": "Hii, your link for the 2026 Yearly Recap is here 🎞️\n{url}"
  }
 }
