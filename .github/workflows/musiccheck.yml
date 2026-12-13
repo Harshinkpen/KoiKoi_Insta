@@ -1,0 +1,26 @@
+name: music check (one-time, read-only)
+on:
+  push:
+    branches: [check2]
+    paths: [tools/musiccheck.py, .github/workflows/musiccheck.yml]
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: git checkout origin/main -- scripts/ig.py assets || git fetch -q origin main && git checkout FETCH_HEAD -- scripts/ig.py
+      - name: check
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_2 }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_2 }}
+          IG_MUSIC_TOKEN: ${{ secrets.IG_MUSIC_TOKEN }}
+        run: mkdir -p data && python tools/musiccheck.py
+      - name: save
+        run: |
+          git config user.name koikoi-bot; git config user.email koikoi-bot@users.noreply.github.com
+          ! grep -qE "(EAA|IGAA)[A-Za-z0-9]{20,}" data/musiccheck.txt
+          git reset -q; git add data/musiccheck.txt; git commit -qm "musiccheck result"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin check2 && git push -q origin HEAD:check2 && break; sleep 5; done
