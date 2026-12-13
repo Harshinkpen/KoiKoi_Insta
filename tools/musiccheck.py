@@ -1,17 +1,19 @@
-import json, os, re, sys
+import json, os, re, sys, time
 sys.path.insert(0, "scripts")
 import ig
-qs = ["Khat Navjot Ahuja","Barsaat Banjaare","Bairan Banjaare","Arz Kiya Hai Anuv Jain","Alfaaz Hamza Malik","Tu Keh De Toh Anuv Jain",
-      "Dilruba Dilnasheen","I Met Her Again Maan Panu","Gehra Hua","December Magic","Ehsaas","Mast Magan","Labon Ko","Be My Baby",
-      "jingle bells","christmas","hindi romantic","hindi sad","lofi love",""]
 out=[]
-for q in qs:
-    params={"audio_type":"music","user_id":ig.IG_ID}
-    if q: params["search_query"]=q
-    try:
-        items=ig._audio_items(ig.call("GET","ig_audio",params, token=ig.MUSIC_TOKEN or None))
-        out.append(f"## {q or 'TRENDING'}: " + " | ".join(f"{a.get('title','?')} — {a.get('artist_name') or a.get('display_artist','?')} [{a.get('id')}]" for a in items[:5]))
-    except Exception as e:
-        out.append(f"## {q}: ERR " + re.sub(r"(EAA|IGAA)[A-Za-z0-9]{20,}","***",str(e))[:150])
-txt=re.sub(r"(EAA|IGAA)[A-Za-z0-9]{20,}","***","\n".join(out))
-open("data/musiccheck.txt","w").write(txt+"\n"); print(txt)
+def scrub(s): return re.sub(r"(EAA|IGAA)[A-Za-z0-9]{20,}","***",str(s))
+url="https://raw.githubusercontent.com/Harshinkpen/KoiKoi_Insta/main/posts_builds/2026-12-13-maa-thankyou/reel.mp4"
+try:
+    r=ig.call("POST",f"{ig.IG_ID}/media",{"media_type":"REELS","video_url":url,"caption":"test (not published)","share_to_feed":"false",
+        "audio_configuration":json.dumps({"audio_id":"823145229909724","audio_volume":100,"video_volume":0})}, token=ig.MUSIC_TOKEN or None)
+    out.append("create: "+scrub(r)[:200])
+    cid=r.get("id")
+    for i in range(30):
+        time.sleep(10)
+        s=ig.call("GET",cid,{"fields":"status_code,status"}, token=ig.MUSIC_TOKEN or None)
+        if s.get("status_code") in ("FINISHED","ERROR","EXPIRED"): break
+    out.append("status: "+scrub(s)[:300])
+except Exception as e:
+    out.append("ERR "+scrub(e)[:400])
+txt="\n".join(out); open("data/musiccheck.txt","w").write(txt+"\n"); print(txt)
