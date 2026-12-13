@@ -1,0 +1,9 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/bday-tara-06.mp4",
+ "footage_has_text": true,
+ "keep_cta": true,
+ "hook": "Send this to the one whose birthday is in December 🎂",
+ "cover_at": 0.8,
+ "hook_style": "big"
+}

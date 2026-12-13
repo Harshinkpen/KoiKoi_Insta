@@ -1,0 +1,10 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/wedding-rohan-02.mp4",
+ "footage_has_text": true,
+ "keep_cta": true,
+ "hook": "Sending our wedding invite like this 🥹💍",
+ "cta": "Comment \"Wedding\" For link",
+ "cover_at": 22,
+ "hook_style": "big"
+}

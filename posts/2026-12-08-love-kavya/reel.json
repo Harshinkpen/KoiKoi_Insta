@@ -1,0 +1,9 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/love-kavya-08.mp4",
+ "footage_has_text": true,
+ "keep_cta": true,
+ "hook": "Usne bola 'tum badal gaye ho'… phir maine ye bheja 🥺",
+ "cover_at": 0.8,
+ "hook_style": "big"
+}

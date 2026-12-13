@@ -1,0 +1,9 @@
+{
+ "format": "laptop",
+ "footage": "assets/footage/sorry-meera-05.mp4",
+ "footage_has_text": true,
+ "keep_cta": true,
+ "hook": "Breakup karne wali thi, usne ye bhej diya 🥹",
+ "cover_at": 0.8,
+ "hook_style": "big"
+}

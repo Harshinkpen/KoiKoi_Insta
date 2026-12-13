@@ -1,0 +1,26 @@
+{
+ "type": "reel",
+ "media": [
+  "reel.mp4"
+ ],
+ "cover": "cover.jpg",
+ "caption": "Some boys send reels. Mine made me a whole Netflix 🥹❤️\nComment \"KOIFLIX\" for the link 💌\n\n#giftforgirlfriend #boyfriendgoals #couplegoals #giftideas #koikoi",
+ "is_ai_generated": false,
+ "needs_music": false,
+ "audio_id": "456705843118348",
+ "poll": {
+  "option_a": "I want this 🥹",
+  "option_b": "Sending to my bf 😤"
+ },
+ "tags": {
+  "format": "laptop-preview",
+  "card": "koiflix",
+  "hook": "bf-made-netflix",
+  "cta": "comment-koiflix",
+  "music": "ig:Winter In Delhi-Dhruv Goel",
+  "music_id": "456705843118348",
+  "name": "Ananya & Aarav",
+  "source": "dev-recorder",
+  "addon": "poll"
+ }
+}
