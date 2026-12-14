@@ -1,4 +1,4 @@
-name: Record cards portrait (one-time, 15 Dec Santa + apology + Christmas)
+name: Record cards portrait (one-time, 15 Dec Christmas scripted)
 on:
   push:
     branches: [check2]
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        card: [9j0w9dz7, i9516ym5, g14byu74]
+        card: [g14byu74]
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -25,6 +25,7 @@ jobs:
           VIEWPORT: 540x960
           PAUSE: "2.6"
           MAX_SECONDS: "120"
+          SCRIPT: "kkauto;wait:5;click:Starry night;wait:3;clickxy:270:400;wait:7;hold:45"
           STOP_AFTER: ${{ matrix.card == '9j0w9dz7' && 'zzzz-never' || 'forgive|yes|accept|open my gift' }}
         run: |
           sed -i 's/if seen_same >= 4:/if seen_same >= 12:/' scripts/record_card.py
