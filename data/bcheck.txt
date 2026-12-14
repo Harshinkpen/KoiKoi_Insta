@@ -1,17 +1,19 @@
   views=0, reach=0, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=0, total_interactions=0
+2026-12-14T16:31:22+0000 REELS https://www.instagram.com/reel/Dg74zn6qRX0/ | 'Usne kabhi apna birthday celebrate nahi kiya… 🥺\nIs'
+  views=14, reach=11, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2468, total_interactions=0
+2026-12-14T13:30:58+0000 REELS https://www.instagram.com/reel/Dg7kKKFxfTl/ | 'Uski 6 missed calls ignore ki thi… 📵\n"Sorry" text '
+  views=37, reach=28, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=3318, total_interactions=0
+2026-12-14T07:31:17+0000 REELS https://www.instagram.com/reel/Dg67ARPBeAz/ | 'Office Secret Santa mein sabko mug mila… ☕\nUsko Sa'
+  views=117, reach=101, likes=1, comments=1, shares=2, saved=0, ig_reels_avg_watch_time=2276, total_interactions=4
 2026-12-13T16:30:39+0000 REELS https://www.instagram.com/reel/Dg5T7K2vd9t/ | 'Maa ko kabhi thank you nahi bola… 🥺\nToh uske birth'
-  views=155, reach=125, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2803, total_interactions=0
+  views=157, reach=126, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=2807, total_interactions=0
 2026-12-13T13:30:18+0000 REELS https://www.instagram.com/reel/Dg4_UETyA9I/ | 'Fight ke baad pehla message kaun bhejta hai? 👀\nMai'
-  views=129, reach=105, likes=1, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=1480, total_interactions=1
+  views=134, reach=107, likes=1, comments=0, shares=1, saved=0, ig_reels_avg_watch_time=1658, total_interactions=2
 2026-12-12T16:31:15+0000 REELS https://www.instagram.com/reel/Dg2vMcetovh/ | 'POV: your relationship is now a Netflix show 🎬🍿\nCo'
   views=104, reach=90, likes=0, comments=0, shares=0, saved=1, ig_reels_avg_watch_time=2883, total_interactions=1
 2026-12-12T13:31:25+0000 REELS https://www.instagram.com/reel/Dg2am10oSxn/ | 'Uska birthday bhool gaya… 😬\nToh sorry bhi ek gift '
   views=87, reach=77, likes=0, comments=0, shares=0, saved=1, ig_reels_avg_watch_time=3725, total_interactions=1
 2026-12-12T07:31:10+0000 REELS https://www.instagram.com/reel/Dg1xZS_C2yo/ | 'Santa video-called her… 🎅📞\n"Someone sent you a gif'
-  views=91, reach=76, likes=0, comments=0, shares=1, saved=0, ig_reels_avg_watch_time=2664, total_interactions=1
+  views=92, reach=77, likes=0, comments=0, shares=1, saved=0, ig_reels_avg_watch_time=2700, total_interactions=1
 2026-12-10T16:32:10+0000 REELS https://www.instagram.com/reel/DgxlsHcBUUv/ | "I didn't propose on a call… I sent her this 🥺💌\nEve"
-  views=123, reach=99, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=4239, total_interactions=0
-2026-12-10T13:31:53+0000 REELS https://www.instagram.com/reel/DgxREj6CDcq/ | '3 din se baat nahi ho rahi thi… 😶\nToh maine sorry '
-  views=114, reach=94, likes=0, comments=0, shares=0, saved=0, ig_reels_avg_watch_time=3612, total_interactions=0
-2026-12-10T07:30:47+0000 REELS https://www.instagram.com/reel/DgwnwXEhqeu/ | 'I turned our love story into a Netflix series 🎬🍿\nS'
-publish limit: {"data": [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]}
+publish limit: {"data": [{"quota_usage": 3, "config": {"quota_total": 100, "quota_duration": 86400}}]}
