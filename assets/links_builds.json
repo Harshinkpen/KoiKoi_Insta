@@ -50,10 +50,18 @@
     "url": "https://koikoiapp.com/secret-santa?utm_source=koikoi_builds_santa&utm_campaign=inhouse_insta",
     "aliases": [
       "secret santa",
-      "santa card",
-      "christmas",
-      "xmas"
+      "santa card"
     ],
     "dm": "Ho ho ho 🎅 your Secret Santa link is here\n{url}\n\nSanta calls them with your gift, and your name stays secret until you reveal it 🤫"
+  },
+  "Christmas": {
+    "url": "https://koikoiapp.com/christmas-card?utm_source=koikoi_builds_christmas&utm_campaign=inhouse_insta",
+    "aliases": [
+      "christmas card",
+      "xmas",
+      "merry christmas",
+      "december"
+    ],
+    "dm": "Merry Christmas 🎄 your Christmas card link is here\n{url}\n\nA little December calendar of surprises, made just for them ✨"
   }
 }
