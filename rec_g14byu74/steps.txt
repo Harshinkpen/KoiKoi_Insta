@@ -1,0 +1,4 @@
+  7.6s click button 'A little Christmas decoration' at 193,645
+ 10.8s click button 'A little Christmas decoration' at 193,645
+ 13.9s click button 'A little Christmas decoration' at 193,645
+ 16.6s stuck on {'kind': 'button', 'text': 'A little Christmas decoration', 'x': 193.68260192871094, 'y': 645.5694580078125, 'area': 4808.969681143761}
