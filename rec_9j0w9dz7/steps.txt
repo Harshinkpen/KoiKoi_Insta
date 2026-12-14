@@ -1,0 +1,29 @@
+  6.8s click button 'Accept' at 413,808
+ 10.0s click button 'Ho ho ho, Sanya!' at 269,410
+ 13.2s click button 'Open Santa's sack' at 269,690
+ 16.3s click pointer '' at 158,661
+ 17.7s click button 'Open the gift' at 269,573
+ 20.8s click pointer '' at 37,96
+ 23.0s click button 'Scratch for
+Scratch for
+Scratch for
+ONE REASON
+ONE REASON
+ON' at 269,461
+ 26.4s click pointer 'FOR SANYA
+
+You laugh at my jokes even when they're terrible
+' at 269,494
+ 27.7s click pointer 'FOR SANYA
+
+You laugh at my jokes even when they're terrible
+' at 270,494
+ 29.1s click pointer 'FOR SANYA
+
+You laugh at my jokes even when they're terrible
+' at 270,494
+ 30.5s click pointer 'FOR SANYA
+
+You laugh at my jokes even when they're terrible
+' at 270,494
+ 31.2s stuck on {'kind': 'pointer', 'text': "FOR SANYA\n\nYou laugh at my jokes even when they're terrible\n", 'x': 270.5625686645508, 'y': 494.0711212158203, 'area': 132747.67161731143}
