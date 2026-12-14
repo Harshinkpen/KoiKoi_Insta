@@ -1,2 +1,3 @@
  10.9s click 'Starry night' at 341,173
  14.1s clickxy 270,400
+ 21.3s clickxy 270,710
