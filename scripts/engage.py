@@ -11,6 +11,9 @@ answered; they are listed in data/engaged.json "to_review".
 Env: IG_TOKEN, IG_USER_ID, DRY_RUN=1 to only print what would be sent.
 Optional: ENGAGE_STATE, ENGAGE_LINKS (paths from the repo root) for another account, e.g. @koikoi_builds.
 """
+import os as _os, sys as _sys
+if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","PAUSED")):
+    print("PAUSED: automation stopped by Harsh"); _sys.exit(0)
 import json, os, random, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path

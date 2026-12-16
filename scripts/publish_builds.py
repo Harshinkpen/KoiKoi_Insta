@@ -8,6 +8,9 @@ A reel is a folder posts_builds/<id>/ with reel.mp4, cover.jpg and post.json:
 Being on main = approved. Published reels are recorded in data/published_builds.json so nothing posts twice.
 Env: IG_TOKEN / IG_USER_ID (the @koikoi_builds secrets), IG_MUSIC_TOKEN (optional), MEDIA_BASE_URL.
 """
+import os as _os, sys as _sys
+if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","PAUSED")):
+    print("PAUSED: automation stopped by Harsh"); _sys.exit(0)
 import json, sys, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
