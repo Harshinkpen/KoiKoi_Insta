@@ -410,7 +410,7 @@ def cmd_comments():
     for r in recent:
         name, info = tracked.get(r["id"], f"untracked {r['timestamp']} {r.get('media_product_type')}"), {"media_id": r["id"]}
         try:
-            m = call("GET", info["media_id"], {"fields": "comments_count,permalink"})
+            m = call("GET", info["media_id"], {"fields": "comments_count,permalink,caption,timestamp"})
             print(f"{name}: {m}")
             data = call("GET", f"{info['media_id']}/comments",
                         {"fields": "id,text,username,timestamp,hidden,from,replies{id,text,username}", "limit": 50})
