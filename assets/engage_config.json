@@ -3,8 +3,8 @@
  "public_reply_chance": 1.0,
  "like_chance": 0.6,
  "dm_delay_seconds": [
-  120,
-  600
+  20,
+  60
  ],
  "vary_dm_text": true,
  "stories": false,
