@@ -12,7 +12,18 @@ Env: IG_TOKEN, IG_USER_ID, DRY_RUN=1 to only print what would be sent.
 Optional: ENGAGE_STATE, ENGAGE_LINKS (paths from the repo root) for another account, e.g. @koikoi_builds.
 """
 import os as _os, sys as _sys
-if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","PAUSED")):
+def _window_open():
+    """Harsh can switch engage on for a time window while the rest stays PAUSED
+    (assets/engage_config.json active_until)."""
+    import json as _j
+    from datetime import datetime as _dt, timezone as _tz
+    _p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "assets", "engage_config.json")
+    try:
+        _u = _j.load(open(_p)).get("active_until")
+        return bool(_u) and _dt.now(_tz.utc) < _dt.fromisoformat(_u)
+    except Exception:
+        return False
+if not _window_open() and _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","PAUSED")):
     print("PAUSED: automation stopped by Harsh"); _sys.exit(0)
 import json, os, random, re, sys
 from datetime import datetime, timedelta, timezone
@@ -147,7 +158,10 @@ def handle_comments(state):
     except Exception as e:
         print(f"media/comments fetch failed: {e}")
         return
+    only = set(CFG.get("only_media") or [])
     for m in media:
+        if only and m["id"] not in only:  # time-window mode: just the chosen reel(s)
+            continue
         ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
         if NOW - ts > timedelta(days=7):  # private replies are only allowed within 7 days
             continue
@@ -220,6 +234,11 @@ def handle_dms(state):
                 done.add(m["id"])
                 continue
             kw, link = match_keyword(m.get("message"))
+            only_kw = CFG.get("only_keywords")
+            if only_kw:  # time-window mode: answer only the chosen keyword(s), nothing else
+                if kw not in only_kw:
+                    done.add(m["id"])
+                    continue
             if not kw and m.get("story"):
                 # reply to one of our question stories (e.g. "1", "2", an emoji): answer warmly + link
                 kw, link = default_link()

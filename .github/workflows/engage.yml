@@ -1,0 +1,55 @@
+name: Engage (comments + DMs)
+# 30-31 Dec 2026: ON only for the "You are my 2027" reel (keyword 2027); stops itself at active_until.
+# Keeps one run active at all times: each run checks every ~40 s for ~5.5 hours, then starts the
+# next run itself. The schedule below is only a safety net in case a chain breaks.
+# (The instant webhook in api/webhook.py on Vercel can replace this later.)
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ig-engage
+  cancel-in-progress: false
+jobs:
+  engage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Reply to comments and DMs (checks every ~40 seconds)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_MUSIC_TOKEN: ${{ secrets.IG_MUSIC_TOKEN }}
+        run: |
+          git config user.name "koikoi-bot"
+          git config user.email "koikoi-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          # 30-31 Dec window (Harsh): never run past active_until in assets/engage_config.json
+          until=$(date -d "$(python -c 'import json;print(json.load(open("assets/engage_config.json"))["active_until"])')" +%s)
+          [ $until -lt $end ] && end=$until
+          i=0
+          while [ $(date +%s) -lt $end ]; do
+            i=$((i+1))
+            git pull -q --rebase origin main || git reset -q --hard origin/main || true   # see newly approved posts + publish records
+            # DMs every other round to stay well inside Instagram's rate limits
+            if [ $((i % 2)) -eq 0 ]; then export ENGAGE_SKIP_DMS=0; else export ENGAGE_SKIP_DMS=1; fi
+            python scripts/engage.py || true
+            if [ -n "$(git status --porcelain data)" ]; then
+              git add data
+              (git commit -q -m "Engagement / daily job state" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
+            fi
+            sleep 40
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          until=$(date -d "$(python -c 'import json;print(json.load(open("assets/engage_config.json"))["active_until"])')" +%s)
+          if [ $(date +%s) -lt $until ]; then gh workflow run engage.yml --repo "${{ github.repository }}" --ref main; else echo "window over: not restarting"; fi
