@@ -169,7 +169,7 @@ def handle_comments(state):
         caption_link = caption_keyword(m.get("caption"))
         data = (m.get("comments") or {}).get("data", [])
         if only and m.get("comments_count", 0) > len(data):  # window mode: page through ALL comments
-            data, after = [], None
+            first, data, after = data, [], None
             for _ in range(30):
                 params = {"fields": "id,text,username,timestamp,from,replies{from}", "limit": 50}
                 if after:
@@ -183,6 +183,8 @@ def handle_comments(state):
                 after = ((r.get("paging") or {}).get("cursors") or {}).get("after")
                 if not after or not (r.get("paging") or {}).get("next"):
                     break
+            seen = {c["id"] for c in data}
+            data = data + [c for c in first if c["id"] not in seen]  # never lose the newest 50
             print(f"{m['id']}: fetched {len(data)} of {m.get('comments_count')} comments")
         visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
         hidden = max(0, m.get("comments_count", 0) - visible)

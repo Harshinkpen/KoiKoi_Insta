@@ -566,8 +566,17 @@ def cmd_discover():
             print(f"POST {h}|{p.get('timestamp','')[:10]}|{p.get('media_product_type') or p.get('media_type')}|{p.get('like_count')}|{p.get('comments_count')}|{p.get('permalink')}|{cap}")
 
 
+def cmd_pagetest():
+    for mid in ["18016230806777552", "18076500002501008"]:
+        try:
+            r = call("GET", f"{mid}/comments", {"fields": "id,text,username,timestamp,from,replies{from}", "limit": 50})
+            print(mid, len(r.get("data", [])), json.dumps(r.get("paging", {}))[:300])
+        except Exception as e:
+            print(mid, "ERROR", str(e)[:400])
+
+
 if __name__ == "__main__":
-    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music, "discover": cmd_discover}
+    cmds = {"publish": cmd_publish, "insights": cmd_insights, "check": cmd_check, "due": cmd_due, "comments": cmd_comments, "stories": cmd_stories, "testaudio": cmd_testaudio, "track": cmd_track, "music": cmd_music, "discover": cmd_discover, "pagetest": cmd_pagetest}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     if not DRY and not (TOKEN and IG_ID):
