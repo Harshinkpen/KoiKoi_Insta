@@ -1,15 +1,15 @@
 {
  "_note": "Human mode from 9 Dec 2026 (Harsh): look like a real page. Review on 11 Dec evening.",
  "public_reply_chance": 1.0,
- "like_chance": 0.6,
+ "like_chance": 0.0,
  "dm_delay_seconds": [
   20,
   60
  ],
  "vary_dm_text": true,
  "stories": false,
- "_window_note": "30-31 Dec 2026 (Harsh): automation ON only for the 'You are my 2027' reel, keyword 2027. Everything stops after active_until. Public 'check your DMs' reply ON for this reel (Harsh, 30 Dec 9 PM).",
- "active_until": "2026-12-31T18:30:00+00:00",
+ "_window_note": "30-31 Dec 2026 (Harsh): automation ON only for the 'You are my 2027' reel, keyword 2027. Everything stops after active_until. Public 'check your DMs' reply ON for this reel (Harsh, 30 Dec 9 PM). Extended to 2 AM IST 1 Jan only to clear the backlog of 31 Dec commenters.",
+ "active_until": "2026-12-31T20:30:00+00:00",
  "only_media": [
   "18016230806777552",
   "18076500002501008"
