@@ -331,7 +331,758 @@
   "2026-12-03-koiflix-ananya": 0,
   "media-17978981294942856": 0,
   "2026-12-13-recap-naina": 0,
-  "media-18016230806777552": 26,
+  "media-18016230806777552": 27,
   "media-18076500002501008": 21
- }
+ },
+ "sweep_cache": {
+  "18076500002501008": [
+   {
+    "id": "17977960014192250",
+    "text": "2027",
+    "username": "krish_bhardwaj______",
+    "timestamp": "2026-12-31T17:43:38+0000",
+    "from": {
+     "id": "1718879603163508",
+     "username": "krish_bhardwaj______"
+    }
+   },
+   {
+    "id": "18004230662825504",
+    "text": "2027",
+    "username": "maggiee0987",
+    "timestamp": "2026-12-31T17:39:40+0000",
+    "from": {
+     "id": "1711029143818431",
+     "username": "maggiee0987"
+    }
+   },
+   {
+    "id": "18122337059181333",
+    "text": "2027",
+    "username": "pvt_shazan",
+    "timestamp": "2026-12-31T17:33:57+0000",
+    "from": {
+     "id": "1081155031739816",
+     "username": "pvt_shazan"
+    }
+   },
+   {
+    "id": "18116097760905113",
+    "text": "2027",
+    "username": "thisisrajkamal_17",
+    "timestamp": "2026-12-31T17:31:51+0000",
+    "from": {
+     "id": "3779924052171952",
+     "username": "thisisrajkamal_17"
+    }
+   },
+   {
+    "id": "18138433645771775",
+    "text": "2027",
+    "username": "sa.takshithakur_",
+    "timestamp": "2026-12-31T17:26:36+0000",
+    "from": {
+     "id": "1527649159300124",
+     "username": "sa.takshithakur_"
+    }
+   },
+   {
+    "id": "18081084149477551",
+    "text": "2027",
+    "username": "se.jal8283",
+    "timestamp": "2026-12-31T17:25:11+0000",
+    "from": {
+     "id": "1693211642555397",
+     "username": "se.jal8283"
+    }
+   },
+   {
+    "id": "18191138053425309",
+    "text": "2027",
+    "username": "shambhavi_20288",
+    "timestamp": "2026-12-31T17:23:57+0000",
+    "from": {
+     "id": "1483767926700045",
+     "username": "shambhavi_20288"
+    }
+   },
+   {
+    "id": "18120999827335779",
+    "text": "2027",
+    "username": "dr.0928",
+    "timestamp": "2026-12-31T17:18:58+0000",
+    "from": {
+     "id": "4036812889794181",
+     "username": "dr.0928"
+    }
+   },
+   {
+    "id": "18110659028007872",
+    "text": "2027",
+    "username": "_main.tumaurchaii_",
+    "timestamp": "2026-12-31T17:15:13+0000",
+    "from": {
+     "id": "4737674486489295",
+     "username": "_main.tumaurchaii_"
+    }
+   },
+   {
+    "id": "18119987567113350",
+    "text": "2027",
+    "username": "rinki_shrivastav_995",
+    "timestamp": "2026-12-31T17:13:41+0000",
+    "from": {
+     "id": "1898762518500780",
+     "username": "rinki_shrivastav_995"
+    }
+   },
+   {
+    "id": "17878895325602019",
+    "text": "2027",
+    "username": "lokesk__7",
+    "timestamp": "2026-12-31T17:06:28+0000",
+    "from": {
+     "id": "1181307378073287",
+     "username": "lokesk__7"
+    }
+   },
+   {
+    "id": "18004960230023722",
+    "text": "2027",
+    "username": "lokesk__7",
+    "timestamp": "2026-12-31T17:05:38+0000",
+    "from": {
+     "id": "1181307378073287",
+     "username": "lokesk__7"
+    }
+   },
+   {
+    "id": "17955250884359605",
+    "text": "2027",
+    "username": "hmu_only",
+    "timestamp": "2026-12-31T17:05:20+0000",
+    "from": {
+     "id": "2213296972604346",
+     "username": "hmu_only"
+    }
+   },
+   {
+    "id": "17973868959229322",
+    "text": "2027",
+    "username": "girish25__",
+    "timestamp": "2026-12-31T17:02:20+0000",
+    "from": {
+     "id": "1841511670470267",
+     "username": "girish25__"
+    }
+   },
+   {
+    "id": "18116990858525097",
+    "text": "2027",
+    "username": "shweta__patil_02",
+    "timestamp": "2026-12-31T16:53:33+0000",
+    "from": {
+     "id": "2075699966450790",
+     "username": "shweta__patil_02"
+    }
+   },
+   {
+    "id": "17879003058602071",
+    "text": "2027",
+    "username": "shipramishra9554",
+    "timestamp": "2026-12-31T16:42:41+0000",
+    "from": {
+     "id": "3130417927128483",
+     "username": "shipramishra9554"
+    }
+   },
+   {
+    "id": "18051961277684634",
+    "text": "2027",
+    "username": "shivammm__singhhh",
+    "timestamp": "2026-12-31T16:31:36+0000",
+    "from": {
+     "id": "1880007083315505",
+     "username": "shivammm__singhhh"
+    }
+   },
+   {
+    "id": "18236493733332476",
+    "text": "2027",
+    "username": "khushi_goyal06",
+    "timestamp": "2026-12-31T16:26:58+0000",
+    "from": {
+     "id": "1877834570009257",
+     "username": "khushi_goyal06"
+    }
+   },
+   {
+    "id": "18107377328647764",
+    "text": "You are misleading your customers by claiming that a download option is available. I have checked your app and website multiple times, but there is no option to download or save the video directly to my mobile gallery.\nThe only option available is to open or share the gift through a direct link. Opening a link is NOT the same as downloading a video.\nYour support team keeps repeating the same instructions without resolving the issue. I paid ₹199 for this service, so please stop providing misleading information and give me a proper solution to download the video to my phone's gallery.",
+    "username": "himansu_kumarr",
+    "timestamp": "2026-12-31T16:21:02+0000",
+    "from": {
+     "id": "2742562696198090",
+     "username": "himansu_kumarr"
+    }
+   },
+   {
+    "id": "18225521107358250",
+    "text": "2027",
+    "username": "csne_haha",
+    "timestamp": "2026-12-31T16:20:18+0000",
+    "from": {
+     "id": "1479738964372295",
+     "username": "csne_haha"
+    }
+   },
+   {
+    "id": "18205912642390893",
+    "text": "2027",
+    "username": "tx_himanshu_005",
+    "timestamp": "2026-12-31T16:18:17+0000",
+    "from": {
+     "id": "1744056770761226",
+     "username": "tx_himanshu_005"
+    }
+   },
+   {
+    "id": "18099322049192419",
+    "text": "2027",
+    "username": "sauravv001",
+    "timestamp": "2026-12-31T16:10:57+0000",
+    "from": {
+     "id": "1230771109907069",
+     "username": "sauravv001"
+    }
+   },
+   {
+    "id": "18113378744196286",
+    "text": "2027",
+    "username": "sauravv001",
+    "timestamp": "2026-12-31T16:10:37+0000",
+    "from": {
+     "id": "1230771109907069",
+     "username": "sauravv001"
+    }
+   },
+   {
+    "id": "18145030714760864",
+    "text": "2027",
+    "username": "monika.gorapalli",
+    "timestamp": "2026-12-31T16:07:48+0000",
+    "from": {
+     "id": "2086904848932517",
+     "username": "monika.gorapalli"
+    }
+   },
+   {
+    "id": "18136694326848234",
+    "text": "Comment",
+    "username": "monika.gorapalli",
+    "timestamp": "2026-12-31T16:07:35+0000",
+    "from": {
+     "id": "2086904848932517",
+     "username": "monika.gorapalli"
+    }
+   },
+   {
+    "id": "18136208452695615",
+    "text": "2027",
+    "username": "_____ved_________",
+    "timestamp": "2026-12-31T16:02:38+0000",
+    "from": {
+     "id": "4238762493094455",
+     "username": "_____ved_________"
+    }
+   },
+   {
+    "id": "18109277312529288",
+    "text": "2027",
+    "username": "manish_.xd",
+    "timestamp": "2026-12-31T16:01:43+0000",
+    "from": {
+     "id": "1731283465312145",
+     "username": "manish_.xd"
+    }
+   },
+   {
+    "id": "18120132371518974",
+    "text": "2027",
+    "username": "totally.not_ganesh",
+    "timestamp": "2026-12-31T15:57:51+0000",
+    "from": {
+     "id": "1832125508046437",
+     "username": "totally.not_ganesh"
+    }
+   },
+   {
+    "id": "18066254867606966",
+    "text": "Link 😍",
+    "username": "yungz789",
+    "timestamp": "2026-12-31T15:56:22+0000",
+    "from": {
+     "id": "1725570809198807",
+     "username": "yungz789"
+    }
+   },
+   {
+    "id": "17884227267635722",
+    "text": "2027",
+    "username": "m4g_num",
+    "timestamp": "2026-12-31T15:56:11+0000",
+    "from": {
+     "id": "4598031423845196",
+     "username": "m4g_num"
+    }
+   },
+   {
+    "id": "18143437742498218",
+    "text": "2027",
+    "username": "stellar_1104",
+    "timestamp": "2026-12-31T15:52:36+0000",
+    "from": {
+     "id": "1835933897695612",
+     "username": "stellar_1104"
+    }
+   },
+   {
+    "id": "18000465021025609",
+    "text": "2027",
+    "username": "__a_r_j_u__550",
+    "timestamp": "2026-12-31T15:49:14+0000",
+    "from": {
+     "id": "30341816128791724",
+     "username": "__a_r_j_u__550"
+    }
+   },
+   {
+    "id": "18120385919600500",
+    "text": "2027",
+    "username": "philiplamkang",
+    "timestamp": "2026-12-31T15:48:48+0000",
+    "from": {
+     "id": "1364891249096392",
+     "username": "philiplamkang"
+    }
+   },
+   {
+    "id": "18161265769542819",
+    "text": "Is this freee",
+    "username": "philiplamkang",
+    "timestamp": "2026-12-31T15:48:46+0000",
+    "from": {
+     "id": "1364891249096392",
+     "username": "philiplamkang"
+    }
+   },
+   {
+    "id": "17986241421161759",
+    "text": "2027",
+    "username": "highk3y.avii",
+    "timestamp": "2026-12-31T15:41:28+0000",
+    "from": {
+     "id": "2421905821898127",
+     "username": "highk3y.avii"
+    }
+   },
+   {
+    "id": "18134747800893743",
+    "text": "2027",
+    "username": "urs_laralovie",
+    "timestamp": "2026-12-31T15:39:20+0000",
+    "from": {
+     "id": "1684321309843074",
+     "username": "urs_laralovie"
+    }
+   }
+  ],
+  "18016230806777552": [
+   {
+    "id": "18000369603063206",
+    "text": "2027",
+    "username": "yashhraj____02",
+    "timestamp": "2026-12-31T17:51:02+0000",
+    "from": {
+     "id": "2078116069539405",
+     "username": "yashhraj____02"
+    }
+   },
+   {
+    "id": "17950105773090624",
+    "text": "2027",
+    "username": "ridhima_1617",
+    "timestamp": "2026-12-31T17:46:55+0000",
+    "from": {
+     "id": "1214884024441230",
+     "username": "ridhima_1617"
+    }
+   },
+   {
+    "id": "18127440458081781",
+    "text": "😍😍😍😍",
+    "username": "ucyplgfo",
+    "timestamp": "2026-12-31T17:38:07+0000",
+    "from": {
+     "id": "1927215958433189",
+     "username": "ucyplgfo"
+    }
+   },
+   {
+    "id": "17999536047119099",
+    "text": "2027",
+    "username": "ucyplgfo",
+    "timestamp": "2026-12-31T17:38:05+0000",
+    "from": {
+     "id": "1927215958433189",
+     "username": "ucyplgfo"
+    }
+   },
+   {
+    "id": "17952850998365053",
+    "text": "2027",
+    "username": "rising.suraj_",
+    "timestamp": "2026-12-31T17:30:32+0000",
+    "from": {
+     "id": "1191017186657026",
+     "username": "rising.suraj_"
+    }
+   },
+   {
+    "id": "18136779604865149",
+    "text": "2027",
+    "username": "sweety._girl._04",
+    "timestamp": "2026-12-31T17:26:22+0000",
+    "from": {
+     "id": "1717519730074594",
+     "username": "sweety._girl._04"
+    }
+   },
+   {
+    "id": "18122123411611050",
+    "text": "2027",
+    "username": "_main.tumaurchaii_",
+    "timestamp": "2026-12-31T17:15:39+0000",
+    "from": {
+     "id": "4737674486489295",
+     "username": "_main.tumaurchaii_"
+    }
+   },
+   {
+    "id": "18127001611997003",
+    "text": "2027",
+    "username": "gow._tham1",
+    "timestamp": "2026-12-31T17:13:03+0000",
+    "from": {
+     "id": "1219131623777547",
+     "username": "gow._tham1"
+    }
+   },
+   {
+    "id": "18166254418511450",
+    "text": "2027",
+    "username": "zenitxzz_.18x",
+    "timestamp": "2026-12-31T17:12:59+0000",
+    "from": {
+     "id": "2390949021697410",
+     "username": "zenitxzz_.18x"
+    }
+   },
+   {
+    "id": "18146976313626467",
+    "text": "2027",
+    "username": "only_for_her1817",
+    "timestamp": "2026-12-31T17:10:05+0000",
+    "from": {
+     "id": "1108443318879282",
+     "username": "only_for_her1817"
+    }
+   },
+   {
+    "id": "18108145625421490",
+    "text": "❤️",
+    "username": "wtf_4bhyx",
+    "timestamp": "2026-12-31T16:58:41+0000",
+    "from": {
+     "id": "2417481155719500",
+     "username": "wtf_4bhyx"
+    }
+   },
+   {
+    "id": "18028313738723558",
+    "text": "2027",
+    "username": "zenitxzz_.18x",
+    "timestamp": "2026-12-31T16:54:33+0000",
+    "from": {
+     "id": "2390949021697410",
+     "username": "zenitxzz_.18x"
+    }
+   },
+   {
+    "id": "17971516637983999",
+    "text": "2027",
+    "username": "_maii_cheruku",
+    "timestamp": "2026-12-31T16:54:27+0000",
+    "from": {
+     "id": "1862545744980563",
+     "username": "_maii_cheruku"
+    }
+   },
+   {
+    "id": "18140235142662143",
+    "text": "2027",
+    "username": "_pvt.sanchita_",
+    "timestamp": "2026-12-31T16:50:23+0000",
+    "from": {
+     "id": "2107917793217446",
+     "username": "_pvt.sanchita_"
+    }
+   },
+   {
+    "id": "18040698710669106",
+    "text": "2027",
+    "username": "pri_yaadarlzz",
+    "timestamp": "2026-12-31T16:49:50+0000",
+    "from": {
+     "id": "1167106946144300",
+     "username": "pri_yaadarlzz"
+    }
+   },
+   {
+    "id": "18077094032613442",
+    "text": "2027",
+    "username": "surekhadulam123",
+    "timestamp": "2026-12-31T16:41:54+0000",
+    "from": {
+     "id": "1644787291016835",
+     "username": "surekhadulam123"
+    }
+   },
+   {
+    "id": "18145879903730505",
+    "text": "2027",
+    "username": "rahox.e_",
+    "timestamp": "2026-12-31T16:31:42+0000",
+    "from": {
+     "id": "2262055034719066",
+     "username": "rahox.e_"
+    }
+   },
+   {
+    "id": "17955766257355383",
+    "text": "2027",
+    "username": "mentally__nowhere_",
+    "timestamp": "2026-12-31T16:30:04+0000",
+    "from": {
+     "id": "1456723133340891",
+     "username": "mentally__nowhere_"
+    }
+   },
+   {
+    "id": "18101942777151475",
+    "text": "2027",
+    "username": "its_alone__425",
+    "timestamp": "2026-12-31T16:25:35+0000",
+    "from": {
+     "id": "2693804114377620",
+     "username": "its_alone__425"
+    }
+   },
+   {
+    "id": "17919973215605188",
+    "text": "2027",
+    "username": "bhavnnaa30",
+    "timestamp": "2026-12-31T16:23:24+0000",
+    "from": {
+     "id": "2328179571059380",
+     "username": "bhavnnaa30"
+    }
+   },
+   {
+    "id": "18152261026606987",
+    "text": "2027",
+    "username": "_iamfsr_01",
+    "timestamp": "2026-12-31T16:20:03+0000",
+    "from": {
+     "id": "1190376873895015",
+     "username": "_iamfsr_01"
+    }
+   },
+   {
+    "id": "18122402516109796",
+    "text": "2027",
+    "username": "starry_shades_02",
+    "timestamp": "2026-12-31T16:18:41+0000",
+    "from": {
+     "id": "4434426233534346",
+     "username": "starry_shades_02"
+    }
+   },
+   {
+    "id": "17926934307530548",
+    "text": "2027",
+    "username": "starry_shades_02",
+    "timestamp": "2026-12-31T16:16:52+0000",
+    "from": {
+     "id": "4434426233534346",
+     "username": "starry_shades_02"
+    }
+   },
+   {
+    "id": "18206433100384001",
+    "text": "2027",
+    "username": "geetikabagdi",
+    "timestamp": "2026-12-31T16:09:44+0000",
+    "from": {
+     "id": "4252078761751747",
+     "username": "geetikabagdi"
+    }
+   },
+   {
+    "id": "18117448400577296",
+    "text": "2027",
+    "username": "monika.gorapalli",
+    "timestamp": "2026-12-31T16:08:18+0000",
+    "from": {
+     "id": "2086904848932517",
+     "username": "monika.gorapalli"
+    }
+   },
+   {
+    "id": "17924204094538371",
+    "text": "2027",
+    "username": "sajiri_27",
+    "timestamp": "2026-12-31T16:08:18+0000",
+    "from": {
+     "id": "1508915320573698",
+     "username": "sajiri_27"
+    }
+   },
+   {
+    "id": "18122781020101436",
+    "text": "Bhai mujhe bhejo 😍",
+    "username": "its_ashutosh_7220",
+    "timestamp": "2026-12-31T16:05:14+0000",
+    "from": {
+     "id": "1655498019160943",
+     "username": "its_ashutosh_7220"
+    }
+   },
+   {
+    "id": "18116236076526437",
+    "text": "😍😍",
+    "username": "its_ashutosh_7220",
+    "timestamp": "2026-12-31T16:04:22+0000",
+    "from": {
+     "id": "1655498019160943",
+     "username": "its_ashutosh_7220"
+    }
+   },
+   {
+    "id": "18364444168172109",
+    "text": "Pls",
+    "username": "wakar_khan_jr",
+    "timestamp": "2026-12-31T16:02:52+0000",
+    "from": {
+     "id": "1715881833355590",
+     "username": "wakar_khan_jr"
+    }
+   },
+   {
+    "id": "18121210895582774",
+    "text": "2027",
+    "username": "wakar_khan_jr",
+    "timestamp": "2026-12-31T16:02:50+0000",
+    "from": {
+     "id": "1715881833355590",
+     "username": "wakar_khan_jr"
+    }
+   },
+   {
+    "id": "18119654330599216",
+    "text": "2027",
+    "username": "_sivajihhh._",
+    "timestamp": "2026-12-31T16:01:58+0000",
+    "from": {
+     "id": "2267486807445980",
+     "username": "_sivajihhh._"
+    }
+   },
+   {
+    "id": "18236487073326500",
+    "text": "2027",
+    "username": "_falgunnn.27",
+    "timestamp": "2026-12-31T16:01:07+0000",
+    "from": {
+     "id": "1899476131296849",
+     "username": "_falgunnn.27"
+    }
+   },
+   {
+    "id": "18017578544770376",
+    "text": "2027",
+    "username": "being_affan_032",
+    "timestamp": "2026-12-31T15:48:53+0000",
+    "from": {
+     "id": "1523637976539736",
+     "username": "being_affan_032"
+    }
+   },
+   {
+    "id": "18119890298336932",
+    "text": "ws",
+    "username": "being_affan_032",
+    "timestamp": "2026-12-31T15:48:42+0000",
+    "from": {
+     "id": "1523637976539736",
+     "username": "being_affan_032"
+    }
+   },
+   {
+    "id": "18145082590630460",
+    "text": "2027",
+    "username": "being_affan_032",
+    "timestamp": "2026-12-31T15:47:42+0000",
+    "from": {
+     "id": "1523637976539736",
+     "username": "being_affan_032"
+    }
+   },
+   {
+    "id": "18083941121436386",
+    "text": "2027",
+    "username": "abhishekydvv__04",
+    "timestamp": "2026-12-31T15:46:24+0000",
+    "from": {
+     "id": "1981368429512393",
+     "username": "abhishekydvv__04"
+    }
+   },
+   {
+    "id": "18421201750160297",
+    "text": "2027",
+    "username": "being_affan_032",
+    "timestamp": "2026-12-31T15:46:19+0000",
+    "from": {
+     "id": "1523637976539736",
+     "username": "being_affan_032"
+    }
+   },
+   {
+    "id": "18620609368066816",
+    "text": "2027",
+    "username": "arnav_._xx",
+    "timestamp": "2026-12-31T15:42:00+0000",
+    "from": {
+     "id": "1181381578076431",
+     "username": "arnav_._xx"
+    }
+   }
+  ]
+ },
+ "last_sweep": {
+  "18076500002501008": 1798739583.488732,
+  "18016230806777552": 1798739583.488732
+ },
+ "cooldown_until": 1798740783.488732
 }
