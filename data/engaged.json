@@ -331,11 +331,61 @@
   "2026-12-03-koiflix-ananya": 0,
   "media-17978981294942856": 0,
   "2026-12-13-recap-naina": 0,
-  "media-18016230806777552": 27,
+  "media-18016230806777552": 29,
   "media-18076500002501008": 21
  },
  "sweep_cache": {
   "18076500002501008": [
+   {
+    "id": "18116071433305900",
+    "text": "2027",
+    "username": "gowthamireddy164",
+    "timestamp": "2026-12-31T18:11:38+0000",
+    "from": {
+     "id": "1836301694114695",
+     "username": "gowthamireddy164"
+    }
+   },
+   {
+    "id": "18032830532868848",
+    "text": "2027",
+    "username": "preetigaba678",
+    "timestamp": "2026-12-31T18:07:24+0000",
+    "from": {
+     "id": "29984873724508352",
+     "username": "preetigaba678"
+    }
+   },
+   {
+    "id": "18125572954756802",
+    "text": "❤️❤️9",
+    "username": "preetigaba678",
+    "timestamp": "2026-12-31T18:07:15+0000",
+    "from": {
+     "id": "29984873724508352",
+     "username": "preetigaba678"
+    }
+   },
+   {
+    "id": "18066971189802235",
+    "text": "2027",
+    "username": "kumar_sathish18",
+    "timestamp": "2026-12-31T18:05:06+0000",
+    "from": {
+     "id": "1887058009082915",
+     "username": "kumar_sathish18"
+    }
+   },
+   {
+    "id": "18670106884007555",
+    "text": "2027",
+    "username": "akshita_atri.07",
+    "timestamp": "2026-12-31T18:04:00+0000",
+    "from": {
+     "id": "3116790012047666",
+     "username": "akshita_atri.07"
+    }
+   },
    {
     "id": "17977960014192250",
     "text": "2027",
@@ -517,16 +567,6 @@
     }
    },
    {
-    "id": "18107377328647764",
-    "text": "You are misleading your customers by claiming that a download option is available. I have checked your app and website multiple times, but there is no option to download or save the video directly to my mobile gallery.\nThe only option available is to open or share the gift through a direct link. Opening a link is NOT the same as downloading a video.\nYour support team keeps repeating the same instructions without resolving the issue. I paid ₹199 for this service, so please stop providing misleading information and give me a proper solution to download the video to my phone's gallery.",
-    "username": "himansu_kumarr",
-    "timestamp": "2026-12-31T16:21:02+0000",
-    "from": {
-     "id": "2742562696198090",
-     "username": "himansu_kumarr"
-    }
-   },
-   {
     "id": "18225521107358250",
     "text": "2027",
     "username": "csne_haha",
@@ -698,6 +738,36 @@
    }
   ],
   "18016230806777552": [
+   {
+    "id": "18128324393086545",
+    "text": "2027",
+    "username": "_litrature_0077",
+    "timestamp": "2026-12-31T17:57:57+0000",
+    "from": {
+     "id": "1121012897618348",
+     "username": "_litrature_0077"
+    }
+   },
+   {
+    "id": "18086151905749318",
+    "text": "2027",
+    "username": "abhimanyu._079",
+    "timestamp": "2026-12-31T17:56:00+0000",
+    "from": {
+     "id": "42503696305896465",
+     "username": "abhimanyu._079"
+    }
+   },
+   {
+    "id": "18351840115252888",
+    "text": "2027",
+    "username": "stixiee07",
+    "timestamp": "2026-12-31T17:55:40+0000",
+    "from": {
+     "id": "1158694480499540",
+     "username": "stixiee07"
+    }
+   },
    {
     "id": "18000369603063206",
     "text": "2027",
@@ -1081,8 +1151,8 @@
   ]
  },
  "last_sweep": {
-  "18076500002501008": 1798739583.488732,
-  "18016230806777552": 1798739583.488732
+  "18076500002501008": 1798740816.543699,
+  "18016230806777552": 1798740816.543699
  },
- "cooldown_until": 1798740783.488732
+ "cooldown_until": 1798742016.543699
 }
