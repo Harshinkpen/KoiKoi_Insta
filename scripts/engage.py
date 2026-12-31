@@ -168,7 +168,12 @@ def handle_comments(state):
         post_id, info = by_media.get(m["id"], (f"media-{m['id']}", {"tags": {}}))
         caption_link = caption_keyword(m.get("caption"))
         data = (m.get("comments") or {}).get("data", [])
-        if only and m.get("comments_count", 0) > len(data):  # window mode: page through ALL comments
+        sweep_due = (NOW.timestamp() - state.get("last_sweep", {}).get(m["id"], 0)) > 15 * 60
+        cache = state.setdefault("sweep_cache", {})
+        if only and not sweep_due and cache.get(m["id"]):  # between sweeps: newest 50 + cached backlog
+            seen = {c["id"] for c in data}
+            data = data + [c for c in cache[m["id"]] if c["id"] not in seen and c["id"] not in done]
+        elif only and m.get("comments_count", 0) > len(data):  # window mode: page through ALL comments
             first, data, after = data, [], None
             for _ in range(30):
                 params = {"fields": "id,text,username,timestamp,from,replies{from}", "limit": 50}
@@ -185,7 +190,12 @@ def handle_comments(state):
                     break
             seen = {c["id"] for c in data}
             data = data + [c for c in first if c["id"] not in seen]  # never lose the newest 50
-            print(f"{m['id']}: fetched {len(data)} of {m.get('comments_count')} comments")
+            state.setdefault("last_sweep", {})[m["id"]] = NOW.timestamp()
+            cache[m["id"]] = [{k: c.get(k) for k in ("id", "text", "username", "timestamp", "from")}
+                              for c in data if c["id"] not in done
+                              and not any((r.get("from") or {}).get("id") == ig.IG_ID
+                                          for r in (c.get("replies") or {}).get("data", []))]
+            print(f"{m['id']}: fetched {len(data)} of {m.get('comments_count')} comments, {len(cache[m['id']])} unanswered")
         visible = len(data) + sum(len((c.get("replies") or {}).get("data", [])) for c in data)
         hidden = max(0, m.get("comments_count", 0) - visible)
         if hidden != state.setdefault("invisible", {}).get(post_id):
@@ -195,6 +205,10 @@ def handle_comments(state):
         for c in data:
             if c["id"] in done or (c.get("from") or {}).get("id") == ig.IG_ID:
                 continue
+            if state.get("_stop"):
+                break
+            if state.get("_sent", 0) >= int(CFG.get("max_people_per_run", 1000)):
+                break
             if any((r.get("from") or {}).get("id") == ig.IG_ID for r in (c.get("replies") or {}).get("data", [])):
                 done.add(c["id"])  # already answered (e.g. by the webhook or an earlier run)
                 continue
@@ -227,8 +241,16 @@ def handle_comments(state):
                 print(f"{kind}: @{c.get('username')}: {c.get('text')}")
             except Exception as e:
                 print(f"reply failed for comment {c['id']}: {e}")
+                if "request limit" in str(e) or '"code":4' in str(e) or '"code":17' in str(e):
+                    state["cooldown_until"] = NOW.timestamp() + 20 * 60  # Instagram rate limit: back off
+                    state["_stop"] = True
+                    print("rate limited: pausing 20 min")
+                    break
                 continue
+            state["_sent"] = state.get("_sent", 0) + 1
             done.add(c["id"])
+    for k in list(state.get("sweep_cache", {})):
+        state["sweep_cache"][k] = [c for c in state["sweep_cache"][k] if c["id"] not in done]
     state["comments"] = sorted(done)[-2000:]
     state["to_review"] = state["to_review"][-200:]
 
@@ -322,8 +344,12 @@ if __name__ == "__main__":
     if not ig.DRY and not (ig.TOKEN and ig.IG_ID):
         sys.exit("IG_TOKEN and IG_USER_ID must be set")
     st = load_state()
+    if NOW.timestamp() < st.get("cooldown_until", 0):
+        print(f"rate-limit cooldown, {int(st['cooldown_until'] - NOW.timestamp())}s left")
+        sys.exit(0)
     handle_comments(st)
-    if os.environ.get("ENGAGE_SKIP_DMS") != "1":
+    if os.environ.get("ENGAGE_SKIP_DMS") != "1" and not st.get("_stop"):
         handle_dms(st)
+    st.pop("_stop", None); st.pop("_sent", None)
     if not ig.DRY:
         STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")

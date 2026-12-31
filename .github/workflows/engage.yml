@@ -44,7 +44,7 @@ jobs:
               git add data
               (git commit -q -m "Engagement / daily job state" && git pull -q --rebase && git push -q) || git reset -q --hard origin/main || true
             fi
-            sleep 40
+            sleep 170
           done
       - name: Start the next run
         if: always()

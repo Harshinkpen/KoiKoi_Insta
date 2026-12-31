@@ -8,13 +8,14 @@
  ],
  "vary_dm_text": true,
  "stories": false,
- "_window_note": "30-31 Dec 2026 (Harsh): automation ON only for the 'You are my 2027' reel, keyword 2027. Everything stops after active_until. Public 'check your DMs' reply ON for this reel (Harsh, 30 Dec 9 PM). Extended to 2 AM IST 1 Jan only to clear the backlog of 31 Dec commenters.",
- "active_until": "2026-12-31T20:30:00+00:00",
+ "_window_note": "30-31 Dec 2026 (Harsh): automation ON only for the 'You are my 2027' reel, keyword 2027. Everything stops after active_until. Public 'check your DMs' reply ON for this reel (Harsh, 30 Dec 9 PM). Extended to 2 AM IST 1 Jan only to clear the backlog of 31 Dec commenters. Hit Instagram's app rate limit on 31 Dec night: now max 4 people per round, round every ~3 min, backs off 20 min on limit; runs till 7 AM IST 1 Jan to clear the 31 Dec backlog.",
+ "active_until": "2027-01-01T01:30:00+00:00",
  "only_media": [
   "18016230806777552",
   "18076500002501008"
  ],
  "only_keywords": [
   "2027"
- ]
+ ],
+ "max_people_per_run": 4
 }
